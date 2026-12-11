@@ -2,7 +2,7 @@
 
 A lightweight, locally run LLM agent that investigates network intrusion alerts. It calls real tools (traffic inspection, an intrusion detector, a model explainer, and security-knowledge retrieval) and justifies each conclusion with evidence that can be traced and checked. The project also measures how much an efficiency improvement saves in resources and what it costs in investigation quality.
 
-> **Status:** setup only. The repository currently holds the exercise brief and reference papers. Source code, results and the report have not been added yet. The sections marked *Planned* describe what the finished repository must contain.
+> **Status:** Part 1 data preparation is done. Detector training, the agent, evaluation, demo and report are still to do. Each part folder has a README with its checklist.
 
 **Deadline:** 20 December 2026, 23:59 (Ireland time)
 
@@ -10,8 +10,21 @@ A lightweight, locally run LLM agent that investigates network intrusion alerts.
 
 ## Repository contents
 
-| Path | Description |
-|------|-------------|
+The work is arranged by the six parts of the exercise.
+
+| Path | Description | Status |
+|------|-------------|--------|
+| [part1_intrusion_detection/](part1_intrusion_detection/) | Data preparation, detector training and evaluation | Data preparation done |
+| [part2_agent/](part2_agent/) | Agent harness and the four tools | To do |
+| [part3_justifications/](part3_justifications/) | Tracing, evidence IDs, validator, final assessment | To do |
+| [part4_evaluation/](part4_evaluation/) | Held-out cases, agent metrics, audits, efficiency comparison | To do |
+| [part5_demo/](part5_demo/) | Demo video (link) | To do |
+| [part6_report/](part6_report/) | Final report | To do |
+| [data/](data/) | Dataset notes; raw and processed data (not in git); tables and figures in `data/stats/` | |
+| [References/](References/) | Background papers: SHAP, faithful interpretability, ReAct | |
+| [Code_Exercise_Evidence_Based_Network_Security_Agent.pdf](Code_Exercise_Evidence_Based_Network_Security_Agent.pdf) | The exercise brief | |
+
+------|-------------|
 | [Code_Exercise_Evidence_Based_Network_Security_Agent.pdf](Code_Exercise_Evidence_Based_Network_Security_Agent.pdf) | The full exercise brief: tasks, requirements and assessment criteria |
 | [References/1705.07874v2.pdf](References/1705.07874v2.pdf) | Lundberg & Lee (2017), *A Unified Approach to Interpreting Model Predictions* (SHAP) |
 | [References/2004.03685v3.pdf](References/2004.03685v3.pdf) | Jacovi & Goldberg (ACL 2020), *Towards Faithfully Interpretable NLP Systems* |
@@ -69,28 +82,24 @@ At most 6 pages: introduction, scientific background, methodology (with an archi
 
 ---
 
-## Planned repository layout
-
-*Planned.* This is a suggested structure, not code that exists yet.
+## Repository layout
 
 ```
 .
 ├── README.md
-├── requirements.txt         # pinned dependency versions
-├── configs/                 # agent, model, budget and prompt configuration
-├── data/                    # dataset preparation scripts (raw data is not committed)
-├── detector/                # training and evaluation of the intrusion detector
-├── agent/
-│   ├── harness.py           # tool registry, state, budgets, tracing
-│   └── tools/               # inspect_traffic, run_detector, explain, retrieve_knowledge
-├── knowledge/               # local security corpus and retrieval index
-├── evaluation/              # held-out case set, metrics, audits, efficiency runs
-├── outputs/
-│   ├── traces/              # JSON/JSONL execution traces
-│   ├── reports/             # sample incident report and machine-readable assessment
-│   └── energy/              # raw resource and energy logs
-├── report/                  # final written report
-└── References/              # background papers
+├── data/
+│   ├── README.md                    # dataset version, class selection, data-quality notes
+│   ├── raw/                         # Network_Dataset.csv from Kaggle (not in git)
+│   ├── processed/                   # cleaned_dataset.csv (not in git)
+│   └── stats/                       # summary tables and figures for the report
+├── part1_intrusion_detection/
+│   └── 01_data_preparation.ipynb
+├── part2_agent/                     # harness and tools: inspect, detect, explain, retrieve
+├── part3_justifications/            # traces (JSON/JSONL), evidence IDs, validator
+├── part4_evaluation/                # held-out cases, metrics, efficiency and energy logs
+├── part5_demo/
+├── part6_report/
+└── References/
 ```
 
 ---

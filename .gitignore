@@ -1,0 +1,9 @@
+# Large dataset files (re-create with part1_intrusion_detection/01_data_preparation.ipynb)
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/

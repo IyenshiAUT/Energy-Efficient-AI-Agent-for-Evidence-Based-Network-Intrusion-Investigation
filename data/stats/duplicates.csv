@@ -1,0 +1,5 @@
+attack_category,flows,duplicates,dup_share,unique_flows
+benign,170865,83500,0.489,87365
+dos,632507,121470,0.192,511037
+probe,183293,119,0.001,183174
+bruteforce,28566,196,0.007,28370

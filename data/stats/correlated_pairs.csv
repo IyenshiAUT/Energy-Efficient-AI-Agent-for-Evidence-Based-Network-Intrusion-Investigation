@@ -1,0 +1,5 @@
+feature_a,feature_b,rho
+is_file_transfered,files_total_bytes,0.9859900685989582
+dst_ip_bytes,dst_pkts,0.9690691157453086
+src_ip_bytes,src_pkts,0.9549048872169252
+is_GET_mthd,http_trans_depth,0.9414237613168744
