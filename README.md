@@ -2,7 +2,7 @@
 
 A lightweight, locally run LLM agent that investigates network intrusion alerts. It calls real tools (traffic inspection, an intrusion detector, a model explainer, and security-knowledge retrieval) and justifies each conclusion with evidence that can be traced and checked. The project also measures how much an efficiency improvement saves in resources and what it costs in investigation quality.
 
-> **Status:** Part 1 (data preparation and detector) is done. The agent, evaluation, demo and report are still to do. Each part folder has a README with its checklist.
+> **Status:** Part 1 (data preparation and detector) and Part 2 (agent harness and tools) are done. Justification checks, evaluation, demo and report are still to do. Each part folder has a README with its checklist.
 
 **Deadline:** 20 December 2026, 23:59 (Ireland time)
 
@@ -15,7 +15,7 @@ The work is arranged by the six parts of the exercise.
 | Path | Description | Status |
 |------|-------------|--------|
 | [part1_intrusion_detection/](part1_intrusion_detection/) | Data preparation, detector training and evaluation | Done |
-| [part2_agent/](part2_agent/) | Agent harness and the four tools | To do |
+| [part2_agent/](part2_agent/) | Agent harness and the four tools | Done |
 | [part3_justifications/](part3_justifications/) | Tracing, evidence IDs, validator, final assessment | To do |
 | [part4_evaluation/](part4_evaluation/) | Held-out cases, agent metrics, audits, efficiency comparison | To do |
 | [part5_demo/](part5_demo/) | Demo video (link) | To do |

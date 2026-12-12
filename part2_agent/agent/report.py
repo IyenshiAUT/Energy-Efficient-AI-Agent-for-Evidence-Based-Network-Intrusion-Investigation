@@ -1,0 +1,91 @@
+"""Render a readable incident report (Markdown) from a run's saved files.
+
+Values quoted next to each citation are taken from the saved tool results, not from the model's text,
+so a reader can compare what the agent claimed with what the tools returned.
+"""
+import json
+import os
+
+
+def _load(run_dir):
+    trace = [json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")]
+    a = json.load(open(os.path.join(run_dir, "assessment.json"), encoding="utf-8"))
+    v_path = os.path.join(run_dir, "validation.json")
+    v = json.load(open(v_path, encoding="utf-8")) if os.path.exists(v_path) else None
+    items = {}
+    for t in trace:
+        if t["event"] == "tool_call" and t["status"] == "ok":
+            for it in json.load(open(os.path.join(run_dir, t["result_file"]), encoding="utf-8")).get("evidence", []):
+                items[it["evidence_id"]] = it
+    return trace, a, v, items
+
+
+def _ev(eid, items):
+    it = items.get(eid)
+    if it is None:
+        return f"`{eid}` (**does not resolve**)"
+    if eid.startswith("OBS"):
+        return f"`{eid}` {it['feature']} = {it['value']} ({it['comparison']})"
+    if eid.startswith("DET"):
+        return f"`{eid}` predicted {it['predicted_class']}, scores {it['class_scores']}"
+    if eid.startswith("SHAP") and "." not in eid:
+        w = f"; warning: {it['shortcut_warning']}" if it.get("shortcut_warning") else ""
+        return f"`{eid}` SHAP for {it['target_class']}: base {it['base_value']} -> score {it['target_score']}{w}"
+    if eid.startswith("SHAP"):
+        return f"`{eid}` {it['feature']} = {it['value']}: {it['contribution']:+.4f} to P({it['target_class']}) ({it['direction']})"
+    if eid.startswith("KB"):
+        return f"`{eid}` [{it['passage_id']}] {it['source_title']}"
+    return f"`{eid}`"
+
+
+def render_report(run_dir):
+    trace, a, v, items = _load(run_dir)
+    start = next(t for t in trace if t["event"] == "investigation_start")
+    end = next((t for t in trace if t["event"] == "investigation_end"), {})
+    L = [f"# Incident report: {a['case_id']}", "",
+         f"| | |\n|---|---|\n| Investigation | `{a['investigation_id']}` |\n| Started | {start['timestamp']} |"
+         f"\n| Agent model | {a['model']} (local, Ollama) |\n| Detector | {a['detector_model_id']} |"
+         f"\n| Status | {a['investigation_status']} ({a['stop_reason']}) |", "",
+         "## Decision", "",
+         f"| Decision | Suspected class | Severity | Agent confidence | Human review |\n|---|---|---|---|---|\n"
+         f"| **{a['decision']}** | {a['suspected_class']} | {a['severity']} | {a['confidence']} | "
+         f"{'yes' if a['human_review_recommended'] else 'no'} |", "",
+         a["summary"], "", "## Key findings", ""]
+    for f in a["key_findings"]:
+        L.append(f"- {f['finding']}")
+        for e in f["evidence_ids"]:
+            L.append(f"  - {_ev(e, items)}")
+    L += ["", "## Observed behaviour", "", a["observed_behaviour"], "",
+          "## Model evidence", "", a["model_evidence"], "", "## Security interpretation", ""]
+    for s in a["security_interpretation"]:
+        L.append(f"- {s['claim']}")
+        for e in s["evidence_ids"]:
+            L.append(f"  - {_ev(e, items)}")
+    L += ["", "## Alternative explanations", ""] + [f"- {x}" for x in a["alternative_explanations"]]
+    L += ["", "## Limitations", ""] + [f"- {x}" for x in a["limitations"]]
+    L += ["", "## Recommended response", "", a["recommended_response"], ""]
+    if a.get("harness_overrides"):
+        L += ["**Harness overrides:** " + "; ".join(a["harness_overrides"]), ""]
+
+    L += ["## Sources cited", ""]
+    seen = set()
+    for it in items.values():
+        if it.get("passage_id") and it["evidence_id"] in json.dumps(a) and it["passage_id"] not in seen:
+            seen.add(it["passage_id"])
+            L.append(f"- `{it['passage_id']}`: {it['source_title']}, {it['publisher']}. {it['url']}")
+    L += ["", "## Execution trace", "", "| Call | Tool | Arguments | Status | ms | Evidence IDs |", "|---|---|---|---|---|---|"]
+    for t in trace:
+        if t["event"] == "tool_call":
+            L.append(f"| {t['call_id']} | {t['tool']} | `{json.dumps(t['arguments'])}` | {t['status']} | "
+                     f"{t['duration_ms']:.0f} | {len(t['evidence_ids'])} |")
+    L += ["", f"LLM calls: {end.get('llm_calls')}, tool calls: {end.get('tool_calls')}, tokens in/out: "
+              f"{end.get('prompt_tokens')}/{end.get('output_tokens')}, wall-clock: {end.get('seconds')} s", ""]
+    if v:
+        L += ["## Validation", "",
+              f"- All required tools completed: **{v['all_required_tools_completed']}** {v['required_tools_completed']}",
+              f"- Evidence references resolving: {v['evidence_resolution_rate']:.0%} "
+              f"(unresolved: {v['unresolved_evidence_ids'] or 'none'})",
+              f"- Retrieved passages cited: {', '.join(v['cited_passages']) or 'none'}",
+              f"- Result files intact: {not v['result_file_problems']}",
+              f"- **Valid: {v['valid']}**", ""]
+    return "\n".join(L)

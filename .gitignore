@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+
+# Agent runs and downloaded knowledge originals
+part2_agent/runs/
+part2_agent/knowledge/raw/
