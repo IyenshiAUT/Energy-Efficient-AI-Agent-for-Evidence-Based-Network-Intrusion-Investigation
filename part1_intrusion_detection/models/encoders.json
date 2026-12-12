@@ -19,23 +19,21 @@
       "krb_tcp": 9,
       "dtls": 10,
       "gtpv1": 11,
-      "ayiya": 12,
-      "ldap_udp": 13
+      "ldap_udp": 12
     },
     "conn_state": {
       "REJ": 0,
       "S0": 1,
-      "SF": 2,
-      "RSTR": 3,
+      "RSTR": 2,
+      "SF": 3,
       "RSTRH": 4,
       "S1": 5,
       "RSTO": 6,
       "OTH": 7,
-      "S2": 8,
-      "S3": 9,
+      "S3": 8,
+      "S2": 9,
       "SHR": 10,
-      "SH": 11,
-      "RSTOS0": 12
+      "SH": 11
     },
     "history": {
       "Sr": 0,
@@ -43,21 +41,21 @@
       "ShADTar": 2,
       "ShADar": 3,
       "Dd": 4,
-      "Ar": 5,
-      "ShADadtTFf": 6,
-      "ShADTadttTtTFf": 7,
-      "SrR": 8,
-      "ShADTadtFf": 9,
-      "ShADadttFf": 10,
-      "ShADadFf": 11,
-      "S": 12,
-      "ShADTadtTFf": 13,
-      "Arr": 14,
-      "ShR": 15,
-      "ShAdtDTaFf": 16,
-      "ShAdDaFf": 17,
-      "Sh": 18,
-      "ShADadtFf": 19
+      "ShADTadttTtTFf": 5,
+      "Ar": 6,
+      "SrR": 7,
+      "ShADTadtFf": 8,
+      "ShADadttFf": 9,
+      "ShADadFf": 10,
+      "ShADTadtTFf": 11,
+      "ShAdtDTaFf": 12,
+      "ShR": 13,
+      "Sh": 14,
+      "Arr": 15,
+      "S": 16,
+      "ShADTadtTtfFr": 17,
+      "-": 18,
+      "ShAdtDTafFr": 19
     }
   }
 }

@@ -25,8 +25,8 @@ md("""
 1. **Model selection and tuning** use only the training and validation splits (80% of the data), with **grouped 4-fold cross-validation**: every fold keeps whole session groups together. Notebook 01 showed that one validation split is not enough, because its score moves by up to 0.04 depending on which large groups it receives.
 2. Every candidate model gets the **same tuning budget**, and class balancing is one of the tuned settings, so the comparison is fair.
 3. Models are selected by **mean macro F1** over the folds. The test split plays no part in any choice.
-4. The chosen model is retrained on train + validation and the **test** split is used **once**, at the end, for the final metrics.
-5. Everything learned from data (category codes, benign reference values, model) is fitted on the rows the model is trained on, never on test rows.
+4. The chosen configuration is retrained on the **training split only**. The validation split gives a check on unseen sessions, and the **test** split is used **once**, at the end, for the final metrics.
+5. Everything learned from data for the final detector (category codes, benign reference values, model) is fitted on the **training split only**, as the brief requires. During cross-validation the codes are learned from each fold's training rows.
 
 **Temporal leakage:** the dataset has no timestamps, so a time-based split is not possible. This is stated as a limitation.
 """)
@@ -296,12 +296,16 @@ md("""
 md("""
 ## 5. Train the final model
 
-The chosen configuration is retrained on **all development rows** (train + validation), with category codes learned from those rows. The test split is still untouched.
+The chosen configuration is retrained on the **training split only** (60% of the data), with category codes learned from the same rows, so that all preprocessing and the benign reference come from training data, as the brief requires. Cross-validation used train + validation only to *choose* the configuration. The validation split is then scored as a check on unseen sessions. The test split is still untouched.
 """)
 
 code("""
-encoders = fit_encoders(dev)
-X_dev = encode(dev, encoders)
+train = df[df["split"] == "train"].reset_index(drop=True)
+val = df[df["split"] == "val"].reset_index(drop=True)
+
+encoders = fit_encoders(train)
+X_train, y_train = encode(train, encoders), train["attack_category"]
+X_val, y_val = encode(val, encoders), val["attack_category"]
 X_test, y_test = encode(test, encoders), test["attack_category"]
 
 best_params = json.loads(chosen["params"])
@@ -309,7 +313,7 @@ class_weight = None if chosen["class_weight"] == "none" else chosen["class_weigh
 model = search_space[chosen["model"]][0](class_weight=class_weight, **best_params)
 
 t = time.perf_counter()
-model.fit(X_dev, y_dev)
+model.fit(X_train, y_train)
 train_seconds = time.perf_counter() - t
 
 print(f"Model:         {type(model).__name__}  class_weight={class_weight}  {best_params}")
@@ -318,6 +322,13 @@ if hasattr(model, "n_iter_"):
     print(f"Rounds used:   {model.n_iter_} (x {len(model.classes_)} classes)")
 print(f"Model size:    {model_size_mb(model):.2f} MB")
 print({c: len(m) for c, m in encoders.items()})
+""")
+
+code("""
+# Check on the validation split (unseen session groups; not used to fit anything in the final model)
+val_pred = model.predict(X_val)
+print("Validation macro F1:", round(f1_score(y_val, val_pred, average="macro"), 4))
+dict(zip(classes, f1_score(y_val, val_pred, average=None, labels=classes).round(3)))
 """)
 
 # ---------------------------------------------------------------------------
@@ -336,6 +347,10 @@ metrics = {
     "recall_macro": recall_score(y_test, pred, average="macro"),
     "f1_macro": f1_score(y_test, pred, average="macro"),
     "f1_weighted": f1_score(y_test, pred, average="weighted"),
+    # False-positive rate: share of benign flows flagged as any attack
+    "false_positive_rate": float(((y_test == "benign") & (pred != "benign")).sum() / (y_test == "benign").sum()),
+    # False-negative rate: share of attack flows let through as benign
+    "false_negative_rate": float(((y_test != "benign") & (pred == "benign")).sum() / (y_test != "benign").sum()),
 }
 pd.Series(metrics).round(4).to_frame("test")
 """)
@@ -379,10 +394,11 @@ by_type.sort_values("recall").round(3)
 
 md("""
 **Observation:**
-- **Test macro F1 is 0.907 and accuracy 0.876**, in line with the cross-validation estimate (0.897 ± 0.101). Given the fold spread, any test score between about 0.75 and 1.0 would have been plausible. This one test split is a single draw.
-- **SYN and TCP-ACK floods are now detected perfectly** (100%), and FTP brute force too. In the first version these were the main errors.
-- **UDP flood is completely missed** (0 of 15,518 flows, all predicted as Probe). This one recording explains the low DoS recall (0.81) and the low Probe precision (0.66). Its flows go to port 22 with **63 packets each, against 126 in every training recording**, so the tree has never seen this flood rate and falls back to "unanswered UDP = scan". A single flow cannot tell a slower flood from a scan.
-- Slowloris is 89% correct (errors go to BruteForce); Probe sub-types are 96–100% correct; benign recall is 100%.
+- **Test macro F1 is 0.979 and accuracy 0.991**, close to the validation check (0.982). Every class scores above 0.95 F1.
+- **False-positive rate 2.15%:** 376 of 17,473 benign flows are flagged as an attack, mostly as Probe. **False-negative rate 0.29%:** very few attack flows are let through as benign.
+- SYN, TCP-ACK, UDP flood and FTP brute force are detected almost perfectly (99.9–100%). The weakest sub-types are Slowloris (89.5%, errors go to BruteForce) and OS fingerprinting (96.4%, errors go to benign).
+- **The result is sensitive to the training data.** The cross-validation estimate is lower (0.897 ± 0.101), and an earlier run of this notebook that trained the same configuration on train + validation scored 0.907 on this same test set. The whole difference came from one UDP-flood recording (15,518 flows, port 22, 63 packets per flow): that tree predicted all of them as Probe, while this one detects 99.9%. A depth-8 tree draws different boundaries when a few recordings are added or removed. The switch to training on the training split only was made to follow the brief ("training data only"), not because of that test score.
+- **What to report:** 0.979 is the official test result, with the cross-validation mean (0.897) as the more conservative estimate of performance on unseen recordings.
 """)
 
 # ---------------------------------------------------------------------------
@@ -415,9 +431,9 @@ compare
 
 md("""
 **Observation:**
-- Macro F1 rises from 0.642 to 0.907, and every class improves (BruteForce 0.68 → 0.96, benign 0.77 → 0.99).
+- Macro F1 rises from 0.642 to 0.979, and every class improves (BruteForce 0.68 → 0.95, benign 0.77 → 0.98, DoS 0.57 → 1.00).
 - **Most of the gain comes from the label cleaning, not from the model choice.** The old test set still contained background flows labelled as attacks (16.5% of all unique flows were removed as background in notebook 01), which no flow-level model can classify correctly, and the old training set taught the model that DNS and TLS traffic can be BruteForce.
-- The model also became much smaller (0.41 MB HGB → 0.015 MB tree).
+- The model also became much smaller (0.41 MB HGB → 0.02 MB tree).
 - The two scores are not directly comparable, because the test sets differ. Both are reported in the write-up, with the cleaning stated as a deliberate choice.
 """)
 
@@ -489,21 +505,21 @@ plt.show()
 
 md("""
 **Observation:**
-- SHAP contributions add up exactly to the model's predicted probabilities (difference about 1e-12), so the explanations are faithful to the model.
-- The tree relies mainly on `service`, `dst_port`, `hist_resp_data` (did the server send data?), `is_GET_mthd`, `dst_bytes` and `duration`. Nine features are never used.
-- **`dst_port` is a shortcut risk.** Every SYN and TCP-ACK flood in this dataset targets port 80, so "a lone SYN to port 80" is learned as DoS. A real scan of port 80 would also be called DoS, and a flood against another port could be missed (as the UDP flood shows). The agent should report the port as context, never as proof, and check it against the behaviour features.
-- Engineered features (`hist_resp_data`, `hist_orig_fin`, `handshake_done`) are among the top 10, giving the agent readable evidence such as "the server never sent data".
+- SHAP contributions add up exactly to the model's predicted probabilities (difference about 1e-12), so the explanations are faithful to the model. For this tree the output scale is **probability**, not log-odds.
+- The tree relies mainly on `dst_port` and `hist_resp_data` (did the server send data?), followed by `is_GET_mthd`, `service`, `src_bytes`, `conn_state` and the packet and byte counts. Eight features are never used.
+- **`dst_port` is the strongest feature and a shortcut risk.** Every SYN and TCP-ACK flood in this dataset targets port 80, and BruteForce is almost all port 21. A real scan of port 80 could be called DoS, and an attack on an unusual port could be missed. The agent should report the port as context, never as proof, and check it against the behaviour features.
+- The engineered features `hist_resp_data` and `hist_orig_fin` are in the top 11, giving the agent readable evidence such as "the server never sent data".
 """)
 
 # ---------------------------------------------------------------------------
 md("""
-## 9. Benign reference statistics (development rows only)
+## 9. Benign reference statistics (training split only)
 
-The agent's *inspect traffic* tool compares a suspicious flow with normal traffic, for example "this flow sent 0 bytes back, while normal flows usually receive 120 to 45,000 bytes". These reference values are computed from **benign flows in the development rows** (train + validation, the same rows the model was trained on), so no test information leaks into the agent.
+The agent's *inspect traffic* tool compares a suspicious flow with normal traffic, for example "this flow sent 0 bytes back, while normal flows usually receive 120 to 45,000 bytes". These reference values are computed from **benign flows in the training split only**, so no validation or test information leaks into the agent.
 """)
 
 code("""
-benign_train = dev[dev["attack_category"] == "benign"]
+benign_train = train[train["attack_category"] == "benign"]
 numeric_features = [c for c in features if c not in text_features]
 
 # Numeric features: percentiles of normal traffic
@@ -513,8 +529,52 @@ ref_numeric = ref_numeric[["mean", "5%", "25%", "50%", "75%", "95%"]]
 # Text features: the most common values in normal traffic and their shares
 ref_text = {c: benign_train[c].value_counts(normalize=True).head(5).round(4).to_dict() for c in text_features}
 
-print("Benign development flows used:", len(benign_train))
+print("Benign training flows used:", len(benign_train))
 ref_numeric.round(2)
+""")
+
+# ---------------------------------------------------------------------------
+md("""
+## 9b. Held-out records, predictions and class scores for the agent
+
+The brief asks to retain predictions and class scores for the agent tools. Every test flow gets a random, neutral record ID (for example `rec-3f9a1c`), and the rows are shuffled so that neither the ID nor the row order reveals the class. Three files are written to `data/processed/agent/`:
+
+| File | Contents | Seen by the agent |
+|---|---|---|
+| `records.csv` | Record ID and the 25 model features (the raw values the *inspect traffic* tool reads) | Yes |
+| `predictions.csv` | Record ID, predicted class and the four class scores | Yes (through the detector tool) |
+| `labels.csv` | Record ID, true class and attack sub-type | **No**: only the Part 4 evaluation reads it |
+
+The label columns, `group_id` and `split` are not in the agent files.
+""")
+
+code("""
+AGENT_DIR = "../data/processed/agent/"
+os.makedirs(AGENT_DIR, exist_ok=True)
+
+# Random, unique IDs that say nothing about the class; shuffle the row order too
+rng = np.random.default_rng(SEED)
+ids = pd.Series(rng.choice(16 ** 6, size=len(test), replace=False)).map(lambda x: f"rec-{x:06x}")
+order = rng.permutation(len(test))
+
+scores = model.predict_proba(X_test)
+records = test[features].assign(record_id=ids.values).iloc[order]
+predictions = pd.DataFrame(scores, columns=[f"score_{c}" for c in model.classes_]).round(4)
+predictions.insert(0, "predicted_class", pred)
+predictions.insert(0, "record_id", ids.values)
+predictions = predictions.iloc[order]
+labels = pd.DataFrame({"record_id": ids.values, "attack_category": y_test.values,
+                       "attack_type": test["attack_type"].values}).iloc[order]
+
+records[["record_id"] + features].to_csv(AGENT_DIR + "records.csv", index=False)
+predictions.to_csv(AGENT_DIR + "predictions.csv", index=False)
+labels.to_csv(AGENT_DIR + "labels.csv", index=False)
+
+# Check: no label-related column in the files the agent can read
+leak = {"attack_category", "attack_type", "group_id", "split", "traffic_type"}
+print("Label columns in agent files:", leak & (set(records.columns) | set(predictions.columns)))
+print("Records:", len(records), "| unique IDs:", records["record_id"].nunique())
+predictions.head()
 """)
 
 # ---------------------------------------------------------------------------
@@ -534,7 +594,7 @@ with open(MODEL_DIR + "encoders.json", "w") as f:
 
 # Benign reference for the inspect-traffic tool
 with open(MODEL_DIR + "benign_reference.json", "w") as f:
-    json.dump({"source": "benign flows, train + validation splits (no test rows)", "flows": len(benign_train),
+    json.dump({"source": "benign flows, training split only", "flows": len(benign_train),
                "numeric": ref_numeric.round(4).to_dict(orient="index"), "text": ref_text}, f, indent=2)
 
 # Model card: identity, data, settings, results
@@ -547,12 +607,13 @@ card = {
     "rounds_used": int(model.n_iter_) if hasattr(model, "n_iter_") else None,
     "dataset": "NetsLab-5GORAN-IDD v4, Network_Dataset.csv (Zeek flows)",
     "label_cleaning": "attack flows not involving the attack target 192.168.0.10 removed (notebook 01, Section 6.5)",
-    "split": "session-grouped 60/20/20 (StratifiedGroupKFold on src_ip, dst_ip, dst_port, ip_proto); final model trained on train + val",
+    "split": "session-grouped 60/20/20 (StratifiedGroupKFold on src_ip, dst_ip, dst_port, ip_proto); final model trained on the training split only; validation used as a check",
     "selection": "30 configurations (DT/RF/HGB x 5 settings x class weights none/balanced), grouped 4-fold CV on train + val, "
                  "mean macro F1, smallest model within 1 SE of the best (see results/model_search.csv)",
     "cv_macro_f1": {"mean": round(float(chosen["macro_f1"]), 4), "std": round(float(chosen["std"]), 4)},
     "class_weight": chosen["class_weight"],
-    "training_rows": len(dev),
+    "training_rows": len(train),
+    "validation_macro_f1": round(f1_score(y_val, val_pred, average="macro"), 4),
     "features": features,
     "classes": list(model.classes_),
     "test_metrics": {k: round(v, 4) for k, v in metrics.items()},
@@ -581,21 +642,25 @@ md("""
 
 | Item | Result |
 |---|---|
-| Data | Cleaned labels (background flows removed, notebook 01 Section 6.5), session-grouped split |
+| Data | Cleaned labels (background flows removed, notebook 01 Section 6.5), session-grouped 60 / 20 / 20 split |
 | Selection | 30 configurations (Decision Tree / Random Forest / HGB × 5 settings × with/without balanced weights), grouped 4-fold CV on train + validation, smallest model within 1 SE of the best |
-| Model | Decision Tree, depth 8, at least 5 flows per leaf, balanced class weights |
-| Size and speed | 0.015 MB; trains in 2.4 s; 0.47 ms to score one flow |
+| Model | Decision Tree, depth 8, at least 5 flows per leaf, balanced class weights; trained on the training split only |
+| Size and speed | 0.02 MB; trains in 1.8 s; 0.48 ms to score one flow |
 | Cross-validation | Macro F1 0.897 ± 0.101 (weakest fold about 0.74) |
-| Test (used once) | Accuracy 0.876, macro precision 0.888, macro recall 0.947, **macro F1 0.907** |
-| Test per class (F1) | benign 0.985, dos 0.891, probe 0.791, bruteforce 0.959 |
+| Validation check | Macro F1 0.982 |
+| Test (used once) | Accuracy 0.991, macro precision 0.970, macro recall 0.990, **macro F1 0.979** |
+| Test per class (F1) | benign 0.980, dos 0.997, probe 0.986, bruteforce 0.954 |
+| Test error rates | False-positive rate 2.15% (benign flagged as attack); false-negative rate 0.29% |
 | First version (uncleaned) | Macro F1 0.642, HGB 0.41 MB (`results/v1_uncleaned/`) |
-| Main limitations | UDP flood at an unseen rate is predicted as Probe (0% recall); `dst_port` acts partly as a shortcut; with 47 DoS session groups the score varies strongly with the split |
+| Main limitations | Results depend strongly on which recordings are in training (CV spread ±0.10; the same configuration trained on train + validation missed a whole UDP-flood recording); `dst_port` is the strongest feature and partly a shortcut; Slowloris is the weakest sub-type (89.5%) |
 
-**Saved for the agent (`models/`):** `detector.joblib` (model), `encoders.json` (category codes), `benign_reference.json` (benign statistics from train + validation, for the *inspect traffic* tool) and `model_card.json` (settings, data, selection, metrics, environment).
+**Saved for the agent (`models/`):** `detector.joblib` (model), `encoders.json` (training-split category codes), `benign_reference.json` (benign statistics from the training split, for the *inspect traffic* tool) and `model_card.json` (settings, data, selection, metrics, environment).
+
+**Held-out records (`data/processed/agent/`):** `records.csv` and `predictions.csv` (neutral record IDs, features, predicted class and class scores, no labels) for the agent; `labels.csv` for the Part 4 evaluation only.
 
 **Tables and figures for the report (`results/`):** full model search, best result per model, v1/v2 comparison, confusion matrix, recall by sub-type, and feature importance.
 
-**What this means for the agent:** a *probe* prediction for a long, unanswered UDP flow with many packets could be a flood rather than a scan, and a *dos* prediction that rests mainly on port 80 should be checked against the behaviour features. The agent should state these alternative explanations instead of trusting the label alone.
+**What this means for the agent:** a prediction that rests mainly on `dst_port` should be checked against the behaviour features (server reply, connection state, packet counts), and a *probe* prediction for a long, unanswered flow with many packets could be a flood rather than a scan. The agent should state these alternative explanations instead of trusting the label alone.
 """)
 
 nb = nbf.v4.new_notebook()

@@ -1,5 +1,5 @@
 ,benign,dos,probe,bruteforce
-benign,17465,1,6,1
-dos,131,65945,15503,200
-probe,388,230,30518,5
+benign,17097,2,373,1
+dos,122,81454,3,200
+probe,217,230,30665,29
 bruteforce,0,0,0,2411
