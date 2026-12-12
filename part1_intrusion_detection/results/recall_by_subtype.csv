@@ -1,0 +1,11 @@
+attack_type,class,flows,recall,most_common_error
+benign,benign,17473,0.9995421507468666,probe
+ftp,bruteforce,2411,1.0,-
+icmp,dos,4,0.0,benign
+os_fingerprinting,probe,11694,0.9594663930220626,benign
+portscan_tcp,probe,15422,0.9986383089093502,dos
+portscan_udp,probe,4025,0.9681987577639751,benign
+slowloris,dos,2926,0.8926862611073137,bruteforce
+syn,dos,56603,1.0,-
+tcp_ack,dos,6728,1.0,-
+udp,dos,15518,0.0001288825879623663,probe

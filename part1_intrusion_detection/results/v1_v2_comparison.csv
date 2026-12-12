@@ -1,0 +1,9 @@
+,"v1: uncleaned labels, single validation split","v2: cleaned labels, grouped 4-fold CV"
+model,HistGradientBoostingClassifier,DecisionTreeClassifier
+test rows,161991,132804
+accuracy,0.5895,0.8760203005933557
+macro F1,0.6419,0.9066339166052728
+F1 benign,0.7705,0.9851369264179146
+F1 dos,0.5662,0.891419688418776
+F1 probe,0.5531,0.7909496164213146
+F1 bruteforce,0.6777,0.9590294351630867

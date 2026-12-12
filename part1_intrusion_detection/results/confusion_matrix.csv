@@ -1,0 +1,5 @@
+,benign,dos,probe,bruteforce
+benign,17465,1,6,1
+dos,131,65945,15503,200
+probe,388,230,30518,5
+bruteforce,0,0,0,2411

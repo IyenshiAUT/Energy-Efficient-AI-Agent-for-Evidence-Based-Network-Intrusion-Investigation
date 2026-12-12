@@ -49,20 +49,21 @@ No sampling has been applied yet. The subset keeps every row of the four categor
 
 - **No NaN values**, but Zeek writes `-` for unknown values. In the full file `service` is `-` in 1,162,112 rows ("no service detected"; treat it as its own category) and `history` is `-` in 4,390 rows.
 - **Duplicates:** 205,285 rows in the subset are exact duplicates once `uid` is ignored. Most are in DoS and benign. Remove duplicates, or group them, before splitting, so identical rows can't land in both train and test.
-- **Label noise:** labels come from the capture a flow belongs to, not from each flow's content. Attack captures also contain background traffic. For example, only about 9,000 of the 28,566 BruteForce flows are FTP or SSH; the rest are DNS, SSL and similar. Expect some unavoidable confusion with benign traffic, and mention it in the report.
+- **Label noise:** labels come from the capture a flow belongs to, not from each flow's content. Attack captures also contain background traffic. According to the dataset page, every attack targets the O-Cloud edge server `192.168.0.10`. Almost no benign flow involves it (46 of 87,365 unique flows), but after de-duplication 17.2% of DoS, 15.0% of Probe and 64.4% of BruteForce flows never touch it. Notebook 01 (Section 6.5) removes these background flows from the attack classes and keeps all benign flows. The IP address is used only for this correction, never as a feature. Counts are saved in `data/stats/label_cleaning.csv`.
 - **Host leakage:** the same IP addresses (for example `172.31.0.134`, `172.16.0.2`) appear in several categories with category-specific frequencies. IPs are therefore excluded from features so the model can't learn host identity.
-- **No time or session information:** the file has no timestamp and no capture or session ID. `Network_Dataset.db` (SQLite, 211 MB) was checked on 2026-12-11 and is an exact copy of the CSV, row order included. Attack rows are shuffled (most label runs are 1 row long), so row order can't stand in for sessions either. A time-based or session-based split is therefore not possible from the published flow files. Remove duplicates before a stratified random split, and report this limitation.
-- **Imbalance:** DoS is 22 times larger than BruteForce. Use class weights or resampling on the training split only.
+- **No time or session information:** the file has no timestamp and no capture or session ID. `Network_Dataset.db` (SQLite, 211 MB) was checked on 2026-12-11 and is an exact copy of the CSV, row order included. Attack rows are shuffled (most label runs are 1 row long), so row order can't stand in for sessions either. A time-based or session-based split is therefore not possible from the published flow files. Notebook 01 therefore removes duplicates and uses a session-grouped split (flows grouped by source IP, destination IP, destination port and protocol), and reports the missing time information as a limitation.
+- **Imbalance:** after de-duplication and label cleaning, DoS is 42 times larger than BruteForce (423,025 against 10,091). Any class weighting or resampling is applied to training rows only.
 
 ## Reproduce
 
-Download `Network_Dataset.csv` from Kaggle into `data/raw/`, then run [part1_intrusion_detection/01_data_preparation.ipynb](../part1_intrusion_detection/01_data_preparation.ipynb) from top to bottom. It selects the classes, removes duplicates and unused columns, runs the analysis, and saves the cleaned data and the figures.
+Download `Network_Dataset.csv` from Kaggle into `data/raw/`, then run [part1_intrusion_detection/01_data_preparation.ipynb](../part1_intrusion_detection/01_data_preparation.ipynb) from top to bottom. It verifies the file checksum, selects the classes, removes duplicates, background flows and unused columns, adds engineered features, assigns a session-grouped train / validation / test split, and saves the cleaned data, tables and figures.
 
 | Output | Contents | In git |
 |---|---|---|
 | `data/raw/Network_Dataset.csv` | Original file from Kaggle | No (over 100 MB) |
-| `data/processed/cleaned_dataset.csv` | The four classes, de-duplicated (809,946 flows), model features + `attack_category` + `attack_type` | No |
-| `data/stats/*.csv` | Duplicates per class, feature relevance (effect size and mutual information), correlated pairs | Yes |
+| `data/processed/cleaned_dataset.csv` | The four classes, de-duplicated and label-cleaned (676,183 flows: benign 87,365, dos 423,025, probe 155,702, bruteforce 10,091): 25 model features, `attack_category`, `attack_type`, session `group_id` and the grouped `split` (train / val / test) | No |
+| `data/processed/features.json` | Model feature list and a plain-language description of each feature | No |
+| `data/stats/*.csv` | Duplicates per class, label cleaning per class, feature relevance (effect size and mutual information), correlated pairs, random vs grouped split comparison | Yes |
 | `data/stats/figures/*.png` | Charts for the report | Yes |
 
 Requirements: Python 3.10+, `pandas`, `matplotlib`, `seaborn`, `ipykernel`. Install `truststore` if you're behind antivirus HTTPS scanning such as Avast Web Shield; it lets Python use the Windows certificate store.

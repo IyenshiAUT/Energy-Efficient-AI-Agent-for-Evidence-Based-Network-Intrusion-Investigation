@@ -1,0 +1,5 @@
+attack_category,before,after,removed,removed_share
+dos,511037,423025,88012,0.172
+probe,183174,155702,27472,0.15
+benign,87365,87365,0,0.0
+bruteforce,28370,10091,18279,0.644

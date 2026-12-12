@@ -1,0 +1,8 @@
+model,macro_f1,f1_benign,f1_dos,f1_probe,f1_bruteforce,train_s,size_mb,single_ms
+Decision Tree,0.6492,0.838,0.515,0.534,0.71,2.3,1.23,0.47
+Decision Tree + balanced,0.6431,0.817,0.513,0.534,0.709,2.7,1.28,0.47
+Random Forest,0.6865,0.88,0.538,0.534,0.794,7.0,141.69,5.31
+Random Forest + balanced,0.6634,0.849,0.525,0.534,0.744,7.0,154.68,6.13
+Random Forest + DoS undersampling + balanced,0.6571,0.851,0.522,0.535,0.721,3.2,123.43,5.33
+HGB,0.6804,0.867,0.535,0.534,0.786,7.8,0.66,1.49
+HGB + balanced,0.6689,0.858,0.584,0.558,0.675,6.1,1.43,2.93

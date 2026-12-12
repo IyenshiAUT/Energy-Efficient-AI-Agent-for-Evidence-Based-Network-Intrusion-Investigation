@@ -1,0 +1,104 @@
+{
+  "model_id": "dt-netslab5g-v2",
+  "created_utc": "2026-12-12T00:42:18+00:00",
+  "algorithm": "DecisionTreeClassifier",
+  "parameters": {
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 8,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "rounds_used": null,
+  "dataset": "NetsLab-5GORAN-IDD v4, Network_Dataset.csv (Zeek flows)",
+  "label_cleaning": "attack flows not involving the attack target 192.168.0.10 removed (notebook 01, Section 6.5)",
+  "split": "session-grouped 60/20/20 (StratifiedGroupKFold on src_ip, dst_ip, dst_port, ip_proto); final model trained on train + val",
+  "selection": "30 configurations (DT/RF/HGB x 5 settings x class weights none/balanced), grouped 4-fold CV on train + val, mean macro F1, smallest model within 1 SE of the best (see results/model_search.csv)",
+  "cv_macro_f1": {
+    "mean": 0.8971,
+    "std": 0.1006
+  },
+  "class_weight": "balanced",
+  "training_rows": 543379,
+  "features": [
+    "dst_port",
+    "service",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "conn_state",
+    "history",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "ip_proto",
+    "http_trans_depth",
+    "files_total_bytes",
+    "is_GET_mthd",
+    "is_file_transfered",
+    "byte_ratio",
+    "pkts_per_sec",
+    "src_bytes_per_pkt",
+    "dst_bytes_per_pkt",
+    "hist_len",
+    "handshake_done",
+    "hist_resp_data",
+    "hist_orig_fin",
+    "hist_resp_rst"
+  ],
+  "classes": [
+    "benign",
+    "bruteforce",
+    "dos",
+    "probe"
+  ],
+  "test_metrics": {
+    "accuracy": 0.876,
+    "precision_macro": 0.888,
+    "recall_macro": 0.9465,
+    "f1_macro": 0.9066,
+    "f1_weighted": 0.8814
+  },
+  "test_per_class": {
+    "benign": {
+      "precision": 0.9711,
+      "recall": 0.9995,
+      "f1-score": 0.9851
+    },
+    "dos": {
+      "precision": 0.9965,
+      "recall": 0.8064,
+      "f1-score": 0.8914
+    },
+    "probe": {
+      "precision": 0.663,
+      "recall": 0.98,
+      "f1-score": 0.7909
+    },
+    "bruteforce": {
+      "precision": 0.9213,
+      "recall": 1.0,
+      "f1-score": 0.959
+    }
+  },
+  "efficiency": {
+    "train_seconds": 2.3,
+    "model_size_mb": 0.01,
+    "single_prediction_ms_median": 0.48,
+    "batch_microseconds_per_flow": 0.11
+  },
+  "environment": {
+    "python": "3.14.4",
+    "scikit-learn": "1.9.0",
+    "shap": "0.52.0"
+  }
+}

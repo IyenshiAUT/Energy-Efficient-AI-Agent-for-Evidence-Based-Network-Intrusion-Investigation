@@ -1,0 +1,90 @@
+{
+  "model_id": "hgb-netslab5g-v1",
+  "created_utc": "2026-12-11T18:19:15+00:00",
+  "algorithm": "HistGradientBoostingClassifier",
+  "parameters": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "max_iter": 300,
+    "early_stopping": true,
+    "trees_used": 57,
+    "random_state": 42
+  },
+  "dataset": "NetsLab-5GORAN-IDD v4, Network_Dataset.csv (Zeek flows)",
+  "split": "session-grouped 60/20/20 (StratifiedGroupKFold on src_ip, dst_ip, dst_port, ip_proto)",
+  "training_rows": 485967,
+  "imbalance_handling": "none chosen: balanced weights and DoS undersampling lowered validation macro F1 (see results/model_comparison.csv)",
+  "features": [
+    "dst_port",
+    "service",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "conn_state",
+    "history",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "ip_proto",
+    "http_trans_depth",
+    "files_total_bytes",
+    "is_GET_mthd",
+    "is_file_transfered",
+    "byte_ratio",
+    "pkts_per_sec",
+    "src_bytes_per_pkt",
+    "dst_bytes_per_pkt",
+    "hist_len",
+    "handshake_done",
+    "hist_resp_data",
+    "hist_orig_fin",
+    "hist_resp_rst"
+  ],
+  "classes": [
+    "benign",
+    "bruteforce",
+    "dos",
+    "probe"
+  ],
+  "test_metrics": {
+    "accuracy": 0.5895,
+    "precision_macro": 0.7335,
+    "recall_macro": 0.7002,
+    "f1_macro": 0.6419,
+    "f1_weighted": 0.5892
+  },
+  "test_per_class": {
+    "benign": {
+      "precision": 0.6808,
+      "recall": 0.8875,
+      "f1-score": 0.7705
+    },
+    "dos": {
+      "precision": 0.9467,
+      "recall": 0.4039,
+      "f1-score": 0.5662
+    },
+    "probe": {
+      "precision": 0.3863,
+      "recall": 0.9733,
+      "f1-score": 0.5531
+    },
+    "bruteforce": {
+      "precision": 0.9202,
+      "recall": 0.5363,
+      "f1-score": 0.6777
+    }
+  },
+  "efficiency": {
+    "train_seconds": 3.5,
+    "model_size_mb": 0.41,
+    "single_prediction_ms_median": 1.78,
+    "batch_microseconds_per_flow": 2.72
+  },
+  "environment": {
+    "python": "3.14.4",
+    "scikit-learn": "1.9.0",
+    "shap": "0.52.0"
+  }
+}
