@@ -1,5 +1,6 @@
 """Prompts and the structured final-assessment schema."""
 
+# Instructions sent once at the start: role, objective, tools, how to reason, known detector weaknesses
 SYSTEM_PROMPT = """You are a network security analyst agent. You investigate one alert about a single network flow \
 record (a Zeek connection summary from a 5G O-RAN testbed) and decide whether it is benign, an attack, or whether \
 the evidence is insufficient.
@@ -50,12 +51,15 @@ this record is an attack.
 When you have enough evidence, stop calling tools and reply with a short summary of your reasoning. You will then be \
 asked for the structured final assessment."""
 
+# The alert that starts an investigation
 USER_TEMPLATE = """Alert: network flow record {record_id} was flagged for investigation.
 Investigate it and determine whether it is benign or an attack (and which class), using the tools."""
 
+# Sent by the harness if the model stops before every required tool has succeeded
 REMINDER_TEMPLATE = """You have not yet completed these required tools: {missing}. Every standard investigation needs \
 at least one successful call to each. Call them now, or explain why the evidence cannot be obtained."""
 
+# Last request: write the structured assessment (the reply is constrained to ASSESSMENT_SCHEMA)
 FINAL_TEMPLATE = """Write the final assessment as JSON that matches the schema.
 Rules:
 - Cite only evidence IDs that appear in the tool results above. Available evidence: {evidence_ids}
@@ -69,9 +73,11 @@ wording, e.g. "typical of benign traffic"; do not call a value high or unusual u
 - severity: none (benign), low, medium or high.
 {status_note}"""
 
+# Length limits stop the model from looping (e.g. listing every evidence ID) until the output limit
 IDS = {"type": "array", "items": {"type": "string", "maxLength": 40}, "maxItems": 4}
 TEXT = {"type": "string", "maxLength": 600}
 
+# JSON schema of the final assessment, enforced by Ollama during decoding
 ASSESSMENT_SCHEMA = {
     "type": "object",
     "properties": {

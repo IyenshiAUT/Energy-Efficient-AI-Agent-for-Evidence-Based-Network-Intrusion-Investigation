@@ -51,6 +51,7 @@ class Resources:
 
     # -- helpers ------------------------------------------------------------------------------
     def row(self, record_id):
+        """Look up one record; reject malformed or unknown IDs."""
         if not isinstance(record_id, str) or not re.fullmatch(r"(rec|val)-[0-9a-f]{6}", record_id):
             raise InvalidInput(f"record_id must look like 'rec-1a2b3c', got {record_id!r}")
         if record_id not in self.records.index:
@@ -58,20 +59,21 @@ class Resources:
         return self.records.loc[record_id]
 
     def encode(self, row):
+        """Turn a record into the detector's input (text values -> training-split codes)."""
         x = row[self.features].copy()
         for c in self.text_features:
             x[c] = self.codes[c].get(str(row[c]), self.unseen)
         return pd.DataFrame([x.astype(float).values], columns=self.features)
 
     @property
-    def explainer(self):
+    def explainer(self):                              # created on first use (about 1-2 s)
         if self._explainer is None:
             import shap
             self._explainer = shap.TreeExplainer(self.model)
         return self._explainer
 
     @property
-    def bm25(self):
+    def bm25(self):                                   # search index built on first use
         if self._bm25 is None:
             from rank_bm25 import BM25Okapi
             path = os.path.join(REPO, "part2_agent/knowledge/passages.jsonl")
@@ -85,6 +87,7 @@ STOP = set("a an and are as at be by for from has have in is it its of on or tha
 
 
 def tokenize(text):
+    """Lower-case words without common stop words (used for BM25 search)."""
     return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOP]
 
 
@@ -97,6 +100,7 @@ def fmt(v):
     return v
 
 
+# 0/1 flags: compared by the share of benign flows with the same value, not by percentiles
 BINARY = {"is_GET_mthd", "is_file_transfered", "handshake_done", "hist_resp_data", "hist_orig_fin", "hist_resp_rst"}
 
 
@@ -116,6 +120,7 @@ def benign_position(value, ref):
 
 # -- Tool 1: inspect traffic ----------------------------------------------------------------------
 def inspect_traffic(res, call_no, record_id, features=None):
+    """Observed values of a record, each compared with benign training traffic."""
     row = res.row(record_id)
     feats = features or res.features
     bad = [f for f in feats if f not in res.features]
@@ -126,7 +131,7 @@ def inspect_traffic(res, call_no, record_id, features=None):
         v = row[f]
         item = {"evidence_id": f"OBS{call_no}.{f}", "record_id": record_id, "feature": f,
                 "description": res.descriptions.get(f, ""), "value": fmt(v)}
-        if f in res.text_features:
+        if f in res.text_features:                   # text value: how common is it in benign traffic?
             shares = res.reference["text"][f]
             share = shares.get(str(v))
             item["benign_reference"] = {"most_common_benign_values": shares}
@@ -137,7 +142,7 @@ def inspect_traffic(res, call_no, record_id, features=None):
             share = share1 if int(v) == 1 else 1 - share1
             item["benign_reference"] = {"share_of_benign_flows_with_value_1": round(share1, 4)}
             item["comparison"] = f"{share:.1%} of benign training flows have the value {int(v)}"
-        else:
+        else:                                         # number: which percentile band of benign traffic?
             ref = res.reference["numeric"][f]
             item["benign_reference"] = {k: fmt(ref[k]) for k in ("5%", "25%", "50%", "75%", "95%")}
             item["comparison"] = benign_position(float(v), ref)
@@ -149,6 +154,7 @@ def inspect_traffic(res, call_no, record_id, features=None):
 
 # -- Tool 2: run intrusion detector ---------------------------------------------------------------
 def run_detector(res, call_no, record_id):
+    """Predicted class, class scores and runner-up from the Part 1 detector."""
     X = res.encode(res.row(record_id))
     scores = res.model.predict_proba(X)[0]
     pred = res.classes[int(np.argmax(scores))]
@@ -163,6 +169,7 @@ def run_detector(res, call_no, record_id):
 
 # -- Tool 3: explain prediction -------------------------------------------------------------------
 def explain_prediction(res, call_no, record_id, target_class=None, top_k=6):
+    """SHAP contributions of the top features to the score of one class (default: predicted class)."""
     row = res.row(record_id)
     X = res.encode(row)
     scores = res.model.predict_proba(X)[0]
@@ -171,9 +178,9 @@ def explain_prediction(res, call_no, record_id, target_class=None, top_k=6):
         raise InvalidInput(f"target_class must be one of {res.classes}, got {target!r}")
     top_k = max(1, min(int(top_k), len(res.features)))
     k = res.classes.index(target)
-    sv = np.asarray(res.explainer.shap_values(X))[0, :, k]
+    sv = np.asarray(res.explainer.shap_values(X))[0, :, k]   # one value per feature for class k
     base = float(np.asarray(res.explainer.expected_value)[k])
-    order = np.argsort(-np.abs(sv))[:top_k]
+    order = np.argsort(-np.abs(sv))[:top_k]                  # strongest contributions first
     evidence = [{"evidence_id": f"SHAP{call_no}.{res.features[i]}", "record_id": record_id,
                  "target_class": target, "feature": res.features[i], "value": fmt(row[res.features[i]]),
                  "contribution": round(float(sv[i]), 4),
@@ -197,6 +204,7 @@ def explain_prediction(res, call_no, record_id, target_class=None, top_k=6):
 
 # -- Tool 4: retrieve security knowledge ----------------------------------------------------------
 def retrieve_knowledge(res, call_no, query, top_k=3):
+    """BM25 search over the local corpus; returns passages with IDs and sources."""
     if not isinstance(query, str) or len(tokenize(query)) == 0:
         raise InvalidInput("query must be a non-empty search string")
     top_k = max(1, min(int(top_k), 5))
@@ -216,7 +224,7 @@ def retrieve_knowledge(res, call_no, query, top_k=3):
     return {"query": query, "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus", "evidence": evidence}
 
 
-# -- Registry: what the LLM sees ------------------------------------------------------------------
+# -- Registry: what the LLM sees (names, descriptions and argument schemas) ------------------------------------------------------------------
 TOOLS = {
     "inspect_traffic": inspect_traffic,
     "run_detector": run_detector,
@@ -263,4 +271,5 @@ TOOL_SCHEMAS = [
             "required": ["query"]}}},
 ]
 
+# Every standard investigation needs at least one successful call to each of these
 REQUIRED_TOOLS = ["inspect_traffic", "run_detector", "explain_prediction", "retrieve_knowledge"]

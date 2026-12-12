@@ -26,7 +26,7 @@ def main():
     cfg = load_config(a.config, **{"llm.model": a.model,
                                    "tools.compact_results": True if a.compact else None,
                                    "tools.fail_tools": a.fail_tool})
-    out = Investigation(a.record_id, cfg, label=a.label).run()
+    out = Investigation(a.record_id, cfg, label=a.label).run()     # full loop: tools -> assessment -> validation -> report
     print(json.dumps({"run_dir": out["run_dir"], "decision": out["assessment"]["decision"],
                       "suspected_class": out["assessment"]["suspected_class"],
                       "status": out["assessment"]["investigation_status"],

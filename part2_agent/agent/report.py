@@ -21,6 +21,7 @@ def _load(run_dir):
 
 
 def _ev(eid, items):
+    """One cited evidence ID, with the value taken from the saved tool result."""
     it = items.get(eid)
     if it is None:
         return f"`{eid}` (**does not resolve**)"

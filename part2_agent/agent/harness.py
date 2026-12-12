@@ -27,10 +27,12 @@ REPO = T.REPO
 
 
 def now():
+    """Current UTC time as an ISO string (used for every trace timestamp)."""
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 def load_config(path=None, **overrides):
+    """Read config.yaml and apply command-line overrides such as {"llm.model": "qwen3:8b"}."""
     cfg = yaml.safe_load(open(path or os.path.join(REPO, "part2_agent/config.yaml")))
     for dotted, value in overrides.items():          # e.g. {"llm.model": "qwen3:8b"}
         if value is None:
@@ -50,15 +52,16 @@ class Trace:
         self.dir = run_dir
         self.inv = investigation_id
         os.makedirs(os.path.join(run_dir, "results"), exist_ok=True)
-        self.f = open(os.path.join(run_dir, "trace.jsonl"), "a", encoding="utf-8")
+        self.f = open(os.path.join(run_dir, "trace.jsonl"), "a", encoding="utf-8")   # append-only log
 
     def write(self, event, **fields):
         rec = {"investigation_id": self.inv, "event": event, "timestamp": now(), **fields}
         self.f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
-        self.f.flush()
+        self.f.flush()                                # written immediately, not at the end
         return rec
 
     def save_result(self, call_id, result):
+        # Full tool result to results/<call_id>.json; the SHA-256 lets the validator detect later edits
         path = os.path.join("results", f"{call_id}.json")
         data = json.dumps(result, indent=2, ensure_ascii=False, default=str)
         open(os.path.join(self.dir, path), "w", encoding="utf-8").write(data)
@@ -72,8 +75,8 @@ def llm_view(result, compact):
     """What the model sees of a tool result (the full result is always saved to the trace)."""
     r = copy.deepcopy(result)
     for ev in r.get("evidence", []):
-        ev.pop("record_id", None)
-        if compact:
+        ev.pop("record_id", None)                     # already known to the model
+        if compact:                                   # efficiency option: drop reference tables, shorten passages
             ev.pop("benign_reference", None)
             ev.pop("description", None)
             if "text" in ev:
@@ -83,9 +86,12 @@ def llm_view(result, compact):
 
 
 class Investigation:
+    """State and control of one investigation (one alert = one record ID)."""
+
     def __init__(self, record_id, cfg, resources=None, label=None):
         self.cfg = cfg
         self.record_id = record_id
+        # val-... = validation records (development), rec-... = test records (evaluation)
         self.res = resources or T.Resources("dev" if record_id.startswith("val-") else "test")
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
         self.id = f"inv-{record_id}-{stamp}-{uuid.uuid4().hex[:4]}"
@@ -93,16 +99,18 @@ class Investigation:
         self.dir = out
         self.trace = Trace(out, self.id)
         self.client = Client(host=cfg["llm"]["host"])
+        # The conversation starts with the instructions and the alert; tool results are appended as we go
         self.messages = [{"role": "system", "content": SYSTEM_PROMPT},
                          {"role": "user", "content": USER_TEMPLATE.format(record_id=record_id)}]
         self.evidence = {}             # evidence_id -> {"call_id", "tool", "item"}
-        self.tool_status = {t: [] for t in T.REQUIRED_TOOLS}
+        self.tool_status = {t: [] for t in T.REQUIRED_TOOLS}   # status of every call per required tool
         self.n_tool_calls = self.n_llm_calls = self.tokens_in = self.tokens_out = 0
         self.stop_reason = None
         self.unavailable = set()       # tools that failed max_tool_failures times (not retried again)
 
     # -- budgets ----------------------------------------------------------------------------------
     def budget_exceeded(self):
+        """Name of the first exhausted budget, or None."""
         b = self.cfg["budgets"]
         if time.perf_counter() - self.t0 > b["max_seconds"]:
             return "max_seconds"
@@ -117,14 +125,16 @@ class Investigation:
         llm = self.cfg["llm"]
         t = time.perf_counter()
         start = now()
+        # Send the whole conversation; kw adds either the tool schemas or the final JSON schema
         resp = self.client.chat(model=llm["model"], messages=self.messages, options=llm["options"],
                                 think=llm.get("think", False), **kw)
         dur = time.perf_counter() - t
         self.n_llm_calls += 1
-        tin, tout = resp.prompt_eval_count or 0, resp.eval_count or 0
+        tin, tout = resp.prompt_eval_count or 0, resp.eval_count or 0   # token counts reported by Ollama
         self.tokens_in += tin
         self.tokens_out += tout
         msg = resp.message
+        # Log what the model said and which tools it asked for
         self.trace.write("llm_call", call_id=f"L{self.n_llm_calls}", purpose=purpose, model=llm["model"],
                          started=start, duration_ms=round(dur * 1000, 1), prompt_tokens=tin, output_tokens=tout,
                          content=msg.content,
@@ -139,6 +149,7 @@ class Investigation:
         start, t = now(), time.perf_counter()
         status, result = "ok", None
         try:
+            # Checks before running: unavailable tool, unknown tool, simulated failure (diagnostic runs)
             if name in self.unavailable:
                 raise T.ToolError(f"{name} is unavailable after repeated failures; do not call it again. "
                                   "Conclude with the evidence you have and state the missing evidence as a limitation.")
@@ -147,7 +158,7 @@ class Investigation:
             if name in self.cfg["tools"].get("fail_tools", []):
                 raise T.ToolError(f"{name} is unavailable (simulated failure for the diagnostic experiment)")
             args = dict(args or {})
-            result = T.TOOLS[name](self.res, self.n_tool_calls, **args)
+            result = T.TOOLS[name](self.res, self.n_tool_calls, **args)   # run the real tool
         except T.InvalidInput as e:
             status, result = "invalid_input", {"error": str(e)}
         except TypeError as e:                        # wrong argument names
@@ -157,6 +168,7 @@ class Investigation:
         except Exception as e:                        # unexpected failure inside a tool
             status, result = "error", {"error": f"{type(e).__name__}: {e}"}
         dur = time.perf_counter() - t
+        # Save the result, register its evidence IDs, and update the failure count
         path, digest = self.trace.save_result(call_id, result)
         ev_ids = [ev["evidence_id"] for ev in result.get("evidence", [])] if status == "ok" else []
         for ev in result.get("evidence", []) if status == "ok" else []:
@@ -168,6 +180,7 @@ class Investigation:
         self.trace.write("tool_call", call_id=call_id, tool=name, arguments=args, started=start, status=status,
                          duration_ms=round(dur * 1000, 1), result_file=path, result_sha256=digest,
                          evidence_ids=ev_ids, cached=False)
+        # Return the result to the model, tagged with call ID and status
         content = llm_view(result, self.cfg["tools"].get("compact_results", False)) if status == "ok" \
             else json.dumps({"status": status, **result})
         self.messages.append({"role": "tool", "tool_name": name, "content": f"[{call_id} {status}] {content}"})
@@ -187,6 +200,7 @@ class Investigation:
         return "; ".join(parts) or "(none)"
 
     def missing_tools(self):
+        """Required tools without any successful call yet."""
         return [t for t, s in self.tool_status.items() if "ok" not in s]
 
     # -- main loop --------------------------------------------------------------------------------
@@ -197,13 +211,16 @@ class Investigation:
                          required_tools=T.REQUIRED_TOOLS, model_id=self.res.model_id)
         reminders = 0
         while True:
+            # 1. stop if a budget is used up
             reason = self.budget_exceeded()
             if reason:
                 self.stop_reason = f"budget_exhausted:{reason}"
                 break
+            # 2. ask the model what to do next (it may request one or more tools)
             msg = self.chat("investigate", tools=T.TOOL_SCHEMAS)
             self.messages.append(msg)
             if msg.tool_calls:
+                # 3. run each requested tool, unless the tool-call budget is used up
                 for c in msg.tool_calls:
                     if self.n_tool_calls >= b["max_tool_calls"]:
                         self.messages.append({"role": "tool", "tool_name": c.function.name,
@@ -216,6 +233,7 @@ class Investigation:
                 if self.stop_reason:
                     break
                 continue
+            # 4. the model stopped calling tools: remind it once or twice if a required tool is missing
             missing = self.missing_tools()
             retryable = [t for t in missing if t not in self.unavailable]
             if retryable and reminders < b["max_reminders"]:
@@ -224,11 +242,13 @@ class Investigation:
                 self.messages.append({"role": "user", "content": note})
                 self.trace.write("harness_reminder", missing=retryable)
                 continue
+            # 5. otherwise the investigation phase is over
             self.stop_reason = "agent_finished" if not missing else "agent_finished_incomplete"
             break
         return self.finish()
 
     def finish(self):
+        """Ask for the structured assessment, apply the completeness rule, save, validate and write the report."""
         missing = self.missing_tools()
         complete = not missing
         status_note = ""
@@ -242,23 +262,26 @@ class Investigation:
             evidence_ids=self.evidence_summary(), status_note=status_note)})
         assessment, parse_error = None, None
         try:
+            # format=schema: Ollama constrains the output to valid JSON of this shape
             msg = self.chat("final_assessment", format=ASSESSMENT_SCHEMA)
             assessment = json.loads(msg.content)
         except Exception as e:
             parse_error = f"{type(e).__name__}: {e}"
-        if assessment is None:
+        if assessment is None:                        # fallback if the JSON could not be parsed
             assessment = {"decision": "insufficient_evidence", "suspected_class": "none", "severity": "none",
                           "confidence": "low", "summary": "The final assessment could not be produced.",
                           "key_findings": [], "observed_behaviour": "", "model_evidence": "",
                           "security_interpretation": [], "alternative_explanations": [],
                           "limitations": [f"Final assessment generation failed: {parse_error}"],
                           "recommended_response": "Human review.", "human_review_recommended": True}
+        # Completeness rule: without all required evidence the decision must be insufficient_evidence
         overrides = []
         if not complete and assessment["decision"] != "insufficient_evidence":
             overrides.append(f"decision {assessment['decision']!r} -> 'insufficient_evidence' (required tools missing: {missing})")
             assessment["decision"] = "insufficient_evidence"
             assessment["human_review_recommended"] = True
         elapsed = time.perf_counter() - self.t0
+        # Add harness metadata to the model's assessment
         assessment = {"case_id": self.record_id, "investigation_id": self.id, **assessment,
                       "investigation_status": "complete" if complete else "incomplete",
                       "missing_required_tools": missing, "stop_reason": self.stop_reason,
@@ -273,6 +296,7 @@ class Investigation:
         self.trace.close()
         json.dump([m if isinstance(m, dict) else m.model_dump(exclude_none=True) for m in self.messages],
                   open(os.path.join(self.dir, "messages.json"), "w", encoding="utf-8"), indent=2, default=str)
+        # Structural checks and the readable report are produced from the saved files only
         validation = validate_run(self.dir)
         open(os.path.join(self.dir, "report.md"), "w", encoding="utf-8").write(render_report(self.dir))
         return {"run_dir": self.dir, "assessment": assessment, "validation": validation, "stats": stats}

@@ -30,6 +30,8 @@ def validate_run(run_dir):
     a = json.load(open(os.path.join(run_dir, "assessment.json"), encoding="utf-8"))
     calls = [t for t in trace if t["event"] == "tool_call"]
 
+    # Build the registry of evidence IDs from successful calls, checking each result file on the way
+
     registry, passages, file_problems, registry_passage = {}, set(), [], {}
     for c in calls:
         path = os.path.join(run_dir, c["result_file"])
@@ -47,6 +49,7 @@ def validate_run(run_dir):
                 passages.add(item["passage_id"])
                 registry_passage[item["evidence_id"]] = item["passage_id"]
 
+    # Required tools and citations
     tools_ok = {t: any(c["tool"] == t and c["status"] == "ok" for c in calls) for t in REQUIRED}
     ev, pas = cited_ids(a)
     unresolved_ev = sorted({e for e in ev if e not in registry})

@@ -32,7 +32,7 @@ def main():
     rows = []
     for i, rid in enumerate(ids, 1):
         rs = "dev" if rid.startswith("val-") else "test"
-        resources.setdefault(rs, Resources(rs))
+        resources.setdefault(rs, Resources(rs))      # load data and models once for the whole batch
         out = Investigation(rid, cfg, resources=resources[rs], label=a.label).run()
         s, v = out["assessment"], out["validation"]
         row = {"record_id": rid, "decision": s["decision"], "suspected_class": s["suspected_class"],
