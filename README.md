@@ -24,8 +24,10 @@ The work is arranged by the six parts of the exercise.
 | [References/](References/) | Background papers: SHAP, faithful interpretability, ReAct | |
 | [Code_Exercise_Evidence_Based_Network_Security_Agent.pdf](Code_Exercise_Evidence_Based_Network_Security_Agent.pdf) | The exercise brief | |
 
-------|-------------|
-| [Code_Exercise_Evidence_Based_Network_Security_Agent.pdf](Code_Exercise_Evidence_Based_Network_Security_Agent.pdf) | The full exercise brief: tasks, requirements and assessment criteria |
+### Background papers
+
+| Paper | Reference |
+|-------|-----------|
 | [References/1705.07874v2.pdf](References/1705.07874v2.pdf) | Lundberg & Lee (2017), *A Unified Approach to Interpreting Model Predictions* (SHAP) |
 | [References/2004.03685v3.pdf](References/2004.03685v3.pdf) | Jacovi & Goldberg (ACL 2020), *Towards Faithfully Interpretable NLP Systems* |
 | [References/2210.03629v3.pdf](References/2210.03629v3.pdf) | Yao et al. (ICLR 2023), *ReAct: Synergizing Reasoning and Acting in Language Models* |

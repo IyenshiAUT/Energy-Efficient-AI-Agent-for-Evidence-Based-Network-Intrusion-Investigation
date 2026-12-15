@@ -153,7 +153,13 @@ Issues found during development and how they were fixed:
 | The same search repeated up to 10 times | Identical calls return the cached result (marked with its origin) and count against the budget |
 | GPU out of memory during the final call (other applications using the GPU) | LLM calls retried once; context window reduced to 12,288 tokens |
 
-Example of a conflict leading to an insufficient-evidence decision (development case `val-81dceb`, a TCP-ACK flood): 61% of the DoS score came from `dst_port`, so the agent explained the alternative class (probe), looked up the meaning of Zeek state `RSTRH`, and decided `insufficient_evidence` with human review.
+**Example of conflicting evidence leading to an extra call and an insufficient-evidence decision:** held-out case `rec-eeab18` in the Part 4 batch `eff_baseline_r1`.
+1. The detector predicted `bruteforce` with a score of 0.954.
+2. The agent explained that class, then made a follow-up call to explain the runner-up class `probe`, and searched for both mechanisms.
+3. It noted that port 8000 is not a usual brute-force target and that the behaviour did not match a probe either.
+4. It decided `insufficient_evidence`, with medium confidence, and recommended human review.
+
+The flow was a Slowloris attack, so the detector was wrong and the agent was right to doubt it, although it did not consider Slowloris itself. This behaviour is not reliable: in another Slowloris case with the same wrong prediction (`rec-69819f`), the agent accepted `bruteforce`.
 
 ## Checklist
 - [x] Investigation objective, tool descriptions, architecture, input/output schemas, structured final assessment

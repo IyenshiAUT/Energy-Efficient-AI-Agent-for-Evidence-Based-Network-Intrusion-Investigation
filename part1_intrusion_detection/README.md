@@ -37,7 +37,7 @@ Decision Tree (scikit-learn; depth 8, at least 5 flows per leaf, balanced class 
 
 **Note on the test split:** models and settings were chosen by cross-validation, not by test scores. The final configuration was scored on the test split twice: 0.907 when trained on train + validation, then 0.979 after the change to the training split only, which was made to follow the brief. Because the first score was already known, 0.979 is not a fully untouched estimate; read it together with the cross-validation mean of 0.897 ± 0.101.
 
-Per-class F1 (v2): benign 0.980, dos 0.997, probe 0.986, bruteforce 0.954. False-negative rate (attacks let through as benign): 0.29%.
+Per-class F1 (v2): benign 0.980, dos 0.997, probe 0.986, bruteforce 0.954 (FTP only, see Key findings). False-negative rate (attacks let through as benign): 0.29%.
 
 **Held-out records for the agent (`data/processed/agent/`):** `records.csv` (neutral record IDs and features) and `predictions.csv` (predicted class and four class scores), with no label columns and shuffled rows. `labels.csv` holds the true classes for the Part 4 evaluation only. The v1 files are kept in `results/v1_uncleaned/`. The two test sets differ, because v1 still contained background flows labelled as attacks.
 
@@ -59,4 +59,5 @@ Per-class F1 (v2): benign 0.980, dos 0.997, probe 0.986, bruteforce 0.954. False
 - **Results depend strongly on which recordings are in training.** DoS has only 47 session groups; the CV folds range from about 0.74 to 1.0 macro F1. The same tree trained on train + validation scored 0.907 on the same test set, because it missed one whole UDP-flood recording (15,518 flows). Report 0.979 with the CV mean 0.897 as the conservative estimate.
 - **The detector depends on the port.** Trained without `dst_port`, the same tree falls from 0.982 to 0.659 macro F1 on validation (DoS 0.997 to 0.332, probe 0.987 to 0.482), because a single SYN-flood flow and a single scan flow look almost the same (notebook 02, Section 8b).
 - **The split does not fully separate scans.** Every scanned port forms its own session group, so one scan is spread over train, validation and test. Ignoring the port, 92.8% of probe test flows are identical to a training flow.
+- **SSH brute force is never tested.** All 1,826 SSH flows (5 session groups) fell into the training split, because session groups are never divided. The BruteForce test result (F1 0.954, recall 1.0) therefore covers FTP only, and its 2,411 FTP flows all come from a single session group. It does not show how well the detector recognises SSH password guessing or other FTP attacks.
 - **Limitations:** `dst_port` is the strongest feature and partly a shortcut (all SYN and TCP-ACK floods target port 80, BruteForce port 21). Slowloris is the weakest sub-type (89.5%). See notebook 02, Sections 6 and 8.
