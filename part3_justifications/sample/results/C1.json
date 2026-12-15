@@ -1,10 +1,10 @@
 {
-  "record_id": "val-81dceb",
+  "record_id": "rec-f22193",
   "reference_source": "benign flows of the training split (52419 flows)",
   "evidence": [
     {
       "evidence_id": "OBS1.dst_port",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "dst_port",
       "description": "Destination port (targeted service)",
       "value": 80,
@@ -19,7 +19,7 @@
     },
     {
       "evidence_id": "OBS1.service",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "service",
       "description": "Application protocol recognised by Zeek ('-' = none)",
       "value": "-",
@@ -36,7 +36,7 @@
     },
     {
       "evidence_id": "OBS1.duration",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "duration",
       "description": "Connection duration in seconds",
       "value": 0.0001,
@@ -51,7 +51,7 @@
     },
     {
       "evidence_id": "OBS1.src_bytes",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "src_bytes",
       "description": "Payload bytes sent by the client",
       "value": 0,
@@ -66,7 +66,7 @@
     },
     {
       "evidence_id": "OBS1.dst_bytes",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "dst_bytes",
       "description": "Payload bytes sent back by the server",
       "value": 0,
@@ -81,10 +81,10 @@
     },
     {
       "evidence_id": "OBS1.conn_state",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "conn_state",
       "description": "Zeek connection state (S0 = no reply, SF = normal close, REJ = rejected)",
-      "value": "RSTRH",
+      "value": "REJ",
       "benign_reference": {
         "most_common_benign_values": {
           "SF": 0.8479,
@@ -98,10 +98,10 @@
     },
     {
       "evidence_id": "OBS1.history",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "history",
       "description": "Zeek connection history (upper case = client events, lower case = server events)",
-      "value": "Ar",
+      "value": "Sr",
       "benign_reference": {
         "most_common_benign_values": {
           "Dd": 0.3256,
@@ -115,7 +115,7 @@
     },
     {
       "evidence_id": "OBS1.src_pkts",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "src_pkts",
       "description": "Packets sent by the client",
       "value": 2,
@@ -130,7 +130,7 @@
     },
     {
       "evidence_id": "OBS1.src_ip_bytes",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "src_ip_bytes",
       "description": "IP-level bytes sent by the client (including headers)",
       "value": 80,
@@ -145,7 +145,7 @@
     },
     {
       "evidence_id": "OBS1.dst_pkts",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "dst_pkts",
       "description": "Packets sent by the server",
       "value": 2,
@@ -160,7 +160,7 @@
     },
     {
       "evidence_id": "OBS1.dst_ip_bytes",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "dst_ip_bytes",
       "description": "IP-level bytes sent by the server (including headers)",
       "value": 80,
@@ -175,7 +175,7 @@
     },
     {
       "evidence_id": "OBS1.ip_proto",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "ip_proto",
       "description": "IP protocol number (6 = TCP, 17 = UDP, 1 = ICMP)",
       "value": 6,
@@ -190,7 +190,7 @@
     },
     {
       "evidence_id": "OBS1.http_trans_depth",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "http_trans_depth",
       "description": "Number of HTTP requests in the connection",
       "value": 0,
@@ -205,7 +205,7 @@
     },
     {
       "evidence_id": "OBS1.files_total_bytes",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "files_total_bytes",
       "description": "Bytes of files transferred",
       "value": 0,
@@ -220,7 +220,7 @@
     },
     {
       "evidence_id": "OBS1.is_GET_mthd",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "is_GET_mthd",
       "description": "An HTTP GET request was seen (0/1)",
       "value": 0,
@@ -231,7 +231,7 @@
     },
     {
       "evidence_id": "OBS1.is_file_transfered",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "is_file_transfered",
       "description": "A file was transferred (0/1)",
       "value": 0,
@@ -242,7 +242,7 @@
     },
     {
       "evidence_id": "OBS1.byte_ratio",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "byte_ratio",
       "description": "Server bytes per client byte (how much the server answered)",
       "value": 0,
@@ -257,10 +257,10 @@
     },
     {
       "evidence_id": "OBS1.pkts_per_sec",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "pkts_per_sec",
       "description": "Packets per second in the connection",
-      "value": 66666.6667,
+      "value": 42553.1915,
       "benign_reference": {
         "5%": 0.3498,
         "25%": 15.9386,
@@ -272,7 +272,7 @@
     },
     {
       "evidence_id": "OBS1.src_bytes_per_pkt",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "src_bytes_per_pkt",
       "description": "Average payload bytes per client packet",
       "value": 0,
@@ -287,7 +287,7 @@
     },
     {
       "evidence_id": "OBS1.dst_bytes_per_pkt",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "dst_bytes_per_pkt",
       "description": "Average payload bytes per server packet",
       "value": 0,
@@ -302,7 +302,7 @@
     },
     {
       "evidence_id": "OBS1.hist_len",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "hist_len",
       "description": "Number of events in the connection history",
       "value": 2,
@@ -317,7 +317,7 @@
     },
     {
       "evidence_id": "OBS1.handshake_done",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "handshake_done",
       "description": "TCP handshake completed (0/1)",
       "value": 0,
@@ -328,7 +328,7 @@
     },
     {
       "evidence_id": "OBS1.hist_resp_data",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "hist_resp_data",
       "description": "Server sent data (0/1)",
       "value": 0,
@@ -339,7 +339,7 @@
     },
     {
       "evidence_id": "OBS1.hist_orig_fin",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "hist_orig_fin",
       "description": "Client closed the connection normally (0/1)",
       "value": 0,
@@ -350,7 +350,7 @@
     },
     {
       "evidence_id": "OBS1.hist_resp_rst",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "feature": "hist_resp_rst",
       "description": "Server reset the connection (0/1)",
       "value": 1,

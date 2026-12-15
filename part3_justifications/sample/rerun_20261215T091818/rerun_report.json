@@ -1,6 +1,6 @@
 {
   "run_dir": "part3_justifications/sample",
-  "record_id": "val-81dceb",
+  "record_id": "rec-f22193",
   "replayed_calls": 6,
   "identical_results": 6,
   "all_identical": true,
@@ -15,48 +15,48 @@
       "call_id": "C1",
       "tool": "inspect_traffic",
       "arguments": {
-        "record_id": "val-81dceb"
+        "record_id": "rec-f22193"
       },
       "original_status": "ok",
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 21.4,
-      "original_ms": 14.1
+      "replay_ms": 18.8,
+      "original_ms": 37.0
     },
     {
       "call_id": "C2",
       "tool": "run_detector",
       "arguments": {
-        "record_id": "val-81dceb"
+        "record_id": "rec-f22193"
       },
       "original_status": "ok",
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 26.6,
-      "original_ms": 31.3
+      "replay_ms": 18.8,
+      "original_ms": 52.9
     },
     {
       "call_id": "C3",
       "tool": "explain_prediction",
       "arguments": {
+        "record_id": "rec-f22193",
         "target_class": "dos",
-        "top_k": 6,
-        "record_id": "val-81dceb"
+        "top_k": 6
       },
       "original_status": "ok",
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 1938.1,
-      "original_ms": 5.9
+      "replay_ms": 1966.8,
+      "original_ms": 4.9
     },
     {
       "call_id": "C4",
       "tool": "explain_prediction",
       "arguments": {
-        "record_id": "val-81dceb",
+        "record_id": "rec-f22193",
         "target_class": "probe",
         "top_k": 6
       },
@@ -64,8 +64,8 @@
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 2.4,
-      "original_ms": 2.7
+      "replay_ms": 2.3,
+      "original_ms": 4.4
     },
     {
       "call_id": "C5",
@@ -77,8 +77,8 @@
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 23.9,
-      "original_ms": 2.2
+      "replay_ms": 23.3,
+      "original_ms": 4.3
     },
     {
       "call_id": "C6",
@@ -90,8 +90,8 @@
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 0.6,
-      "original_ms": 0.8
+      "replay_ms": 0.5,
+      "original_ms": 2.1
     }
   ]
 }

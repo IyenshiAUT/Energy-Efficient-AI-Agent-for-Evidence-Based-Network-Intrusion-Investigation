@@ -1,0 +1,138 @@
+{
+  "lean (14B, no closing summary)": {
+    "wall_s": {
+      "change_pct": -22.4,
+      "ci95_pct": [
+        -25.6,
+        -19.0
+      ],
+      "cases_lower": 36
+    },
+    "gpu_wh": {
+      "change_pct": -23.0,
+      "ci95_pct": [
+        -26.2,
+        -19.6
+      ],
+      "cases_lower": 37
+    },
+    "total_wh": {
+      "change_pct": -22.5,
+      "ci95_pct": [
+        -25.7,
+        -19.1
+      ],
+      "cases_lower": 37
+    },
+    "output_tokens": {
+      "change_pct": -27.3,
+      "ci95_pct": [
+        -30.6,
+        -24.0
+      ],
+      "cases_lower": 37
+    },
+    "prompt_tokens": {
+      "change_pct": 8.2,
+      "ci95_pct": [
+        -0.9,
+        18.8
+      ],
+      "cases_lower": 19
+    },
+    "correct_baseline_vs_setup": {
+      "only_first": 2,
+      "only_second": 1,
+      "p": 1
+    },
+    "valid_baseline_vs_setup": {
+      "only_first": 11,
+      "only_second": 1,
+      "p": 0.0063
+    },
+    "same_decision_as_baseline": 32
+  },
+  "smaller model (8B)": {
+    "wall_s": {
+      "change_pct": -48.5,
+      "ci95_pct": [
+        -51.3,
+        -45.4
+      ],
+      "cases_lower": 37
+    },
+    "gpu_wh": {
+      "change_pct": -51.5,
+      "ci95_pct": [
+        -54.3,
+        -48.4
+      ],
+      "cases_lower": 37
+    },
+    "total_wh": {
+      "change_pct": -50.4,
+      "ci95_pct": [
+        -53.2,
+        -47.4
+      ],
+      "cases_lower": 37
+    },
+    "output_tokens": {
+      "change_pct": -16.4,
+      "ci95_pct": [
+        -21.5,
+        -10.7
+      ],
+      "cases_lower": 29
+    },
+    "prompt_tokens": {
+      "change_pct": -63.8,
+      "ci95_pct": [
+        -66.8,
+        -60.2
+      ],
+      "cases_lower": 37
+    },
+    "correct_baseline_vs_setup": {
+      "only_first": 6,
+      "only_second": 2,
+      "p": 0.2891
+    },
+    "valid_baseline_vs_setup": {
+      "only_first": 2,
+      "only_second": 0,
+      "p": 0.5
+    },
+    "same_decision_as_baseline": 26
+  },
+  "between_repeats": {
+    "baseline (14B)": {
+      "same_decisions": 37,
+      "same_output_tokens": 37,
+      "mean_total_wh": [
+        3.03,
+        3.041
+      ],
+      "mean_wall_s": [
+        55.81,
+        55.85
+      ],
+      "mean_abs_difference_per_case_pct": 1.5,
+      "max_abs_difference_per_case_pct": 8.3
+    },
+    "lean (14B, no closing summary)": {
+      "same_decisions": 37,
+      "same_output_tokens": 37,
+      "mean_total_wh": [
+        2.36,
+        2.347
+      ],
+      "mean_wall_s": [
+        43.5,
+        43.17
+      ],
+      "mean_abs_difference_per_case_pct": 1.3,
+      "max_abs_difference_per_case_pct": 3.6
+    }
+  }
+}

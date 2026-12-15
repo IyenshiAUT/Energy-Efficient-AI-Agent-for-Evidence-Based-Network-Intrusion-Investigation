@@ -1,0 +1,82 @@
+{
+  "label": "dev_eff_lean1",
+  "config": {
+    "llm": {
+      "model": "qwen3:14b",
+      "host": "http://localhost:11434",
+      "think": false,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 12288,
+        "num_predict": 2048
+      }
+    },
+    "budgets": {
+      "max_tool_calls": 12,
+      "max_llm_calls": 16,
+      "max_total_tokens": 80000,
+      "max_seconds": 300,
+      "max_reminders": 2,
+      "max_tool_failures": 2
+    },
+    "agent": {
+      "closing_summary": false,
+      "concise_assessment": false
+    },
+    "tools": {
+      "compact_results": false,
+      "fail_tools": []
+    },
+    "output_dir": "part2_agent/runs"
+  },
+  "n_cases": 10,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "driver": "610.88",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_codecarbon": "AMD Ryzen 7 7700 8-Core Processor",
+    "ram_gb": 15.1,
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "codecarbon": {
+    "version": "3.3.3",
+    "cpu_power_w_last": 35.262232243490175,
+    "ram_power_w_last": 10.0
+  },
+  "setup": {
+    "model_cold_load": {
+      "wall_s": 12.21,
+      "gpu_wh": 0.06422,
+      "gpu_wh_from_power": 0.06336,
+      "mean_gpu_w": 18.7,
+      "peak_vram_mb": 11155,
+      "peak_ram_mb": 198
+    },
+    "resources_load": {
+      "wall_s": 2.13,
+      "gpu_wh": 0.00956,
+      "gpu_wh_from_power": 0.01314,
+      "mean_gpu_w": 22.2,
+      "peak_vram_mb": 11155,
+      "peak_ram_mb": 1267
+    },
+    "warmup_case": {
+      "seconds": 41.61,
+      "llm_calls": 8,
+      "tool_calls": 6,
+      "prompt_tokens": 39448,
+      "output_tokens": 1166
+    }
+  },
+  "idle_gpu_w_model_loaded": 16.9,
+  "batch_seconds": 442.3,
+  "batch_gpu_wh": 17.4088,
+  "models_loaded": [
+    {
+      "model": "qwen3:14b",
+      "size": 11168907263,
+      "size_vram": 11168907263
+    }
+  ]
+}

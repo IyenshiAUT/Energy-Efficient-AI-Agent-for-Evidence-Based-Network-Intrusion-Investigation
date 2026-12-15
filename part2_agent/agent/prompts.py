@@ -52,6 +52,24 @@ this record is an attack.
 When you have enough evidence, stop calling tools and reply with a short summary of your reasoning. You will then be \
 asked for the structured final assessment."""
 
+# Efficiency options (config section "agent"). With the default settings the prompts above and below are unchanged.
+CLOSING_SUMMARY = """When you have enough evidence, stop calling tools and reply with a short summary of your reasoning. You will then be \
+asked for the structured final assessment."""
+NO_CLOSING_SUMMARY = """When you have enough evidence, stop calling tools and reply with the single word DONE. Do not write a summary: \
+you will then be asked for the structured final assessment, where you give your reasoning."""
+CONCISE_ASSESSMENT = """
+- Be brief. summary: at most 2 sentences. Each finding and claim: one sentence of at most 20 words. observed_behaviour, \
+model_evidence.summary and recommended_response: one sentence each. Do not repeat the same point in several fields. \
+Keep every evidence ID, conflict, alternative explanation and limitation that matters."""
+
+
+def system_prompt(closing_summary=True):
+    if closing_summary:
+        return SYSTEM_PROMPT
+    assert CLOSING_SUMMARY in SYSTEM_PROMPT
+    return SYSTEM_PROMPT.replace(CLOSING_SUMMARY, NO_CLOSING_SUMMARY)
+
+
 # The alert that starts an investigation
 USER_TEMPLATE = """Alert: network flow record {record_id} was flagged for investigation.
 Investigate it and determine whether it is benign or an attack (and which class), using the tools."""

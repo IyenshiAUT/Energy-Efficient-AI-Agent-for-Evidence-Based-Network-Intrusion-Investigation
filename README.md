@@ -2,7 +2,7 @@
 
 A lightweight, locally run LLM agent that investigates network intrusion alerts. It calls real tools (traffic inspection, an intrusion detector, a model explainer, and security-knowledge retrieval) and justifies each conclusion with evidence that can be traced and checked. The project also measures how much an efficiency improvement saves in resources and what it costs in investigation quality.
 
-> **Status:** Part 1 (data preparation and detector), Part 2 (agent harness and tools) and Part 3 (verifiable justifications) are done. Evaluation, demo and report are still to do. Each part folder has a README with its checklist.
+> **Status:** Part 1 (data preparation and detector), Part 2 (agent harness and tools), Part 3 (verifiable justifications) and Part 4 (evaluation and efficiency comparison) are done, except for the reviewer's confirmation of the manual audit. The demo video and the report are still to do. Each part folder has a README with its checklist.
 
 **Deadline:** 20 December 2026, 23:59 (Ireland time)
 
@@ -17,7 +17,7 @@ The work is arranged by the six parts of the exercise.
 | [part1_intrusion_detection/](part1_intrusion_detection/) | Data preparation, detector training and evaluation | Done |
 | [part2_agent/](part2_agent/) | Agent harness and the four tools | Done |
 | [part3_justifications/](part3_justifications/) | Tracing, evidence IDs, validator, final assessment | Done |
-| [part4_evaluation/](part4_evaluation/) | Held-out cases, agent metrics, audits, efficiency comparison | To do |
+| [part4_evaluation/](part4_evaluation/) | Held-out cases, agent metrics, audits, efficiency comparison | Done, audit confirmation pending |
 | [part5_demo/](part5_demo/) | Demo video (link) | To do |
 | [part6_report/](part6_report/) | Final report | To do |
 | [data/](data/) | Dataset notes; raw and processed data (not in git); tables and figures in `data/stats/` | |

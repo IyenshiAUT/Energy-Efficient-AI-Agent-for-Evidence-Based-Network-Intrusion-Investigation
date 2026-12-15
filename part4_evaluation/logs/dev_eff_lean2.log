@@ -1,0 +1,12 @@
+1/10 val-631175 benign/none valid=True 34.37s 1.340 Wh GPU 
+2/10 val-1f6638 attack/bruteforce valid=True 38.58s 1.545 Wh GPU 
+3/10 val-a88831 insufficient_evidence/dos valid=True 40.79s 1.588 Wh GPU 
+4/10 val-b29476 attack/probe valid=True 41.85s 1.581 Wh GPU 
+5/10 val-2cd030 attack/dos valid=True 37.8s 1.509 Wh GPU 
+6/10 val-81dceb attack/dos valid=True 44.79s 1.761 Wh GPU 
+7/10 val-160398 attack/dos valid=True 40.51s 1.550 Wh GPU 
+8/10 val-929212 attack/probe valid=True 40.22s 1.625 Wh GPU 
+9/10 val-c62239 benign/none valid=True 37.7s 1.518 Wh GPU 
+10/10 val-5f9a04 attack/probe valid=True 40.36s 1.581 Wh GPU 
+mean per case: 39.7s  GPU 1.560 Wh  total 2.111 Wh
+EXIT 0

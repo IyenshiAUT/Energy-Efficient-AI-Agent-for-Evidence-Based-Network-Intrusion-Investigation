@@ -1,74 +1,70 @@
 {
-  "case_id": "val-81dceb",
-  "investigation_id": "inv-val-81dceb-20261212T121309-19d5",
+  "case_id": "rec-f22193",
+  "investigation_id": "inv-rec-f22193-20261215T071915-4d7c",
   "decision": "attack",
   "suspected_class": "dos",
   "severity": "high",
   "confidence": "high",
-  "summary": "The network flow record val-81dceb is classified as a denial-of-service (dos) attack. The evidence includes high packets per second, low connection duration, and a connection state that is not typical of benign traffic. The trained intrusion detector predicted 'dos' with a high score, and the SHAP contributions support this prediction, particularly the destination port (80) and the lack of server data transfer.",
+  "summary": "The network flow record exhibits characteristics consistent with a denial-of-service (dos) attack, including a very short duration, high packets per second, and a server reset. The detector's prediction of 'dos' is supported by the observed behavior, despite the model's known over-reliance on the destination port.",
   "key_findings": [
     {
-      "finding": "The destination port (80) is typical of benign traffic but is a major contributor to the 'dos' prediction.",
-      "evidence_ids": [
-        "OBS1.dst_port",
-        "SHAP3.dst_port"
-      ]
-    },
-    {
-      "finding": "The connection duration is lower than 95% of benign flows, indicating a potential attack.",
+      "finding": "The connection duration is extremely low (0.0001 seconds), which is below the 5th percentile of benign traffic.",
       "evidence_ids": [
         "OBS1.duration"
       ]
     },
     {
-      "finding": "The packets per second is high for benign traffic, which is consistent with a denial-of-service attack.",
+      "finding": "The packets per second (42553.19) is high for benign traffic (between the 75th and 95th percentile).",
       "evidence_ids": [
         "OBS1.pkts_per_sec"
       ]
     },
     {
-      "finding": "The connection state 'RSTRH' is not among the most common values in benign traffic, suggesting an abnormal behavior.",
+      "finding": "The server did not send data (hist_resp_data = 0), which is uncommon for benign traffic (only 10.7% of benign flows have this value).",
       "evidence_ids": [
-        "OBS1.conn_state"
+        "OBS1.hist_resp_data"
       ]
     },
     {
-      "finding": "The trained intrusion detector predicted 'dos' with a high score (0.9992), and the SHAP contributions support this prediction.",
+      "finding": "The server reset the connection (hist_resp_rst = 1), which is rare in benign traffic (only 2.3% of benign flows have this value).",
       "evidence_ids": [
-        "DET2",
-        "SHAP3"
+        "OBS1.hist_resp_rst"
       ]
     },
     {
-      "finding": "The retrieved knowledge about TCP SYN flood attacks aligns with the observed behavior, supporting the 'dos' classification.",
+      "finding": "The detector predicted 'dos' with a high score of 0.9992, and the runner-up class was 'probe' with a score of 0.0007.",
       "evidence_ids": [
-        "KB5.1",
-        "KB5.2",
-        "KB5.3"
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'dst_port' (value 80) contributed the most to the 'dos' prediction (48.76% of the support).",
+      "evidence_ids": [
+        "SHAP3.dst_port"
       ]
     }
   ],
-  "observed_behaviour": "The network flow has a very short duration, high packets per second, and no data transfer from the server, which is consistent with a denial-of-service attack.",
+  "observed_behaviour": "The flow has a very short duration, high packets per second, no data sent by the server, and a server reset. These are consistent with a denial-of-service attack.",
   "model_evidence": {
     "explained_class": "dos",
     "output_scale": "probability of the target class",
     "supporting_features": [
       "SHAP3.dst_port",
-      "SHAP3.hist_resp_data",
-      "SHAP3.service"
+      "SHAP3.hist_resp_data"
     ],
     "opposing_features": [
       "SHAP3.is_GET_mthd",
-      "SHAP3.src_bytes"
+      "SHAP3.src_bytes",
+      "SHAP3.files_total_bytes"
     ],
-    "summary": "The model's prediction of 'dos' is primarily supported by the destination port (80), the lack of server data transfer, and the service field. However, the lack of GET method and low source bytes oppose the prediction."
+    "summary": "The model's prediction of 'dos' is heavily influenced by the destination port (80), which is a known weakness of the model."
   },
   "conflicting_evidence": [
-    "The 'probe' class was also considered, but the SHAP contributions for 'probe' do not strongly support this class, and the retrieved knowledge about port scanning does not align as closely with the observed behavior."
+    "The model's prediction is heavily influenced by the destination port (80), which is a known weakness of the model."
   ],
   "security_interpretation": [
     {
-      "claim": "The observed behavior aligns with a TCP SYN flood attack, which is a known denial-of-service attack mechanism.",
+      "claim": "The observed behavior is consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, causing the victim to instantiate state for half-open connections, which can exhaust resources.",
       "evidence_ids": [
         "KB5.1",
         "KB5.2",
@@ -77,12 +73,12 @@
     }
   ],
   "alternative_explanations": [
-    "The 'probe' class was considered, but the evidence does not strongly support this classification. The retrieved knowledge about port scanning does not align as closely with the observed behavior."
+    "The flow could be a TCP SYN port scan, but the evidence (e.g., high packets per second, no data sent by the server, and a server reset) is more consistent with a denial-of-service attack than a port scan."
   ],
   "limitations": [
-    "The detector relies heavily on the destination port, which may lead to over-reliance on this feature. However, the observed behavior, including high packets per second and low connection duration, supports the 'dos' classification."
+    "The model's prediction is heavily influenced by the destination port (80), which is a known weakness of the model."
   ],
-  "recommended_response": "This is a high-severity denial-of-service attack. Immediate mitigation measures should be taken to prevent further impact on the network and systems. Investigate the source of the attack and implement appropriate defenses, such as rate limiting and SYN flood protection mechanisms, to prevent similar attacks in the future.",
+  "recommended_response": "This flow is highly likely to be a denial-of-service attack. Further investigation is recommended to confirm the attack vector and mitigate potential impacts on the network infrastructure.",
   "human_review_recommended": false,
   "investigation_status": "complete",
   "missing_required_tools": [],

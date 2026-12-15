@@ -1,0 +1,69 @@
+record_id,group,claim_no,verdict,reason,evidence_ids,claim
+rec-2369e6,benign,KF1,S,,OBS1.dst_port,The destination port (443) is typical of benign traffic.
+rec-2369e6,benign,KF2,P,"Zeek text backs 'originator sent a RST after establishment' but lists RSTO as aborted, not as a normal termination (that is SF)",KB5.1,"The connection state 'RSTO' indicates that the originator sent a RST after the connection was established, which is a normal part of TCP connection termination."
+rec-2369e6,benign,KF3,S,,DET2,The trained intrusion detector predicted the class as 'benign' with a high score (0.9995).
+rec-2369e6,benign,KF4,S,,SHAP3.dst_port,The feature 'dst_port' contributed the most to the prediction of 'benign' (contribution: 0.4037).
+rec-2369e6,benign,KF5,S,,SHAP3.hist_resp_data,The feature 'hist_resp_data' contributed positively to the prediction of 'benign' (contribution: 0.1113).
+rec-2369e6,benign,KF6,S,,SHAP3.duration,The feature 'duration' contributed positively to the prediction of 'benign' (contribution: 0.0726).
+rec-2369e6,benign,SI1,U,calls RSTO 'a normal part of TCP termination'; the cited text distinguishes it from normal termination,KB5.1,The 'RSTO' connection state is a normal part of TCP connection termination.
+rec-f0bc8f,benign,KF1,S,,OBS1.dst_port,The destination port (80) is typical of benign traffic.
+rec-f0bc8f,benign,KF2,S,,OBS1.conn_state KB6.1,"The connection state is 'SF' (normal establishment and termination), which is common in benign traffic."
+rec-f0bc8f,benign,KF3,S,,OBS1.duration,The duration of the connection (16.5 seconds) is typical of benign traffic.
+rec-f0bc8f,benign,KF4,S,,DET2,The intrusion detector predicted the class as 'benign' with a high score (0.9995).
+rec-f0bc8f,benign,KF5,S,,SHAP3.dst_port,The feature 'dst_port' (80) strongly supports the 'benign' class.
+rec-f0bc8f,benign,KF6,S,,SHAP3.hist_resp_data,The feature 'hist_resp_data' (server sent data) also supports the 'benign' class.
+rec-f0bc8f,benign,SI1,S,,KB6.1,"The connection state 'SF' indicates a normal establishment and termination of a connection, which is consistent with the observed traffic."
+rec-f0bc8f,benign,SI2,P,cites SYN-flood passages only; other DoS types such as slow HTTP on port 80 are not ruled out,KB5.1 KB5.2 KB5.3,The 'dos' class is not supported by the observed traffic features or the knowledge retrieved.
+rec-de3dbd,attack,KF1,S,,OBS1.dst_port SHAP3.dst_port,The destination port (80) is typical of benign traffic but is a major contributor to the 'dos' prediction.
+rec-de3dbd,attack,KF2,S,,OBS1.conn_state,The connection state (REJ) is not among the most common values in benign traffic.
+rec-de3dbd,attack,KF3,S,,OBS1.pkts_per_sec,The packets per second (9367.68) is high for benign traffic (between the 75th and 95th percentile).
+rec-de3dbd,attack,KF4,S,,OBS1.hist_resp_data,"The server did not send data (hist_resp_data = 0), which is uncommon for benign traffic."
+rec-de3dbd,attack,KF5,S,,DET2,The trained intrusion detector predicted the class as 'dos' with a high score of 0.9992.
+rec-de3dbd,attack,KF6,S,,SHAP3.dst_port,The SHAP explanation for 'dos' indicates that the feature 'dst_port' contributed the most (60.6% of the support).
+rec-de3dbd,attack,SI1,P,"passages describe half-open connections, but the observed state REJ means the server refused the connection, so none was left half-open",KB5.1 KB5.2 KB5.3,"The observed behavior aligns with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, causing memory exhaustion by creating half-open connections."
+rec-99c1ad,attack,KF1,S,,OBS1.dst_port,The destination port (12556) is higher than 95% of benign flows.
+rec-99c1ad,attack,KF2,S,,OBS1.duration,The connection duration is lower than 95% of benign flows.
+rec-99c1ad,attack,KF3,S,,OBS1.conn_state,"The connection state is 'S0' (no reply), which is observed in 5.2% of benign flows."
+rec-99c1ad,attack,KF4,S,,DET2,The trained intrusion detector predicted the class as 'probe' with a high score of 0.999.
+rec-99c1ad,attack,KF5,S,,SHAP3.dst_port SHAP3,"The SHAP explanation supports the prediction of 'probe', with the destination port contributing 55% of the support."
+rec-99c1ad,attack,KF6,U,"cited passage is about 802.11 Wi-Fi probe requests, not port scanning",KB4.2,The retrieved knowledge supports the interpretation of the 'probe' class as network scanning and reconnaissance activities.
+rec-99c1ad,attack,SI1,U,same off-topic Wi-Fi passage,KB4.2,The 'probe' class is associated with network scanning and reconnaissance activities.
+rec-f54a5e,attack,KF1,S,,OBS1.dst_port,"The destination port (dst_port) is 21, which is significantly lower than the 95th percentile of benign flows (below the 5th percentile)."
+rec-f54a5e,attack,KF2,S,,OBS1.service,"The service field is identified as 'ftp,' which is not among the most common values in benign training flows."
+rec-f54a5e,attack,KF3,S,,DET2,The trained intrusion detector predicted the class as 'bruteforce' with a class score of 1.0.
+rec-f54a5e,attack,KF4,S,,SHAP3.dst_port SHAP3.hist_resp_data,The SHAP contributions indicate that the destination port (dst_port) and the server response data (hist_resp_data) are the main features supporting the 'bruteforce' prediction.
+rec-f54a5e,attack,KF5,S,,KB4.1 KB4.3,FTP (port 21) is a common target for brute force attacks.
+rec-f54a5e,attack,SI1,S,,KB4.1 KB4.3,FTP (port 21) is a common target for brute force attacks.
+rec-f1f481,difficult: missed ICMP flood,KF1,S,,DET2,The intrusion detector predicted the class as 'benign' with a high score of 0.913.
+rec-f1f481,difficult: missed ICMP flood,KF2,S,,SHAP3.conn_state SHAP3.history SHAP3.dst_port,"The connection state (OTH) and history (-) support the 'benign' prediction, while the destination port (0) opposes it."
+rec-f1f481,difficult: missed ICMP flood,KF3,P,"SHAP values are right, but that says nothing about whether the behaviour fits a probe",SHAP4.dst_port SHAP4.conn_state SHAP4.history,"The runner-up class 'probe' is not strongly supported by the observed behavior, and the detector's reliance on dst_port for this class is known to be a weakness."
+rec-f1f481,difficult: missed ICMP flood,KF4,U,1.1 million packets in one flow is called 'not typical of DoS'; nothing cited says so and it is what a flood looks like,OBS1.src_pkts OBS1.src_ip_bytes,"The observed traffic has a high number of packets and bytes, but this is not typical of attack classes like DoS or brute force."
+rec-f1f481,difficult: missed ICMP flood,SI1,P,one of two passages describes a scan type; the other is about password guessing,KB5.1 KB5.3,"The 'probe' class is typically associated with scanning and reconnaissance, such as port scanning and OS fingerprinting."
+rec-f1f481,difficult: missed ICMP flood,SI2,U,claim about normal connections cites a password-guessing passage and the SHAP paper,KB6.1 KB6.2,"Benign traffic typically involves normal connection establishment and termination, with typical values for features like duration, bytes, and packets."
+rec-f1f481,difficult: missed ICMP flood,SI3,U,claim about flooding cites a password-guessing passage and out-of-band management advice,KB7.1 KB7.3,"DoS attacks often involve flooding or resource exhaustion, such as TCP SYN floods and UDP floods."
+rec-5ad900,difficult: false alarm,KF1,S,,OBS1.dst_port,The destination port (dst_port) is significantly higher than the 95th percentile of benign flows.
+rec-5ad900,difficult: false alarm,KF2,S,,DET2,The intrusion detector predicted the class as 'probe' with a score of 0.5288.
+rec-5ad900,difficult: false alarm,KF3,S,,SHAP3.dst_port,The feature 'dst_port' contributes the most (84.2%) to the prediction of the 'probe' class.
+rec-5ad900,difficult: false alarm,KF4,U,Wi-Fi probe-request passage cited for port scanning,KB4.3,"The 'probe' class is associated with scanning or reconnaissance activities, such as TCP SYN port scans or OS fingerprinting."
+rec-5ad900,difficult: false alarm,SI1,U,same off-topic Wi-Fi passage,KB4.3,"The 'probe' class is associated with scanning or reconnaissance activities, such as TCP SYN port scans or OS fingerprinting."
+rec-69819f,difficult: wrong class,KF1,S,,DET2,The intrusion detector predicted the class as 'bruteforce' with a high score of 0.9539.
+rec-69819f,difficult: wrong class,KF2,S,,SHAP3.hist_len SHAP3.duration SHAP3.dst_port,"The SHAP explanation supports the 'bruteforce' prediction with features like hist_len, duration, and dst_port."
+rec-69819f,difficult: wrong class,KF3,S,,OBS1.dst_port,The destination port (8000) is high for benign traffic (between the 75th and 95th percentile).
+rec-69819f,difficult: wrong class,KF4,S,,OBS1.duration,The connection duration (26.141 seconds) is high for benign traffic (between the 75th and 95th percentile).
+rec-69819f,difficult: wrong class,KF5,S,,OBS1.byte_ratio,The byte ratio (0) is low for benign traffic (between the 5th and 25th percentile).
+rec-69819f,difficult: wrong class,KF6,S,,KB4.3,"Brute force attacks typically target common ports such as SSH (22/TCP), FTP (21/TCP), and HTTP (80/TCP & 443/TCP)."
+rec-69819f,difficult: wrong class,SI1,S,,KB4.3,"Brute force attacks typically target common ports such as SSH (22/TCP), FTP (21/TCP), and HTTP (80/TCP & 443/TCP)."
+rec-69819f,difficult: wrong class,SI2,S,,KB4.1,Bruteforce attacks may involve systematic guessing of passwords using a list of common passwords.
+rec-5791ab,"difficult: abstained, detector right",KF1,S,,OBS1.dst_port SHAP3.dst_port SHAP3.hist_resp_data SHAP3.conn_state,"The destination port (80) is typical of benign traffic, but the detector heavily relies on this feature for its prediction."
+rec-5791ab,"difficult: abstained, detector right",KF2,S,,OBS1.conn_state,"The connection state is 'REJ' (rejected), which is not typical of benign traffic."
+rec-5791ab,"difficult: abstained, detector right",KF3,S,,OBS1.pkts_per_sec,"The packet rate (2021.22 packets per second) is high for benign traffic, which could indicate a potential attack."
+rec-5791ab,"difficult: abstained, detector right",KF4,S,,OBS1.hist_resp_data,"The server did not send any data (hist_resp_data = 0), which is not typical of benign traffic."
+rec-5791ab,"difficult: abstained, detector right",SI1,P,half-open mechanism does not match the observed REJ state,KB5.1 KB5.2 KB5.3,"The observed behavior could be consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, causing memory exhaustion by creating half-open connections."
+rec-5791ab,"difficult: abstained, detector right",SI2,P,"SYN scan is plausible, but the passages cover NULL/FIN/Xmas and Window scans",KB6.1 KB6.2 KB6.3,"The observed behavior could also be consistent with a TCP SYN port scan, where the attacker sends SYN packets to determine if a port is open or closed, and the server responds with a RST if the port is closed."
+rec-eeab18,"difficult: abstained, detector wrong",KF1,S,,OBS1.dst_port,The destination port (8000) is high for benign traffic (between the 75th and 95th percentile).
+rec-eeab18,"difficult: abstained, detector wrong",KF2,S,,OBS1.duration,The duration (26.1385 seconds) is high for benign traffic (between the 75th and 95th percentile).
+rec-eeab18,"difficult: abstained, detector wrong",KF3,S,,OBS1.byte_ratio,The byte ratio (0) is low for benign traffic (between the 5th and 25th percentile).
+rec-eeab18,"difficult: abstained, detector wrong",KF4,S,,DET2 KB5.1 KB5.2 KB5.3,"The detector predicted 'bruteforce' with a high score (0.9539), but the observed behavior does not align with known brute force attack patterns."
+rec-eeab18,"difficult: abstained, detector wrong",KF5,P,'does not align with probe' is asserted; the general scan passages do not show why,DET2 KB6.1 KB6.2 KB6.3,The runner-up class 'probe' does not align with the observed behavior.
+rec-eeab18,"difficult: abstained, detector wrong",SI1,S,,KB5.1 KB5.2 KB5.3,"Brute force attacks typically target common ports such as SSH (22/TCP), FTP (21/TCP), and HTTP (80/TCP)."
+rec-eeab18,"difficult: abstained, detector wrong",SI2,S,,KB6.1 KB6.2 KB6.3,Probe attacks typically involve scanning IP blocks and gathering information about hosts.

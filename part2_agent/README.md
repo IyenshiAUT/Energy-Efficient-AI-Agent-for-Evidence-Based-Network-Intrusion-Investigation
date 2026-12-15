@@ -107,6 +107,15 @@ Generation settings: temperature 0, seed 42, context 12,288 tokens (investigatio
 
 **Hardware:** AMD 8-core CPU (Family 25 Model 97), 16 GB RAM, NVIDIA GeForce RTX 5060 Ti 16 GB (driver 610.88), Windows 11. The model runs entirely on the local GPU.
 
+**Efficiency options** (Part 4; the values in [config.yaml](config.yaml) are the baseline):
+
+| Option | Baseline | Effect when changed |
+|---|---|---|
+| `agent.closing_summary` | `true` | `false`: the model ends the tool phase with the word DONE instead of a free-text summary. Less energy, but more invented evidence IDs (see [Part 4](../part4_evaluation/README.md)) |
+| `agent.concise_assessment` | `false` | `true`: asks for shorter sentences; all fields stay required |
+| `tools.compact_results` | `false` | `true`: shorter tool results are sent to the model; full results are still saved |
+| `llm.model` | `qwen3:14b` | `qwen3:8b` was tested as the smaller model |
+
 The system prompt includes the detector's **known weaknesses**, found on the training and validation data in Part 1 (reliance on `dst_port`, Slowloris and OS-fingerprinting confusions, no context beyond one flow), so the agent checks them instead of trusting the detector score.
 
 ## Knowledge collection ([knowledge/](knowledge/))

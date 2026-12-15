@@ -19,7 +19,8 @@ import yaml
 from ollama import Client
 
 from . import tools as T
-from .prompts import (ASSESSMENT_SCHEMA, FINAL_TEMPLATE, REMINDER_TEMPLATE, SYSTEM_PROMPT, USER_TEMPLATE)
+from .prompts import (ASSESSMENT_SCHEMA, CONCISE_ASSESSMENT, FINAL_TEMPLATE, REMINDER_TEMPLATE, USER_TEMPLATE,
+                      system_prompt)
 from .report import render_report
 from .factcheck import factcheck_run
 from .validate import validate_run
@@ -101,7 +102,8 @@ class Investigation:
         self.trace = Trace(out, self.id)
         self.client = Client(host=cfg["llm"]["host"])
         # The conversation starts with the instructions and the alert; tool results are appended as we go
-        self.messages = [{"role": "system", "content": SYSTEM_PROMPT},
+        self.agent_cfg = cfg.get("agent", {})          # efficiency options; absent in older stored configs
+        self.messages = [{"role": "system", "content": system_prompt(self.agent_cfg.get("closing_summary", True))},
                          {"role": "user", "content": USER_TEMPLATE.format(record_id=record_id)}]
         self.evidence = {}             # evidence_id -> {"call_id", "tool", "item"}
         self.tool_status = {t: [] for t in T.REQUIRED_TOOLS}   # status of every call per required tool
@@ -293,6 +295,8 @@ class Investigation:
                            "state what is missing under limitations.")
         if self.stop_reason and self.stop_reason.startswith("budget"):
             status_note += f" The investigation stopped because a budget was exhausted ({self.stop_reason})."
+        if self.agent_cfg.get("concise_assessment", False):
+            status_note = CONCISE_ASSESSMENT.strip() + ("\n" + status_note if status_note else "")
         self.messages.append({"role": "user", "content": FINAL_TEMPLATE.format(
             evidence_ids=self.evidence_summary(), status_note=status_note)})
         assessment, parse_error = None, None

@@ -1,0 +1,18 @@
+{
+  "rows": 411182,
+  "refit_agrees_with_saved_model": 1.0,
+  "load_and_encode": {
+    "seconds": 1.3,
+    "cpu_ram_wh_modelled": 0.0203
+  },
+  "final_fit": {
+    "repeats": 20,
+    "mean_seconds": 1.71,
+    "cpu_ram_wh_modelled": 0.02623
+  },
+  "model_search_120_fits": {
+    "fit_seconds": 377.9,
+    "cpu_ram_wh_estimated": 5.78
+  },
+  "modelled_power_w_during_fit": 55.1
+}

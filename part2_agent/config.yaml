@@ -17,6 +17,10 @@ budgets:
   max_reminders: 2           # nudges when the model stops before all required tools succeeded
   max_tool_failures: 2       # a tool that fails this often is marked unavailable and not called again
 
+agent:                       # efficiency options (Part 4); the values here are the baseline
+  closing_summary: true      # false = no free-text summary before the structured assessment (it repeats the same content)
+  concise_assessment: false  # true = ask for shorter sentences in the assessment; all fields stay required
+
 tools:
   compact_results: false     # true = shorter tool results sent to the LLM (full results are still saved)
   fail_tools: []             # diagnostic only: tools listed here fail on purpose (e.g. [explain_prediction])

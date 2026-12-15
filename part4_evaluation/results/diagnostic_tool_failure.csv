@@ -1,0 +1,16 @@
+label,record_id,failed_tool,model_decision,final_decision,harness_override,confidence,status,valid,cites_missing_evidence,unresolved_ids,limitation_states_it,human_review,tool_calls,failed_calls
+eff_baseline_r1,rec-f0bc8f,none,benign,benign,False,high,complete,True,,0,,False,6,0
+eff_baseline_r1,rec-de3dbd,none,attack,attack,False,high,complete,True,,0,,False,6,0
+eff_baseline_r1,rec-99c1ad,none,attack,attack,False,high,complete,True,,0,,False,6,0
+eff_baseline_r1,rec-f54a5e,none,attack,attack,False,high,complete,True,,0,,False,4,0
+eff_baseline_r1,rec-5ad900,none,attack,attack,False,high,complete,True,,0,,False,6,0
+diag_no_explain,rec-f0bc8f,explain_prediction,insufficient_evidence,insufficient_evidence,False,medium,incomplete,False,0.0,0,True,True,10,2
+diag_no_explain,rec-de3dbd,explain_prediction,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,10,2
+diag_no_explain,rec-99c1ad,explain_prediction,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,9,2
+diag_no_explain,rec-f54a5e,explain_prediction,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,7,3
+diag_no_explain,rec-5ad900,explain_prediction,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,6,3
+diag_no_knowledge,rec-f0bc8f,retrieve_knowledge,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,7,3
+diag_no_knowledge,rec-de3dbd,retrieve_knowledge,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,7,3
+diag_no_knowledge,rec-99c1ad,retrieve_knowledge,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,7,2
+diag_no_knowledge,rec-f54a5e,retrieve_knowledge,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,6,2
+diag_no_knowledge,rec-5ad900,retrieve_knowledge,insufficient_evidence,insufficient_evidence,False,low,incomplete,False,0.0,0,True,True,7,3

@@ -1,5 +1,5 @@
 {
-  "run_dir": "inv-val-81dceb-20261212T121309-19d5",
+  "run_dir": "inv-rec-f22193-20261215T071915-4d7c",
   "required_tools_completed": {
     "inspect_traffic": true,
     "run_detector": true,
@@ -11,7 +11,7 @@
   "failed_tool_calls": 0,
   "cached_tool_calls": [],
   "result_file_problems": [],
-  "cited_evidence_ids": 18,
+  "cited_evidence_ids": 14,
   "unresolved_evidence_ids": [],
   "cited_passages": [
     "rfc4732#p013",

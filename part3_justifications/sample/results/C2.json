@@ -2,7 +2,7 @@
   "evidence": [
     {
       "evidence_id": "DET2",
-      "record_id": "val-81dceb",
+      "record_id": "rec-f22193",
       "model_id": "dt-netslab5g-v2",
       "algorithm": "DecisionTreeClassifier",
       "predicted_class": "dos",

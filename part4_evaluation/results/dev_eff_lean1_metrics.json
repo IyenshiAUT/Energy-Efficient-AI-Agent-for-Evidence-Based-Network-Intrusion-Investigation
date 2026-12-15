@@ -1,0 +1,40 @@
+{
+  "label": "dev_eff_lean1",
+  "n_cases": 10,
+  "agent_accuracy": 0.9,
+  "detector_accuracy_same_cases": 0.9,
+  "agent_macro_f1": 0.889,
+  "detector_macro_f1_same_cases": 0.889,
+  "coverage": 1.0,
+  "accuracy_on_decided_cases": 0.9,
+  "agent_detector_agreement": 1.0,
+  "abstained": 0,
+  "abstention_rate": 0.0,
+  "incomplete_rate": 0.0,
+  "n_benign_cases": 1,
+  "agent_false_positive_rate": 0.0,
+  "agent_missed_attacks": 1,
+  "valid_rate": 0.9,
+  "complete_rate": 1.0,
+  "mean_evidence_resolution": 0.988,
+  "evidence_ids_resolved": "188/190",
+  "claims_checked": 82,
+  "auto_unsupported_claim_rate": 0.0,
+  "runs_with_model_evidence_problems": 3,
+  "confidence_counts": {
+    "high": 8,
+    "medium": 2
+  },
+  "accuracy_when_high_confidence": 0.875,
+  "mean_seconds": 43.9,
+  "mean_tool_calls": 6.3,
+  "mean_llm_calls": 8.3,
+  "mean_total_tokens": 43089,
+  "by_slice": {
+    "dev": {
+      "n": 10,
+      "agent_acc": 0.9,
+      "detector_acc": 0.9
+    }
+  }
+}

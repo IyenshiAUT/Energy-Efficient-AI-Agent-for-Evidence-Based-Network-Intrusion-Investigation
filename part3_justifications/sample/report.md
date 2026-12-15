@@ -1,9 +1,9 @@
-# Incident report: val-81dceb
+# Incident report: rec-f22193
 
 | | |
 |---|---|
-| Investigation | `inv-val-81dceb-20261212T121309-19d5` |
-| Started | 2026-12-12T12:13:09.997+00:00 |
+| Investigation | `inv-rec-f22193-20261215T071915-4d7c` |
+| Started | 2026-12-15T07:19:15.187+00:00 |
 | Agent model | qwen3:14b (local, Ollama) |
 | Detector | dt-netslab5g-v2 |
 | Status | complete (agent_finished) |
@@ -14,70 +14,66 @@
 |---|---|---|---|---|
 | **attack** | dos | high | high | no |
 
-The network flow record val-81dceb is classified as a denial-of-service (dos) attack. The evidence includes high packets per second, low connection duration, and a connection state that is not typical of benign traffic. The trained intrusion detector predicted 'dos' with a high score, and the SHAP contributions support this prediction, particularly the destination port (80) and the lack of server data transfer.
+The network flow record exhibits characteristics consistent with a denial-of-service (dos) attack, including a very short duration, high packets per second, and a server reset. The detector's prediction of 'dos' is supported by the observed behavior, despite the model's known over-reliance on the destination port.
 
 ## Key findings
 
-- The destination port (80) is typical of benign traffic but is a major contributor to the 'dos' prediction.
-  - `OBS1.dst_port` dst_port = 80 (typical of benign traffic (between the 25th and 75th percentile))
-  - `SHAP3.dst_port` dst_port = 80: +0.4843 to P(dos) (supports)
-- The connection duration is lower than 95% of benign flows, indicating a potential attack.
+- The connection duration is extremely low (0.0001 seconds), which is below the 5th percentile of benign traffic.
   - `OBS1.duration` duration = 0.0001 (LOWER than 95% of benign flows (below the 5th percentile))
-- The packets per second is high for benign traffic, which is consistent with a denial-of-service attack.
-  - `OBS1.pkts_per_sec` pkts_per_sec = 66666.6667 (high for benign traffic (between the 75th and 95th percentile))
-- The connection state 'RSTRH' is not among the most common values in benign traffic, suggesting an abnormal behavior.
-  - `OBS1.conn_state` conn_state = RSTRH (not among the 5 most common values in benign training flows)
-- The trained intrusion detector predicted 'dos' with a high score (0.9992), and the SHAP contributions support this prediction.
+- The packets per second (42553.19) is high for benign traffic (between the 75th and 95th percentile).
+  - `OBS1.pkts_per_sec` pkts_per_sec = 42553.1915 (high for benign traffic (between the 75th and 95th percentile))
+- The server did not send data (hist_resp_data = 0), which is uncommon for benign traffic (only 10.7% of benign flows have this value).
+  - `OBS1.hist_resp_data` hist_resp_data = 0 (10.7% of benign training flows have the value 0)
+- The server reset the connection (hist_resp_rst = 1), which is rare in benign traffic (only 2.3% of benign flows have this value).
+  - `OBS1.hist_resp_rst` hist_resp_rst = 1 (2.3% of benign training flows have the value 1)
+- The detector predicted 'dos' with a high score of 0.9992, and the runner-up class was 'probe' with a score of 0.0007.
   - `DET2` predicted dos, scores {'benign': 0.0001, 'bruteforce': 0.0, 'dos': 0.9992, 'probe': 0.0007}
-  - `SHAP3` SHAP for dos: base 0.25 -> score 0.9992; warning: 61% of the support for dos comes from dst_port alone. The detector is known to over-rely on the port; check the behaviour features or explain an alternative class before relying on this.
-- The retrieved knowledge about TCP SYN flood attacks aligns with the observed behavior, supporting the 'dos' classification.
-  - `KB5.1` [rfc4732#p013] RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)
-  - `KB5.2` [rfc4987#p041] RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)
-  - `KB5.3` [rfc4987#p012] RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)
+- The feature 'dst_port' (value 80) contributed the most to the 'dos' prediction (48.76% of the support).
+  - `SHAP3.dst_port` dst_port = 80: +0.4876 to P(dos) (supports)
 
 ## Observed behaviour
 
-The network flow has a very short duration, high packets per second, and no data transfer from the server, which is consistent with a denial-of-service attack.
+The flow has a very short duration, high packets per second, no data sent by the server, and a server reset. These are consistent with a denial-of-service attack.
 
 ## Model evidence
 
 Explained class: **dos**; output scale: probability of the target class.
 
-The model's prediction of 'dos' is primarily supported by the destination port (80), the lack of server data transfer, and the service field. However, the lack of GET method and low source bytes oppose the prediction.
+The model's prediction of 'dos' is heavily influenced by the destination port (80), which is a known weakness of the model.
 
 Supporting features:
-- `SHAP3.dst_port` dst_port = 80: +0.4843 to P(dos) (supports)
-- `SHAP3.hist_resp_data` hist_resp_data = 0: +0.2920 to P(dos) (supports)
-- `SHAP3.service` service = -: +0.0060 to P(dos) (supports)
+- `SHAP3.dst_port` dst_port = 80: +0.4876 to P(dos) (supports)
+- `SHAP3.hist_resp_data` hist_resp_data = 0: +0.2849 to P(dos) (supports)
 
 Opposing features:
-- `SHAP3.is_GET_mthd` is_GET_mthd = 0: -0.0310 to P(dos) (opposes)
+- `SHAP3.is_GET_mthd` is_GET_mthd = 0: -0.0311 to P(dos) (opposes)
 - `SHAP3.src_bytes` src_bytes = 0: -0.0130 to P(dos) (opposes)
+- `SHAP3.files_total_bytes` files_total_bytes = 0: -0.0072 to P(dos) (opposes)
 
 *Feature attributions describe the detector's behaviour, not the real-world cause of the traffic.*
 
 ## Conflicting evidence
 
-- The 'probe' class was also considered, but the SHAP contributions for 'probe' do not strongly support this class, and the retrieved knowledge about port scanning does not align as closely with the observed behavior.
+- The model's prediction is heavily influenced by the destination port (80), which is a known weakness of the model.
 
 ## Security interpretation
 
-- The observed behavior aligns with a TCP SYN flood attack, which is a known denial-of-service attack mechanism.
+- The observed behavior is consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, causing the victim to instantiate state for half-open connections, which can exhaust resources.
   - `KB5.1` [rfc4732#p013] RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)
   - `KB5.2` [rfc4987#p041] RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)
   - `KB5.3` [rfc4987#p012] RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)
 
 ## Alternative explanations
 
-- The 'probe' class was considered, but the evidence does not strongly support this classification. The retrieved knowledge about port scanning does not align as closely with the observed behavior.
+- The flow could be a TCP SYN port scan, but the evidence (e.g., high packets per second, no data sent by the server, and a server reset) is more consistent with a denial-of-service attack than a port scan.
 
 ## Limitations
 
-- The detector relies heavily on the destination port, which may lead to over-reliance on this feature. However, the observed behavior, including high packets per second and low connection duration, supports the 'dos' classification.
+- The model's prediction is heavily influenced by the destination port (80), which is a known weakness of the model.
 
 ## Recommended response
 
-This is a high-severity denial-of-service attack. Immediate mitigation measures should be taken to prevent further impact on the network and systems. Investigate the source of the attack and implement appropriate defenses, such as rate limiting and SYN flood protection mechanisms, to prevent similar attacks in the future.
+This flow is highly likely to be a denial-of-service attack. Further investigation is recommended to confirm the attack vector and mitigate potential impacts on the network infrastructure.
 
 ## Sources cited
 
@@ -89,14 +85,14 @@ This is a high-severity denial-of-service attack. Immediate mitigation measures 
 
 | Call | Tool | Purpose | Arguments | Status | ms | Evidence IDs |
 |---|---|---|---|---|---|---|
-| C1 | inspect_traffic | Understand the observed values of the network flow record and compare them with the benign reference percentiles to identify any anomalies. | `{"record_id": "val-81dceb"}` | ok | 14 | 25 |
-| C2 | run_detector | Determine the predicted class of the network flow record using the trained intrusion detector. | `{"record_id": "val-81dceb"}` | ok | 31 | 1 |
-| C3 | explain_prediction | Understand which features contributed to the detector's prediction of 'dos' for the network flow record. | `{"target_class": "dos", "top_k": 6, "record_id": "val-81dceb"}` | ok | 6 | 7 |
-| C4 | explain_prediction | Understand which features contributed to the detector's prediction of 'probe' as the runner-up class for the network flow record. | `{"record_id": "val-81dceb", "target_class": "probe", "top_k": 6}` | ok | 3 | 7 |
-| C5 | retrieve_knowledge | Look up information about the 'dos' class to understand if the observed behavior aligns with known attack mechanisms. | `{"query": "TCP SYN flood half-open connections"}` | ok | 2 | 3 |
-| C6 | retrieve_knowledge | Look up information about the 'probe' class to understand if the observed behavior aligns with known scanning or reconnaissance behaviors. | `{"query": "TCP SYN port scan RST closed port"}` | ok | 1 | 3 |
+| C1 | inspect_traffic | Understand the observed values of the network flow record and compare them with the benign reference percentiles to identify any anomalies. | `{"record_id": "rec-f22193"}` | ok | 37 | 25 |
+| C2 | run_detector | Determine the predicted class of the network flow record using the trained intrusion detector. | `{"record_id": "rec-f22193"}` | ok | 53 | 1 |
+| C3 | explain_prediction | Understand which features contributed to the detector's prediction of 'dos' for the network flow record. | `{"record_id": "rec-f22193", "target_class": "dos", "top_k": 6}` | ok | 5 | 7 |
+| C4 | explain_prediction | Understand which features contributed to the detector's prediction of 'probe' as the runner-up class for the network flow record. | `{"record_id": "rec-f22193", "target_class": "probe", "top_k": 6}` | ok | 4 | 7 |
+| C5 | retrieve_knowledge | Find information about the 'dos' class and the behavior of TCP SYN flood attacks to understand if the network flow record matches a known attack pattern. | `{"query": "TCP SYN flood half-open connections"}` | ok | 4 | 3 |
+| C6 | retrieve_knowledge | Find information about the 'probe' class and the behavior of TCP SYN port scans to understand if the network flow record matches a known scanning pattern. | `{"query": "TCP SYN port scan RST closed port"}` | ok | 2 | 3 |
 
-LLM calls: 8, tool calls: 6, tokens in/out: 39945/1742, wall-clock: 56.32 s
+LLM calls: 8, tool calls: 6, tokens in/out: 40341/2039, wall-clock: 63.93 s
 
 ## Validation
 

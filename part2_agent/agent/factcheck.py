@@ -65,7 +65,8 @@ def candidates(item):
                     vals.append(float(m.group(0).replace(",", "")))
                 except ValueError:
                     pass
-    walk({k: v for k, v in item.items() if k not in ("evidence_id", "record_id", "text", "url", "passage_id")})
+    # Passage text is included: a number quoted from a cited passage (e.g. "FTP (21/TCP)") is supported by it
+    walk({k: v for k, v in item.items() if k not in ("evidence_id", "record_id", "url", "passage_id")})
     return vals
 
 

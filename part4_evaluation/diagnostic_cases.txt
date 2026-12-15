@@ -1,0 +1,6 @@
+# First correct test case of each class in run order, plus the detector's false alarm (hard case)
+rec-f0bc8f
+rec-de3dbd
+rec-99c1ad
+rec-f54a5e
+rec-5ad900
