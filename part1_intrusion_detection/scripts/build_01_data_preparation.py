@@ -1051,7 +1051,7 @@ md("""
 2. Encode `service`, `conn_state` and the most common `history` values using the training rows only; unseen values become `other`.
 3. Use the 25 features listed in `features.json` (16 original + 9 engineered). Tree models need no scaling.
 4. Use macro F1 as the main metric, because of the 42:1 imbalance. Treat class balancing as a tuning option, not a fixed choice.
-5. Select and tune all candidate models with the same budget using **grouped cross-validation on train + validation**, because single-split scores vary by up to 0.04 with the seed. The test split is used once, for the final model.
+5. Select and tune all candidate models with the same budget using **grouped cross-validation on train + validation**, because single-split scores vary by up to 0.04 with the seed. The test split is kept for the final evaluation.
 6. Expect DoS/Probe confusion from SYN and TCP-ACK floods, and report it as a limitation together with the label cleaning (Section 6.5).
 7. When explaining predictions with SHAP, read correlated features together (e.g. `src_pkts` with `src_ip_bytes`, `byte_ratio` with `dst_bytes`).
 8. Compute the benign reference values for the agent's *inspect traffic* tool from the **training split only**.

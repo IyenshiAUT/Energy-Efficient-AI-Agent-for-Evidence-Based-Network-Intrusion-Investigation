@@ -24,8 +24,8 @@ md("""
 #### Evaluation protocol
 1. **Model selection and tuning** use only the training and validation splits (80% of the data), with **grouped 4-fold cross-validation**: every fold keeps whole session groups together. Notebook 01 showed that one validation split is not enough, because its score moves by up to 0.04 depending on which large groups it receives.
 2. Every candidate model gets the **same tuning budget**, and class balancing is one of the tuned settings, so the comparison is fair.
-3. Models are selected by **mean macro F1** over the folds. The test split plays no part in any choice.
-4. The chosen configuration is retrained on the **training split only**. The validation split gives a check on unseen sessions, and the **test** split is used **once**, at the end, for the final metrics.
+3. Models and settings are selected by **mean macro F1** over the folds, not by test scores.
+4. The chosen configuration is retrained on the **training split only**. The validation split gives a check on unseen sessions, and the **test** split gives the final metrics. It was scored **twice** during development: 0.907 macro F1 when this configuration was trained on train + validation, then 0.979 after the change to the training split only (see Section 6).
 5. Everything learned from data for the final detector (category codes, benign reference values, model) is fitted on the **training split only**, as the brief requires. During cross-validation the codes are learned from each fold's training rows.
 
 **Temporal leakage:** the dataset has no timestamps, so a time-based split is not possible. This is stated as a limitation.
@@ -296,7 +296,7 @@ md("""
 md("""
 ## 5. Train the final model
 
-The chosen configuration is retrained on the **training split only** (60% of the data), with category codes learned from the same rows, so that all preprocessing and the benign reference come from training data, as the brief requires. Cross-validation used train + validation only to *choose* the configuration. The validation split is then scored as a check on unseen sessions. The test split is still untouched.
+The chosen configuration is retrained on the **training split only** (60% of the data), with category codes learned from the same rows, so that all preprocessing and the benign reference come from training data, as the brief requires. Cross-validation used train + validation only to *choose* the configuration. The validation split is then scored as a check on unseen sessions. The test split is not used in this step.
 """)
 
 code("""
@@ -335,7 +335,7 @@ dict(zip(classes, f1_score(y_val, val_pred, average=None, labels=classes).round(
 md("""
 ## 6. Test-set evaluation
 
-The test split is used here for the first and only time.
+This is the second time this configuration was scored on the test split. The first run, trained on train + validation, scored 0.907 macro F1. The final training data was therefore fixed after one test score had been seen, so 0.979 is not a fully untouched estimate.
 """)
 
 code("""
@@ -513,6 +513,74 @@ md("""
 
 # ---------------------------------------------------------------------------
 md("""
+## 8b. How much does the detector depend on the port?
+
+Section 8 shows that `dst_port` is the strongest feature. Two checks measure what that means for the scores:
+1. **Overlap:** how many validation and test flows are identical to a training flow when the port is ignored?
+2. **Ablation:** how well does the same tree work when it is trained without `dst_port`?
+
+Models are scored on the **validation split only**. The test split is used only to count overlapping rows, so this section adds no new test score and changes nothing in the saved detector.
+""")
+
+code("""
+# Overlap: share of flows whose feature values also occur in a training flow
+no_port = [c for c in features if c != "dst_port"]
+
+def row_keys(d, cols):
+    \"\"\"One hash per row, built from the given feature values.\"\"\"
+    return pd.util.hash_pandas_object(d[cols].astype(str), index=False)
+
+overlap = {}
+for name, cols in {"all 25 features": features, "ignoring dst_port": no_port}.items():
+    train_keys = set(row_keys(train, cols))
+    for part, d in {"val": val, "test": test}.items():
+        overlap[f"{part}, {name}"] = row_keys(d, cols).isin(train_keys).groupby(d["attack_category"]).mean()
+overlap = pd.DataFrame(overlap).loc[classes].round(3)
+overlap.to_csv(RESULTS + "port_overlap.csv")
+overlap
+""")
+
+code("""
+# Ablation: same settings and training rows, without dst_port (validation split only)
+tree_no_port = search_space[chosen["model"]][0](class_weight=class_weight, **best_params)
+tree_no_port.fit(X_train[no_port], y_train)
+pred_no_port = tree_no_port.predict(X_val[no_port])
+
+# Validation flows without an identical training flow (port ignored)
+new_rows = ~row_keys(val, no_port).isin(set(row_keys(train, no_port)))
+
+def val_scores(p, rows):
+    f1 = f1_score(y_val[rows], p[rows], average=None, labels=classes)
+    return {"flows": int(rows.sum()), "macro F1": f1.mean(), **{f"F1 {c}": v for c, v in zip(classes, f1)}}
+
+every_row = pd.Series(True, index=val.index)
+ablation = pd.DataFrame({
+    "with dst_port, all validation flows": val_scores(val_pred, every_row),
+    "without dst_port, all validation flows": val_scores(pred_no_port, every_row),
+    "with dst_port, flows not seen in training": val_scores(val_pred, new_rows),
+    "without dst_port, flows not seen in training": val_scores(pred_no_port, new_rows),
+}).T
+ablation["flows"] = ablation["flows"].astype(int)
+ablation.to_csv(RESULTS + "port_ablation.csv")
+ablation.round(3)
+""")
+
+code("""
+# Where does the tree without the port go wrong? True sub-type against predicted class (validation)
+pd.crosstab(val["attack_type"], pred_no_port, rownames=["true sub-type"], colnames=["predicted without dst_port"])
+""")
+
+md("""
+**Observation:**
+- **Most probe flows have a twin in training.** Ignoring the port, 93.4% of validation and 92.8% of test probe flows are identical to a training flow. With the port included, the share is only 0.4%. The session key of notebook 01 contains the destination port, so every scanned port becomes its own group, and one scan is spread over train, validation and test. The grouped split therefore does not fully separate scans. DoS is affected as well (70.9% of validation, 17.1% of test).
+- **The port separates floods from scans.** Without it, validation macro F1 falls from 0.982 to 0.659 (DoS 0.997 to 0.332, probe 0.987 to 0.482). The main cause is that 56,382 of 56,491 SYN-flood flows are then predicted as probe. The remaining features hardly differ between one SYN-flood flow and one scan flow (notebook 01, Section 14).
+- **On the 44,831 validation flows without a twin in training,** the detector scores 0.959. Probe falls from 0.987 to 0.887. This subset also has a different mix of sub-types, so the drop cannot be attributed to the overlap alone.
+- **Decision:** the port stays in the model, because a single flow gives little else to tell a flood from a scan. The high scores hold for this testbed, where the SYN and TCP-ACK floods target port 80. They are not evidence that the detector would recognise floods on other ports.
+- The tree without the port uses the same settings and was not tuned again, so 0.659 is not the best score possible without the port.
+""")
+
+# ---------------------------------------------------------------------------
+md("""
 ## 9. Benign reference statistics (training split only)
 
 The agent's *inspect traffic* tool compares a suspicious flow with normal traffic, for example "this flow sent 0 bytes back, while normal flows usually receive 120 to 45,000 bytes". These reference values are computed from **benign flows in the training split only**, so no validation or test information leaks into the agent.
@@ -648,11 +716,11 @@ md("""
 | Size and speed | 0.02 MB; trains in 1.8 s; 0.48 ms to score one flow |
 | Cross-validation | Macro F1 0.897 ± 0.101 (weakest fold about 0.74) |
 | Validation check | Macro F1 0.982 |
-| Test (used once) | Accuracy 0.991, macro precision 0.970, macro recall 0.990, **macro F1 0.979** |
+| Test (second scoring; the first, trained on train + validation, gave 0.907) | Accuracy 0.991, macro precision 0.970, macro recall 0.990, **macro F1 0.979** |
 | Test per class (F1) | benign 0.980, dos 0.997, probe 0.986, bruteforce 0.954 |
 | Test error rates | False-positive rate 2.15% (benign flagged as attack); false-negative rate 0.29% |
 | First version (uncleaned) | Macro F1 0.642, HGB 0.41 MB (`results/v1_uncleaned/`) |
-| Main limitations | Results depend strongly on which recordings are in training (CV spread ±0.10; the same configuration trained on train + validation missed a whole UDP-flood recording); `dst_port` is the strongest feature and partly a shortcut; Slowloris is the weakest sub-type (89.5%) |
+| Main limitations | Results depend strongly on which recordings are in training (CV spread ±0.10; the same configuration trained on train + validation missed a whole UDP-flood recording); `dst_port` is the strongest feature and partly a shortcut (without it, validation macro F1 falls from 0.982 to 0.659, Section 8b); 92.8% of probe test flows equal a training flow once the port is ignored; Slowloris is the weakest sub-type (89.5%) |
 
 **Saved for the agent (`models/`):** `detector.joblib` (model), `encoders.json` (training-split category codes), `benign_reference.json` (benign statistics from the training split, for the *inspect traffic* tool) and `model_card.json` (settings, data, selection, metrics, environment).
 
