@@ -1,0 +1,11 @@
+attack_type,true_class,benign,dos,probe,bruteforce,recall,most_common_error
+benign,benign,17079,4,359,31,0.977,probe
+ftp,bruteforce,0,0,8,2403,0.997,probe
+icmp,dos,2,1,0,0,0.333,benign
+os_fingerprinting,probe,85,239,11248,3,0.972,dos
+portscan_tcp,probe,1,19,15396,43,0.996,bruteforce
+portscan_udp,probe,3,7,4097,0,0.998,dos
+slowloris,dos,110,1694,3,101,0.888,benign
+syn,dos,0,56491,0,0,1.0,-
+tcp_ack,dos,3,7213,41,0,0.994,probe
+udp,dos,9,15504,0,0,0.999,benign

@@ -333,6 +333,37 @@ dict(zip(classes, f1_score(y_val, val_pred, average=None, labels=classes).round(
 
 # ---------------------------------------------------------------------------
 md("""
+## 5b. Validation errors by attack sub-type
+
+Which kinds of traffic does the final model confuse? The question is answered here on the **validation split**, so that the weaknesses passed on to the agent in Part 2 do not have to rely on test results.
+""")
+
+code("""
+# Predicted class for every sub-type (validation split)
+val_errors = pd.crosstab(val["attack_type"], val_pred).reindex(columns=classes, fill_value=0)
+true_class = val.groupby("attack_type")["attack_category"].first()
+flows = val_errors.sum(axis=1)
+correct = pd.Series({t: val_errors.loc[t, true_class[t]] for t in val_errors.index})
+wrong = val_errors.apply(lambda r: r.drop(true_class[r.name]), axis=1).reindex(columns=classes)
+
+val_errors.insert(0, "true_class", true_class)
+val_errors["recall"] = (correct / flows).round(3)
+val_errors["most_common_error"] = wrong.idxmax(axis=1).where(correct < flows, "-")
+val_errors.to_csv(RESULTS + "validation_errors_by_subtype.csv")
+val_errors.sort_values("recall")
+""")
+
+md("""
+**Observation:**
+- **Slowloris** is the weakest large sub-type (recall 0.888): 110 of 1,908 flows are predicted as benign and 101 as BruteForce.
+- **OS fingerprinting** (recall 0.972) is confused with DoS (239 of 11,575 flows) more often than with benign (85).
+- **Benign** flows that are flagged are mostly called Probe (359 of 394).
+- ICMP flood has only 3 flows here, so its recall says little.
+- **Link to the agent:** the Part 2 prompt says that Slowloris is sometimes predicted as BruteForce and OS fingerprinting as benign. Both errors occur here, but the prompt names neither Slowloris as benign nor OS fingerprinting as DoS, which are the more frequent errors on validation. The two errors it names are the most common ones in the **test** table (Section 6). This table was added after the agent had been evaluated; the prompt was not changed.
+""")
+
+# ---------------------------------------------------------------------------
+md("""
 ## 6. Test-set evaluation
 
 This is the second time this configuration was scored on the test split. The first run, trained on train + validation, scored 0.907 macro F1. The final training data was therefore fixed after one test score had been seen, so 0.979 is not a fully untouched estimate.

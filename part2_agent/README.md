@@ -116,7 +116,9 @@ Generation settings: temperature 0, seed 42, context 12,288 tokens (investigatio
 | `tools.compact_results` | `false` | `true`: shorter tool results are sent to the model; full results are still saved |
 | `llm.model` | `qwen3:14b` | `qwen3:8b` was tested as the smaller model |
 
-The system prompt includes the detector's **known weaknesses**, found on the training and validation data in Part 1 (reliance on `dst_port`, Slowloris and OS-fingerprinting confusions, no context beyond one flow), so the agent checks them instead of trusting the detector score.
+The system prompt includes the detector's **known weaknesses** (reliance on `dst_port`, Slowloris and OS-fingerprinting confusions, no context beyond one flow), so the agent checks them instead of trusting the detector score.
+
+**Where these weaknesses come from:** when the prompt was written, Part 1 reported the final detector's errors by sub-type only for the **test** split, and the two confusions the prompt names (Slowloris as bruteforce, OS fingerprinting as benign) are the most common ones there. This general information from the test results may therefore have reached the agent; no labels of individual records did. A validation table added later ([notebook 02](../part1_intrusion_detection/02_detector_training.ipynb), Section 5b) shows that both errors also occur on validation, but that Slowloris as benign and OS fingerprinting as dos are more frequent there. The prompt was not changed, because the Part 4 results were produced with it.
 
 ## Knowledge collection ([knowledge/](knowledge/))
 
