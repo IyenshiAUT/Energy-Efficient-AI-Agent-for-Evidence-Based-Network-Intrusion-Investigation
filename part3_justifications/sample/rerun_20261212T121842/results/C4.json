@@ -1,0 +1,73 @@
+{
+  "record_id": "val-81dceb",
+  "target_class": "probe",
+  "evidence": [
+    {
+      "evidence_id": "SHAP4",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.0007,
+      "sum_check": 0.0007,
+      "other_features_total": 0.0354,
+      "dst_port_share_of_support": 0.0,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP4.dst_port",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "feature": "dst_port",
+      "value": 80,
+      "contribution": -0.2888,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP4.conn_state",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "feature": "conn_state",
+      "value": "RSTRH",
+      "contribution": -0.1258,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP4.dst_bytes",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "feature": "dst_bytes",
+      "value": 0,
+      "contribution": 0.0649,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.src_bytes",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "feature": "src_bytes",
+      "value": 0,
+      "contribution": 0.053,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.src_pkts",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "feature": "src_pkts",
+      "value": 2,
+      "contribution": 0.0332,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.hist_resp_rst",
+      "record_id": "val-81dceb",
+      "target_class": "probe",
+      "feature": "hist_resp_rst",
+      "value": 1,
+      "contribution": -0.0211,
+      "direction": "opposes"
+    }
+  ]
+}

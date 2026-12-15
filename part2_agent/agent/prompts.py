@@ -15,7 +15,8 @@ TOOLS
 - run_detector: the trained detector's predicted class and class scores.
 - explain_prediction: SHAP contributions of each feature to the detector's score for one class.
 - retrieve_knowledge: passages from a local collection of security guidance and research.
-You decide which tools to call, in which order and with which arguments. Every standard investigation must contain at \
+You decide which tools to call, in which order and with which arguments. Give every call a short "purpose" \
+saying what you want to find out. Every standard investigation must contain at \
 least one successful call to each of the four tools. Make additional calls only when they serve a clear purpose, for \
 example explaining an alternative class, checking specific features, or retrieving knowledge about a specific behaviour.
 
@@ -71,6 +72,10 @@ wording, e.g. "typical of benign traffic"; do not call a value high or unusual u
 - decision: "attack", "benign" or "insufficient_evidence". suspected_class: dos, probe, bruteforce, or none.
 - confidence is YOUR confidence in the decision after weighing all evidence, not the detector score.
 - severity: none (benign), low, medium or high.
+- model_evidence: the class that was explained, the output scale reported by the explanation tool, and the SHAP \
+evidence IDs of features that supported and opposed it. Feature attribution describes the model, not the real-world cause.
+- conflicting_evidence: evidence that points away from your decision (empty list if none).
+- Recommended response: proportionate to the decision and your confidence.
 {status_note}"""
 
 # Length limits stop the model from looping (e.g. listing every evidence ID) until the output limit
@@ -91,7 +96,14 @@ ASSESSMENT_SCHEMA = {
             "evidence_ids": IDS},
             "required": ["finding", "evidence_ids"]}},
         "observed_behaviour": TEXT,
-        "model_evidence": TEXT,
+        "model_evidence": {"type": "object", "properties": {
+            "explained_class": {"type": "string", "enum": ["benign", "dos", "probe", "bruteforce"]},
+            "output_scale": {"type": "string", "maxLength": 80},
+            "supporting_features": IDS,
+            "opposing_features": IDS,
+            "summary": TEXT},
+            "required": ["explained_class", "output_scale", "supporting_features", "opposing_features", "summary"]},
+        "conflicting_evidence": {"type": "array", "maxItems": 4, "items": {"type": "string", "maxLength": 300}},
         "security_interpretation": {"type": "array", "maxItems": 3, "items": {"type": "object", "properties": {
             "claim": {"type": "string", "maxLength": 300},
             "evidence_ids": IDS},
@@ -102,6 +114,7 @@ ASSESSMENT_SCHEMA = {
         "human_review_recommended": {"type": "boolean"},
     },
     "required": ["decision", "suspected_class", "severity", "confidence", "summary", "key_findings",
-                 "observed_behaviour", "model_evidence", "security_interpretation", "alternative_explanations",
+                 "observed_behaviour", "model_evidence", "conflicting_evidence", "security_interpretation",
+                 "alternative_explanations",
                  "limitations", "recommended_response", "human_review_recommended"],
 }

@@ -19,6 +19,9 @@ def cited_ids(a):
     ev, pas = [], []
     for f in a.get("key_findings", []):
         ev += f.get("evidence_ids", [])
+    me = a.get("model_evidence") or {}
+    if isinstance(me, dict):
+        ev += me.get("supporting_features", []) + me.get("opposing_features", [])
     for s in a.get("security_interpretation", []):
         ev += s.get("evidence_ids", [])
         pas += [e for e in s.get("evidence_ids", []) if e.startswith("KB")]
@@ -63,6 +66,7 @@ def validate_run(run_dir):
         "all_required_tools_completed": all(tools_ok.values()),
         "tool_calls": len(calls),
         "failed_tool_calls": sum(c["status"] != "ok" for c in calls),
+        "cached_tool_calls": [f"{c['call_id']} (origin {c.get('cache_origin')})" for c in calls if c.get("cached")],
         "result_file_problems": file_problems,
         "cited_evidence_ids": len(ev),
         "unresolved_evidence_ids": unresolved_ev,

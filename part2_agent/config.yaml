@@ -6,7 +6,7 @@ llm:
   options:
     temperature: 0
     seed: 42
-    num_ctx: 16384           # context window (tokens)
+    num_ctx: 12288           # context window (tokens); investigations use about 7k
     num_predict: 2048        # max output tokens per LLM call
 
 budgets:

@@ -23,7 +23,8 @@ Each run writes a folder `part2_agent/runs/<label>/<investigation_id>/`:
 | `results/C<n>.json` | Full result of each tool call (its SHA-256 is recorded in the trace) |
 | `assessment.json` | Structured final assessment |
 | `report.md` | Readable incident report; values next to each citation come from the saved tool results |
-| `validation.json` | Validator output (required tools, evidence resolution, result-file integrity) |
+| `validation.json` | Validator output (required tools, evidence resolution, result-file integrity, cached calls) |
+| `factcheck.json` | Automatic factual-support check of every claim (see Part 3) |
 | `messages.json` | The full conversation with the model, for audit |
 
 ## Investigation objective
@@ -64,11 +65,13 @@ All tools read only label-free inputs: `data/processed/agent/records.csv` (or `d
 
 `<n>` is the tool-call number, so every evidence ID points to exactly one call.
 
+Every tool call also carries a **`purpose`** argument (one sentence from the model saying what the call should find out). The harness records it in the trace and does not pass it to the tool, so each additional call has a stated investigative purpose that can be audited.
+
 ## Final assessment format ([agent/prompts.py](agent/prompts.py))
 
 Produced with Ollama's structured output (JSON schema enforced during decoding):
 
-`decision` (attack / benign / insufficient_evidence) · `suspected_class` · `severity` · `confidence` (the agent's confidence, distinct from the detector score) · `summary` · `key_findings` [finding + evidence IDs] · `observed_behaviour` · `model_evidence` · `security_interpretation` [claim + evidence IDs including KB passages] · `alternative_explanations` · `limitations` · `recommended_response` · `human_review_recommended`.
+`decision` (attack / benign / insufficient_evidence) · `suspected_class` · `severity` · `confidence` (the agent's confidence, distinct from the detector score) · `summary` · `key_findings` [finding + evidence IDs] · `observed_behaviour` · `model_evidence` {explained class, output scale, supporting and opposing SHAP evidence IDs, summary} · `conflicting_evidence` · `security_interpretation` [claim + evidence IDs including KB passages] · `alternative_explanations` · `limitations` · `recommended_response` · `human_review_recommended`.
 
 The harness adds `case_id`, `investigation_id`, `investigation_status`, `missing_required_tools`, `stop_reason`, `harness_overrides`, the LLM and the detector model IDs.
 
@@ -83,6 +86,8 @@ The harness adds `case_id`, `investigation_id`, `investigation_status`, `missing
 | Output tokens per LLM call | 2,048 | The assessment schema also caps list and text lengths |
 | Reminders | 2 | If the model stops before every required tool has succeeded, it is reminded which tools are missing |
 | Failures per tool | 2 | The tool is marked unavailable; later calls are refused with an explanation |
+| Identical repeated call | n/a | Not recomputed: the earlier result is returned, logged as `cached: true` with `cache_origin`, and counted against the tool-call budget |
+| LLM server error (e.g. GPU out of memory) | 1 retry | Logged as `llm_error`; retried once after 5 s |
 
 - **Invalid input** (unknown record ID, unknown feature or class, wrong argument names): the call is logged with status `invalid_input` and the error is returned to the model, which may correct the arguments.
 - **Tool failure**: status `error`, the error message is returned to the model. After two failures the tool is not retried.
@@ -98,7 +103,7 @@ The harness adds `case_id`, `investigation_id`, `investigation_status`, `missing
 | Explanations | SHAP `TreeExplainer` | MIT | exact, tree-path-dependent, probability scale |
 | Retrieval | BM25 Okapi (`rank-bm25`) | Apache 2.0 | keyword retrieval, no embedding model needed |
 
-Generation settings: temperature 0, seed 42, context 16,384 tokens, max 2,048 output tokens per call. Ollama server 0.40.16, Python client 0.6.5.
+Generation settings: temperature 0, seed 42, context 12,288 tokens (investigations use about 7,000; reduced from 16,384 after a GPU out-of-memory error with other applications open), max 2,048 output tokens per call. Ollama server 0.40.16, Python client 0.6.5.
 
 **Hardware:** AMD 8-core CPU (Family 25 Model 97), 16 GB RAM, NVIDIA GeForce RTX 5060 Ti 16 GB (driver 610.88), Windows 11. The model runs entirely on the local GPU.
 
@@ -134,6 +139,8 @@ Issues found during development and how they were fixed:
 | Retrieval queries were lists of feature values, so off-topic passages were cited | Prompt lists mechanism keywords per class; tool description asks for a mechanism, not values |
 | No follow-up calls even when the prediction rested on the port | `explain_prediction` reports the `dst_port` share with a shortcut warning; `run_detector` reports the runner-up class |
 | Repeated retries of a failing tool | Harness marks a tool unavailable after 2 failures |
+| The same search repeated up to 10 times | Identical calls return the cached result (marked with its origin) and count against the budget |
+| GPU out of memory during the final call (other applications using the GPU) | LLM calls retried once; context window reduced to 12,288 tokens |
 
 Example of a conflict leading to an insufficient-evidence decision (development case `val-81dceb`, a TCP-ACK flood): 61% of the DoS score came from `dst_port`, so the agent explained the alternative class (probe), looked up the meaning of Zeek state `RSTRH`, and decided `insufficient_evidence` with human review.
 

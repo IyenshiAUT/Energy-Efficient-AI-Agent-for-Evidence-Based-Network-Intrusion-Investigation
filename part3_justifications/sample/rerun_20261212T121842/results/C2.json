@@ -1,0 +1,19 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "DET2",
+      "record_id": "val-81dceb",
+      "model_id": "dt-netslab5g-v2",
+      "algorithm": "DecisionTreeClassifier",
+      "predicted_class": "dos",
+      "class_scores": {
+        "benign": 0.0001,
+        "bruteforce": 0.0,
+        "dos": 0.9992,
+        "probe": 0.0007
+      },
+      "runner_up_class": "probe",
+      "note": "class scores are leaf-node class fractions of the decision tree, not calibrated probabilities"
+    }
+  ]
+}

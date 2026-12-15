@@ -1,0 +1,110 @@
+{
+  "run_dir": "inv-val-81dceb-20261212T121309-19d5",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (80) is typical of benign traffic but is a major contributor to the 'dos' prediction.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection duration is lower than 95% of benign flows, indicating a potential attack.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packets per second is high for benign traffic, which is consistent with a denial-of-service attack.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection state 'RSTRH' is not among the most common values in benign traffic, suggesting an abnormal behavior.",
+      "evidence_ids": [
+        "OBS1.conn_state"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted 'dos' with a high score (0.9992), and the SHAP contributions support this prediction.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge about TCP SYN flood attacks aligns with the observed behavior, supporting the 'dos' classification.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior aligns with a TCP SYN flood attack, which is a known denial-of-service attack mechanism.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is primarily supported by the destination port (80), the lack of server data transfer, and the service field. However, the lack of GET method and low source bytes oppose the prediction.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3.hist_resp_data",
+        "SHAP3.service",
+        "SHAP3.is_GET_mthd",
+        "SHAP3.src_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

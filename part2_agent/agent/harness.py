@@ -21,6 +21,7 @@ from ollama import Client
 from . import tools as T
 from .prompts import (ASSESSMENT_SCHEMA, FINAL_TEMPLATE, REMINDER_TEMPLATE, SYSTEM_PROMPT, USER_TEMPLATE)
 from .report import render_report
+from .factcheck import factcheck_run
 from .validate import validate_run
 
 REPO = T.REPO
@@ -107,6 +108,7 @@ class Investigation:
         self.n_tool_calls = self.n_llm_calls = self.tokens_in = self.tokens_out = 0
         self.stop_reason = None
         self.unavailable = set()       # tools that failed max_tool_failures times (not retried again)
+        self.call_cache = {}           # (tool, arguments) -> call ID of the first successful identical call
 
     # -- budgets ----------------------------------------------------------------------------------
     def budget_exceeded(self):
@@ -125,9 +127,18 @@ class Investigation:
         llm = self.cfg["llm"]
         t = time.perf_counter()
         start = now()
-        # Send the whole conversation; kw adds either the tool schemas or the final JSON schema
-        resp = self.client.chat(model=llm["model"], messages=self.messages, options=llm["options"],
-                                think=llm.get("think", False), **kw)
+        # Send the whole conversation; kw adds either the tool schemas or the final JSON schema.
+        # A server error (e.g. GPU out of memory) is logged and retried once.
+        for attempt in (1, 2):
+            try:
+                resp = self.client.chat(model=llm["model"], messages=self.messages, options=llm["options"],
+                                        think=llm.get("think", False), **kw)
+                break
+            except Exception as e:
+                self.trace.write("llm_error", purpose=purpose, attempt=attempt, error=f"{type(e).__name__}: {e}")
+                if attempt == 2:
+                    raise
+                time.sleep(5)
         dur = time.perf_counter() - t
         self.n_llm_calls += 1
         tin, tout = resp.prompt_eval_count or 0, resp.eval_count or 0   # token counts reported by Ollama
@@ -144,10 +155,13 @@ class Investigation:
 
     # -- one tool call ----------------------------------------------------------------------------
     def call_tool(self, name, args):
+        key = (name, json.dumps({k: v for k, v in (args or {}).items() if k != "purpose"}, sort_keys=True))
+        if key in self.call_cache:
+            return self.cached_call(name, args, self.call_cache[key])
         self.n_tool_calls += 1
         call_id = f"C{self.n_tool_calls}"
         start, t = now(), time.perf_counter()
-        status, result = "ok", None
+        status, result, purpose = "ok", None, (args or {}).get("purpose")
         try:
             # Checks before running: unavailable tool, unknown tool, simulated failure (diagnostic runs)
             if name in self.unavailable:
@@ -158,6 +172,7 @@ class Investigation:
             if name in self.cfg["tools"].get("fail_tools", []):
                 raise T.ToolError(f"{name} is unavailable (simulated failure for the diagnostic experiment)")
             args = dict(args or {})
+            purpose = args.pop("purpose", None)        # logged only, not a tool argument
             result = T.TOOLS[name](self.res, self.n_tool_calls, **args)   # run the real tool
         except T.InvalidInput as e:
             status, result = "invalid_input", {"error": str(e)}
@@ -173,17 +188,37 @@ class Investigation:
         ev_ids = [ev["evidence_id"] for ev in result.get("evidence", [])] if status == "ok" else []
         for ev in result.get("evidence", []) if status == "ok" else []:
             self.evidence[ev["evidence_id"]] = {"call_id": call_id, "tool": name, "item": ev}
+        if status == "ok":
+            self.call_cache[key] = call_id
         if name in self.tool_status:
             self.tool_status[name].append(status)
             if self.tool_status[name].count("error") >= self.cfg["budgets"].get("max_tool_failures", 2):
                 self.unavailable.add(name)
-        self.trace.write("tool_call", call_id=call_id, tool=name, arguments=args, started=start, status=status,
+        args = {k: v for k, v in dict(args or {}).items() if k != "purpose"}
+        self.trace.write("tool_call", call_id=call_id, tool=name, purpose=purpose, arguments=args, started=start, status=status,
                          duration_ms=round(dur * 1000, 1), result_file=path, result_sha256=digest,
                          evidence_ids=ev_ids, cached=False)
         # Return the result to the model, tagged with call ID and status
         content = llm_view(result, self.cfg["tools"].get("compact_results", False)) if status == "ok" \
             else json.dumps({"status": status, **result})
         self.messages.append({"role": "tool", "tool_name": name, "content": f"[{call_id} {status}] {content}"})
+
+    def cached_call(self, name, args, origin):
+        """An identical call was already made: return its result again instead of recomputing. It still counts
+        against the tool-call budget (so repeated calls cannot loop forever) and is marked as cached with its origin."""
+        self.n_tool_calls += 1
+        call_id = f"C{self.n_tool_calls}"
+        result = json.load(open(os.path.join(self.dir, "results", f"{origin}.json"), encoding="utf-8"))
+        self.trace.write("tool_call", call_id=call_id, tool=name, purpose=(args or {}).get("purpose"),
+                         arguments={k: v for k, v in (args or {}).items() if k != "purpose"}, started=now(),
+                         status="ok", duration_ms=0.0, result_file=f"results/{origin}.json",
+                         result_sha256=hashlib.sha256(json.dumps(result, indent=2, ensure_ascii=False, default=str)
+                                                      .encode("utf-8")).hexdigest(),
+                         evidence_ids=[], cached=True, cache_origin=origin)
+        note = (f"[{call_id} cached] This call is identical to {origin}; nothing new was computed and its evidence "
+                f"IDs are unchanged. Do not repeat it. Use different arguments, or stop calling tools if you have "
+                "enough evidence.")
+        self.messages.append({"role": "tool", "tool_name": name, "content": note})
 
     def evidence_summary(self):
         """Compact list of the available evidence IDs, grouped by tool call (avoids priming long ID lists)."""
@@ -270,7 +305,9 @@ class Investigation:
         if assessment is None:                        # fallback if the JSON could not be parsed
             assessment = {"decision": "insufficient_evidence", "suspected_class": "none", "severity": "none",
                           "confidence": "low", "summary": "The final assessment could not be produced.",
-                          "key_findings": [], "observed_behaviour": "", "model_evidence": "",
+                          "key_findings": [], "observed_behaviour": "", "conflicting_evidence": [],
+                          "model_evidence": {"explained_class": "benign", "output_scale": "", "supporting_features": [],
+                                             "opposing_features": [], "summary": ""},
                           "security_interpretation": [], "alternative_explanations": [],
                           "limitations": [f"Final assessment generation failed: {parse_error}"],
                           "recommended_response": "Human review.", "human_review_recommended": True}
@@ -298,5 +335,7 @@ class Investigation:
                   open(os.path.join(self.dir, "messages.json"), "w", encoding="utf-8"), indent=2, default=str)
         # Structural checks and the readable report are produced from the saved files only
         validation = validate_run(self.dir)
+        factcheck = factcheck_run(self.dir)
         open(os.path.join(self.dir, "report.md"), "w", encoding="utf-8").write(render_report(self.dir))
-        return {"run_dir": self.dir, "assessment": assessment, "validation": validation, "stats": stats}
+        return {"run_dir": self.dir, "assessment": assessment, "validation": validation, "factcheck": factcheck,
+                "stats": stats}

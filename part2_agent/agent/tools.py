@@ -272,4 +272,11 @@ TOOL_SCHEMAS = [
 ]
 
 # Every standard investigation needs at least one successful call to each of these
+# Every tool also takes a "purpose" argument: the harness logs it in the trace and does not pass it to the tool
+for _schema in TOOL_SCHEMAS:
+    _params = _schema["function"]["parameters"]
+    _params["properties"]["purpose"] = {"type": "string",
+                                        "description": "One short sentence: what this call should find out and why"}
+    _params["required"].append("purpose")
+
 REQUIRED_TOOLS = ["inspect_traffic", "run_detector", "explain_prediction", "retrieve_knowledge"]

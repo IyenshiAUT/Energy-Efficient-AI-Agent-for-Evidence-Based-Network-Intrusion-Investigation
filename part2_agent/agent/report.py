@@ -12,12 +12,14 @@ def _load(run_dir):
     a = json.load(open(os.path.join(run_dir, "assessment.json"), encoding="utf-8"))
     v_path = os.path.join(run_dir, "validation.json")
     v = json.load(open(v_path, encoding="utf-8")) if os.path.exists(v_path) else None
+    f_path = os.path.join(run_dir, "factcheck.json")
+    fc = json.load(open(f_path, encoding="utf-8")) if os.path.exists(f_path) else None
     items = {}
     for t in trace:
         if t["event"] == "tool_call" and t["status"] == "ok":
             for it in json.load(open(os.path.join(run_dir, t["result_file"]), encoding="utf-8")).get("evidence", []):
                 items[it["evidence_id"]] = it
-    return trace, a, v, items
+    return trace, a, v, fc, items
 
 
 def _ev(eid, items):
@@ -40,7 +42,7 @@ def _ev(eid, items):
 
 
 def render_report(run_dir):
-    trace, a, v, items = _load(run_dir)
+    trace, a, v, fc, items = _load(run_dir)
     start = next(t for t in trace if t["event"] == "investigation_start")
     end = next((t for t in trace if t["event"] == "investigation_end"), {})
     L = [f"# Incident report: {a['case_id']}", "",
@@ -57,7 +59,18 @@ def render_report(run_dir):
         for e in f["evidence_ids"]:
             L.append(f"  - {_ev(e, items)}")
     L += ["", "## Observed behaviour", "", a["observed_behaviour"], "",
-          "## Model evidence", "", a["model_evidence"], "", "## Security interpretation", ""]
+          "## Model evidence", ""]
+    me = a["model_evidence"]
+    if isinstance(me, dict):
+        L += [f"Explained class: **{me['explained_class']}**; output scale: {me['output_scale']}.", "",
+              me["summary"], ""]
+        L += ["Supporting features:"] + [f"- {_ev(e, items)}" for e in me["supporting_features"]] + [""]
+        L += ["Opposing features:"] + ([f"- {_ev(e, items)}" for e in me["opposing_features"]] or ["- none"]) + [""]
+        L += ["*Feature attributions describe the detector's behaviour, not the real-world cause of the traffic.*", ""]
+    else:
+        L += [str(me), ""]
+    L += ["## Conflicting evidence", ""] + ([f"- {x}" for x in a.get("conflicting_evidence", [])] or ["- none reported"])
+    L += ["", "## Security interpretation", ""]
     for s in a["security_interpretation"]:
         L.append(f"- {s['claim']}")
         for e in s["evidence_ids"]:
@@ -74,11 +87,12 @@ def render_report(run_dir):
         if it.get("passage_id") and it["evidence_id"] in json.dumps(a) and it["passage_id"] not in seen:
             seen.add(it["passage_id"])
             L.append(f"- `{it['passage_id']}`: {it['source_title']}, {it['publisher']}. {it['url']}")
-    L += ["", "## Execution trace", "", "| Call | Tool | Arguments | Status | ms | Evidence IDs |", "|---|---|---|---|---|---|"]
+    L += ["", "## Execution trace", "", "| Call | Tool | Purpose | Arguments | Status | ms | Evidence IDs |",
+          "|---|---|---|---|---|---|---|"]
     for t in trace:
         if t["event"] == "tool_call":
-            L.append(f"| {t['call_id']} | {t['tool']} | `{json.dumps(t['arguments'])}` | {t['status']} | "
-                     f"{t['duration_ms']:.0f} | {len(t['evidence_ids'])} |")
+            L.append(f"| {t['call_id']} | {t['tool']} | {t.get('purpose') or ''} | `{json.dumps(t['arguments'])}` | "
+                     f"{t['status']} | {t['duration_ms']:.0f} | {len(t['evidence_ids'])} |")
     L += ["", f"LLM calls: {end.get('llm_calls')}, tool calls: {end.get('tool_calls')}, tokens in/out: "
               f"{end.get('prompt_tokens')}/{end.get('output_tokens')}, wall-clock: {end.get('seconds')} s", ""]
     if v:
@@ -89,4 +103,16 @@ def render_report(run_dir):
               f"- Retrieved passages cited: {', '.join(v['cited_passages']) or 'none'}",
               f"- Result files intact: {not v['result_file_problems']}",
               f"- **Valid: {v['valid']}**", ""]
+    if fc:
+        L += ["## Automatic fact check", "",
+              f"- Claims checked: {fc['claims_checked']}; flagged as unsupported: **{fc['claims_unsupported']}**; "
+              f"citation mismatches (true value, imprecise citation): {fc['claims_with_citation_mismatch']}"]
+        for c in fc["claims"]:
+            for p in c["problems"]:
+                L.append(f"  - {p['rule']}: {p['detail']} (claim: \"{c['claim'][:90]}\")")
+        for f in fc["free_text_numbers_not_in_evidence"]:
+            L.append(f"  - {f['field']}: number {f['number']} does not appear in any tool result")
+        for m in fc["model_evidence_problems"]:
+            L.append(f"  - model evidence: {m}")
+        L += ["- Whether each cited passage supports its claim is checked in the manual audit.", ""]
     return "\n".join(L)

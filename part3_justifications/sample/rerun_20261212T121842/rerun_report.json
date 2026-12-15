@@ -1,0 +1,97 @@
+{
+  "run_dir": "part3_justifications/sample",
+  "record_id": "val-81dceb",
+  "replayed_calls": 6,
+  "identical_results": 6,
+  "all_identical": true,
+  "required_tools_executed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "calls": [
+    {
+      "call_id": "C1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "record_id": "val-81dceb"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 21.4,
+      "original_ms": 14.1
+    },
+    {
+      "call_id": "C2",
+      "tool": "run_detector",
+      "arguments": {
+        "record_id": "val-81dceb"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 26.6,
+      "original_ms": 31.3
+    },
+    {
+      "call_id": "C3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "target_class": "dos",
+        "top_k": 6,
+        "record_id": "val-81dceb"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 1938.1,
+      "original_ms": 5.9
+    },
+    {
+      "call_id": "C4",
+      "tool": "explain_prediction",
+      "arguments": {
+        "record_id": "val-81dceb",
+        "target_class": "probe",
+        "top_k": 6
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 2.4,
+      "original_ms": 2.7
+    },
+    {
+      "call_id": "C5",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "TCP SYN flood half-open connections"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 23.9,
+      "original_ms": 2.2
+    },
+    {
+      "call_id": "C6",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "TCP SYN port scan RST closed port"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 0.6,
+      "original_ms": 0.8
+    }
+  ]
+}

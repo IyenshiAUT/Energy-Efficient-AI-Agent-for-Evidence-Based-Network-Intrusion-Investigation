@@ -1,0 +1,93 @@
+{
+  "case_id": "val-81dceb",
+  "investigation_id": "inv-val-81dceb-20261212T121309-19d5",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record val-81dceb is classified as a denial-of-service (dos) attack. The evidence includes high packets per second, low connection duration, and a connection state that is not typical of benign traffic. The trained intrusion detector predicted 'dos' with a high score, and the SHAP contributions support this prediction, particularly the destination port (80) and the lack of server data transfer.",
+  "key_findings": [
+    {
+      "finding": "The destination port (80) is typical of benign traffic but is a major contributor to the 'dos' prediction.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The connection duration is lower than 95% of benign flows, indicating a potential attack.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The packets per second is high for benign traffic, which is consistent with a denial-of-service attack.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The connection state 'RSTRH' is not among the most common values in benign traffic, suggesting an abnormal behavior.",
+      "evidence_ids": [
+        "OBS1.conn_state"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted 'dos' with a high score (0.9992), and the SHAP contributions support this prediction.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about TCP SYN flood attacks aligns with the observed behavior, supporting the 'dos' classification.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow has a very short duration, high packets per second, and no data transfer from the server, which is consistent with a denial-of-service attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_port",
+      "SHAP3.hist_resp_data",
+      "SHAP3.service"
+    ],
+    "opposing_features": [
+      "SHAP3.is_GET_mthd",
+      "SHAP3.src_bytes"
+    ],
+    "summary": "The model's prediction of 'dos' is primarily supported by the destination port (80), the lack of server data transfer, and the service field. However, the lack of GET method and low source bytes oppose the prediction."
+  },
+  "conflicting_evidence": [
+    "The 'probe' class was also considered, but the SHAP contributions for 'probe' do not strongly support this class, and the retrieved knowledge about port scanning does not align as closely with the observed behavior."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior aligns with a TCP SYN flood attack, which is a known denial-of-service attack mechanism.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The 'probe' class was considered, but the evidence does not strongly support this classification. The retrieved knowledge about port scanning does not align as closely with the observed behavior."
+  ],
+  "limitations": [
+    "The detector relies heavily on the destination port, which may lead to over-reliance on this feature. However, the observed behavior, including high packets per second and low connection duration, supports the 'dos' classification."
+  ],
+  "recommended_response": "This is a high-severity denial-of-service attack. Immediate mitigation measures should be taken to prevent further impact on the network and systems. Investigate the source of the attack and implement appropriate defenses, such as rate limiting and SYN flood protection mechanisms, to prevent similar attacks in the future.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-netslab5g-v2"
+}
