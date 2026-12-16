@@ -51,14 +51,17 @@ class Meter:
     """Energy counter plus a background thread that samples memory and power five times per second."""
 
     def __init__(self):
+        """Connect to the first GPU and to this process."""
         pynvml.nvmlInit()
         self.gpu = pynvml.nvmlDeviceGetHandleByIndex(0)
         self.me = psutil.Process()
 
     def gpu_wh(self):
+        """Energy counter of the GPU in Wh."""
         return pynvml.nvmlDeviceGetTotalEnergyConsumption(self.gpu) / 3.6e6      # mJ -> Wh
 
     def ram_mb(self):
+        """Memory used now by this process and by Ollama, in MB."""
         total = self.me.memory_info().rss
         for p in self.procs:
             try:
@@ -68,6 +71,7 @@ class Meter:
         return total / 2**20
 
     def _sample(self):
+        """Background loop: note memory and GPU power every 0.2 seconds."""
         while not self.stop_flag.is_set():
             self.vram.append(pynvml.nvmlDeviceGetMemoryInfo(self.gpu).used / 2**20)
             self.power.append(pynvml.nvmlDeviceGetPowerUsage(self.gpu) / 1000)
@@ -75,6 +79,7 @@ class Meter:
             self.stop_flag.wait(0.2)
 
     def start(self):
+        """Start a measurement."""
         self.procs = [p for p in psutil.process_iter(["name"])
                       if any(s in (p.info["name"] or "").lower() for s in ("ollama", "llama-server"))]
         self.vram, self.power, self.ram = [], [], []
@@ -84,6 +89,7 @@ class Meter:
         self.thread.start()
 
     def stop(self):
+        """End the measurement and return time, energy and peak memory."""
         secs, wh = time.perf_counter() - self.t0, self.gpu_wh() - self.e0
         self.stop_flag.set()
         self.thread.join()
@@ -94,6 +100,7 @@ class Meter:
 
 
 def main():
+    """Measure the setup first, then every case, and save the results after each case."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", required=True)
     ap.add_argument("--label", required=True)
@@ -104,6 +111,7 @@ def main():
     ap.add_argument("--no-closing-summary", action="store_true")
     ap.add_argument("--concise", action="store_true")
     a = ap.parse_args()
+    # The cases, and the settings from config.yaml changed by the options above
     ids = [l.strip() for l in open(a.cases) if l.strip() and not l.startswith("#")]
     cfg = load_config(a.config, **{"llm.model": a.model, "detector": a.detector, "tools.compact_results": True if a.compact else None,
                                    "agent.closing_summary": False if a.no_closing_summary else None,
@@ -114,6 +122,7 @@ def main():
     if (runs / "summary.csv").exists():
         sys.exit(f"label {a.label} already used; choose another")       # never mix two batches
 
+    # Meter: GPU energy and memory. Tracker: CPU and memory energy (modelled)
     meter = Meter()
     tracker = OfflineEmissionsTracker(country_iso_code="IRL", measure_power_secs=1, save_to_file=False,
                                       log_level="critical", allow_multiple_runs=True)
@@ -129,6 +138,7 @@ def main():
     meter.start()
     resources = Resources(cfg["detector"])
     res_load = meter.stop()
+    # One warm-up case, then 30 seconds of idle power
     warm = Investigation(WARMUP_CASE, cfg, resources=resources, label=a.label + "_warmup").run()
     time.sleep(10)
     meter.start()
@@ -136,6 +146,7 @@ def main():
     idle = meter.stop()
 
     rows, t_batch, e_batch = [], time.perf_counter(), meter.gpu_wh()
+    # Measure each investigation on its own
     for i, rid in enumerate(ids, 1):
         tracker.start_task(f"{i}-{rid}")
         meter.start()
@@ -146,9 +157,11 @@ def main():
             error = f"{type(e).__name__}: {e}"
         m = meter.stop()
         cc = tracker.stop_task()
+        # Default values, kept if the run failed
         row = {"record_id": rid, "decision": "run_error", "suspected_class": "none", "severity": "none",
                "confidence": "none", "status": "error", "valid": False, "evidence_resolution": 0.0, "seconds": m["wall_s"],
                "llm_calls": 0, "tool_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "run_dir": ""}
+        # Fill in the results of the run
         if res:
             s, v = res["assessment"], res["validation"]
             row.update(decision=s["decision"], suspected_class=s["suspected_class"], severity=s["severity"],
@@ -157,6 +170,7 @@ def main():
                        run_dir=os.path.relpath(res["run_dir"], ROOT))
         row.update(m, cc_gpu_wh=round(cc.gpu_energy * 1000, 5), cpu_wh=round(cc.cpu_energy * 1000, 5),
                    ram_wh=round(cc.ram_energy * 1000, 5), error=error)
+        # Total energy = GPU + CPU + memory
         row["total_wh"] = round(row["gpu_wh"] + row["cpu_wh"] + row["ram_wh"], 5)
         rows.append(row)
         for path in (out / f"{a.label}.csv", runs / "summary.csv"):     # rewritten after every case
@@ -168,6 +182,7 @@ def main():
         print(f"{i}/{len(ids)} {rid} {row['decision']}/{row['suspected_class']} valid={row['valid']} "
               f"{m['wall_s']}s {m['gpu_wh']:.3f} Wh GPU {error}", flush=True)
 
+    # Save settings, hardware and setup cost
     meta = {"label": a.label, "config": cfg, "n_cases": len(ids),
             "hardware": {"gpu": pynvml.nvmlDeviceGetName(meter.gpu), "driver": pynvml.nvmlSystemGetDriverVersion(),
                          "cpu": platform.processor(), "cpu_codecarbon": cc.cpu_model,

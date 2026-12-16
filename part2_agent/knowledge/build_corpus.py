@@ -28,6 +28,7 @@ WORDS_PER_PASSAGE = 150
 ATTACK_IDS = ["T1046", "T1595", "T1595.001", "T1498", "T1498.001", "T1499", "T1499.001",
               "T1499.002", "T1110", "T1110.001", "T1110.003", "T1021.004"]
 
+# The ten public sources
 SOURCES = [
     {"source_id": "mitre-attack", "title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
      "publisher": "The MITRE Corporation", "type": "stix",
@@ -107,6 +108,7 @@ def from_stix(path):
 
 
 def from_rfc(path):
+    """Split an RFC into its numbered sections, without page headers, footers and references."""
     txt = open(path, encoding="utf-8", errors="ignore").read()
     txt = re.sub(r"\n.*\[Page \d+\]\n\f?\n?.*\n", "\n", txt)         # page footers/headers
     txt = txt.replace("\f", "")
@@ -142,6 +144,7 @@ def from_zeek(path):
 
 
 def from_html(path):
+    """Take the main text of a web page, without menus and scripts."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(open(path, encoding="utf-8", errors="ignore").read(), "html.parser")
     for t in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
@@ -162,6 +165,7 @@ def from_html(path):
 
 
 def from_pdf(path):
+    """Take the text of a PDF and repair broken lines."""
     from pypdf import PdfReader
     text = "\n\n".join((p.extract_text() or "") for p in PdfReader(path).pages)
     text = re.sub(r"-\n(\w)", r"\1", text)                                # de-hyphenate
@@ -170,6 +174,7 @@ def from_pdf(path):
 
 
 def main():
+    """Build the collection: get each source, split it into passages and save everything."""
     passages, sources = [], []
     for src in SOURCES:
         if src["type"] == "localpdf":
@@ -179,6 +184,7 @@ def main():
             path = fetch(src)
             sections = {"stix": from_stix, "rfc": from_rfc, "zeek": from_zeek, "html": from_html, "pdf": from_pdf}[src["type"]](path)
         n = 0
+        # Give every passage an ID, so that the agent can cite it
         for section, text, url in sections:
             for c in chunk(text):
                 n += 1
@@ -187,6 +193,7 @@ def main():
         sources.append({k: v for k, v in src.items() if k not in ("type", "path")} |
                        {"retrieved": str(date.today()), "passages": n})
         print(f"{src['source_id']:<18} {n:4d} passages")
+    # Save the passages and the list of sources
     with open(os.path.join(HERE, "passages.jsonl"), "w", encoding="utf-8") as f:
         for p in passages:
             f.write(json.dumps(p, ensure_ascii=False) + "\n")

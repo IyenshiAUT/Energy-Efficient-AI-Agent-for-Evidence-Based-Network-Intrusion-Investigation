@@ -16,6 +16,7 @@ REQUIRED = ["inspect_traffic", "run_detector", "explain_prediction", "retrieve_k
 
 
 def cited_ids(a):
+    """All evidence IDs cited in the assessment, and those of knowledge passages separately."""
     ev, pas = [], []
     for f in a.get("key_findings", []):
         ev += f.get("evidence_ids", [])
@@ -29,6 +30,7 @@ def cited_ids(a):
 
 
 def validate_run(run_dir):
+    """Check one run, save the result as validation.json and return it."""
     trace = [json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")]
     a = json.load(open(os.path.join(run_dir, "assessment.json"), encoding="utf-8"))
     calls = [t for t in trace if t["event"] == "tool_call"]
@@ -42,6 +44,7 @@ def validate_run(run_dir):
             file_problems.append(f"{c['call_id']}: result file missing")
             continue
         data = open(path, encoding="utf-8").read()
+        # A different checksum means that the file was changed after the call
         if hashlib.sha256(data.encode("utf-8")).hexdigest() != c["result_sha256"]:
             file_problems.append(f"{c['call_id']}: result file changed after the call")
         if c["status"] != "ok":
@@ -76,6 +79,7 @@ def validate_run(run_dir):
         "findings_without_evidence": findings_without_evidence,
         "knowledge_cited": len(kb_cited) > 0,
     }
+    # Valid only if every check passed
     result["valid"] = (result["all_required_tools_completed"] and not file_problems
                        and not unresolved_ev and findings_without_evidence == 0 and len(kb_cited) > 0)
     json.dump(result, open(os.path.join(run_dir, "validation.json"), "w", encoding="utf-8"), indent=2)

@@ -77,6 +77,7 @@ Keep every evidence ID, conflict, alternative explanation and limitation that ma
 
 
 def system_prompt(detector="time", closing_summary=True):
+    """The instructions for the model, with the weaknesses of the chosen detector filled in."""
     s = SYSTEM_PROMPT.replace("{weaknesses}", PORT + WEAK[detector])
     if closing_summary:
         return s

@@ -35,6 +35,7 @@ class Resources:
     version "v1" loads the first fit, so that older runs can be replayed."""
 
     def __init__(self, detector="time", version="v2"):
+        """Load the records, the detector and its card."""
         self.detector = detector
         folder = os.path.join(MODELS, "first_fit") if version == "v1" else MODELS
         self.records = pd.read_csv(os.path.join(REPO, "part2_agent/records.csv")).set_index("record_id")
@@ -61,6 +62,7 @@ class Resources:
 
     @property
     def explainer(self):                              # created on first use (about 1-2 s)
+        """The SHAP explainer for the detector."""
         if self._explainer is None:
             import shap
             self._explainer = shap.TreeExplainer(self.model)
@@ -68,6 +70,7 @@ class Resources:
 
     @property
     def bm25(self):                                   # search index built on first use
+        """The search index over the knowledge passages."""
         if self._bm25 is None:
             from rank_bm25 import BM25Okapi
             path = os.path.join(REPO, "part2_agent/knowledge/passages.jsonl")
@@ -195,11 +198,13 @@ def retrieve_knowledge(res, call_no, query, top_k=3):
     """BM25 search over the local corpus; returns passages with IDs and sources."""
     if not isinstance(query, str) or len(tokenize(query)) == 0:
         raise InvalidInput("query must be a non-empty search string")
+    # Return 1 to 5 passages, best match first
     top_k = max(1, min(int(top_k), 5))
     scores = res.bm25.get_scores(tokenize(query))
     order = np.argsort(-scores)[:top_k]
     evidence = []
     for rank, i in enumerate(order, 1):
+        # Stop when a passage has no word in common with the query
         if scores[i] <= 0:
             break
         p = res.passages[i]

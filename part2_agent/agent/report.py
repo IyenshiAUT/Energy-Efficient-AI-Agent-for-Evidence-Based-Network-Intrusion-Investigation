@@ -8,12 +8,15 @@ import os
 
 
 def _load(run_dir):
+    """Read all saved files of a run and collect the evidence items by ID."""
     trace = [json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")]
     a = json.load(open(os.path.join(run_dir, "assessment.json"), encoding="utf-8"))
+    # Validation and fact check may be missing
     v_path = os.path.join(run_dir, "validation.json")
     v = json.load(open(v_path, encoding="utf-8")) if os.path.exists(v_path) else None
     f_path = os.path.join(run_dir, "factcheck.json")
     fc = json.load(open(f_path, encoding="utf-8")) if os.path.exists(f_path) else None
+    # Evidence ID -> evidence item, from the successful tool calls
     items = {}
     for t in trace:
         if t["event"] == "tool_call" and t["status"] == "ok":
@@ -42,9 +45,11 @@ def _ev(eid, items):
 
 
 def render_report(run_dir):
+    """Build the report as Markdown text, one section after the other."""
     trace, a, v, fc, items = _load(run_dir)
     start = next(t for t in trace if t["event"] == "investigation_start")
     end = next((t for t in trace if t["event"] == "investigation_end"), {})
+    # L collects the lines of the report. First: header and decision
     L = [f"# Incident report: {a['case_id']}", "",
          f"| | |\n|---|---|\n| Investigation | `{a['investigation_id']}` |\n| Started | {start['timestamp']} |"
          f"\n| Agent model | {a['model']} (local, Ollama) |\n| Detector | {a['detector_model_id']} |"
@@ -54,12 +59,14 @@ def render_report(run_dir):
          f"| **{a['decision']}** | {a['suspected_class']} | {a['severity']} | {a['confidence']} | "
          f"{'yes' if a['human_review_recommended'] else 'no'} |", "",
          a["summary"], "", "## Key findings", ""]
+    # Each finding with the evidence it cites
     for f in a["key_findings"]:
         L.append(f"- {f['finding']}")
         for e in f["evidence_ids"]:
             L.append(f"  - {_ev(e, items)}")
     L += ["", "## Observed behaviour", "", a["observed_behaviour"], "",
           "## Model evidence", ""]
+    # What the detector based its score on
     me = a["model_evidence"]
     if isinstance(me, dict):
         L += [f"Explained class: **{me['explained_class']}**; output scale: {me['output_scale']}.", "",
@@ -82,6 +89,7 @@ def render_report(run_dir):
         L += ["**Harness overrides:** " + "; ".join(a["harness_overrides"]), ""]
 
     L += ["## Sources cited", ""]
+    # List each cited passage once
     seen = set()
     for it in items.values():
         if it.get("passage_id") and it["evidence_id"] in json.dumps(a) and it["passage_id"] not in seen:
@@ -89,12 +97,14 @@ def render_report(run_dir):
             L.append(f"- `{it['passage_id']}`: {it['source_title']}, {it['publisher']}. {it['url']}")
     L += ["", "## Execution trace", "", "| Call | Tool | Purpose | Arguments | Status | ms | Evidence IDs |",
           "|---|---|---|---|---|---|---|"]
+    # Table of all tool calls
     for t in trace:
         if t["event"] == "tool_call":
             L.append(f"| {t['call_id']} | {t['tool']} | {t.get('purpose') or ''} | `{json.dumps(t['arguments'])}` | "
                      f"{t['status']} | {t['duration_ms']:.0f} | {len(t['evidence_ids'])} |")
     L += ["", f"LLM calls: {end.get('llm_calls')}, tool calls: {end.get('tool_calls')}, tokens in/out: "
               f"{end.get('prompt_tokens')}/{end.get('output_tokens')}, wall-clock: {end.get('seconds')} s", ""]
+    # Results of the validator
     if v:
         L += ["## Validation", "",
               f"- All required tools completed: **{v['all_required_tools_completed']}** {v['required_tools_completed']}",
@@ -103,6 +113,7 @@ def render_report(run_dir):
               f"- Retrieved passages cited: {', '.join(v['cited_passages']) or 'none'}",
               f"- Result files intact: {not v['result_file_problems']}",
               f"- **Valid: {v['valid']}**", ""]
+    # Results of the fact check
     if fc:
         L += ["## Automatic fact check", "",
               f"- Claims checked: {fc['claims_checked']}; flagged as unsupported: **{fc['claims_unsupported']}**; "

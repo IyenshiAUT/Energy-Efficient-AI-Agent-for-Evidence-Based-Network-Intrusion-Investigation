@@ -17,15 +17,19 @@ import pandas as pd  # noqa: E402
 from scipy.stats import binomtest  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
+# The runs of each setting
 SETTINGS = {"With history": ["time_r1", "time_r2"], "With history, lean": ["lean_r1", "lean_r2"], "Without history": ["notime_r1"]}
+# Scores per case; all runs must have the same cases
 d = {r: pd.read_csv(OUT / f"{r}_cases.csv").set_index("record_id").sort_index() for runs in SETTINGS.values() for r in runs}
 assert len({tuple(x.index) for x in d.values()}) == 1
 
 
 def yes(x):
+    """Turn a True/False column from a CSV file into real booleans."""
     return x.astype(str).eq("True")
 
 
+# One row of totals per run
 rows = []
 for name, runs in SETTINGS.items():
     for r in runs:
@@ -47,11 +51,13 @@ print(table.T.to_string())
 def paired(a, b):
     """Setting b compared with setting a."""
     out, rng = {}, np.random.default_rng(2026)
+    # McNemar test: count the cases where only one setting is right (or valid)
     for c in ("agent_correct", "valid"):
         x, y = yes(d[SETTINGS[a][0]][c]), yes(d[SETTINGS[b][0]][c])
         only_a, only_b = int((x & ~y).sum()), int((~x & y).sum())
         out[c] = {"first": int(x.sum()), "second": int(y.sum()), "only_first": only_a, "only_second": only_b,
                   "p_exact": round(binomtest(only_a, only_a + only_b).pvalue, 4) if only_a + only_b else 1.0}
+    # Bootstrap: draw the cases again 10,000 times for the interval
     for c in ("total_wh", "wall_s"):
         x, y = (np.mean([d[r][c].values for r in SETTINGS[s]], axis=0) for s in (a, b))
         i = rng.integers(0, len(x), (10_000, len(x)))
@@ -69,18 +75,21 @@ def repeat(a, b):
             "largest_case_energy_change_percent": round(100 * (y.total_wh / x.total_wh - 1).abs().max(), 1)}
 
 
+# Compare the settings and the repeated runs
 res = {"lean_vs_normal": paired("With history", "With history, lean"),
        "with_vs_without_history": paired("Without history", "With history"),
        "repeat_normal": repeat("time_r1", "time_r2"), "repeat_lean": repeat("lean_r1", "lean_r2")}
 json.dump(res, open(OUT / "comparison_paired.json", "w"), indent=1)
 print(json.dumps(res, indent=1))
 
+# Correct decisions per recording
 first = d["time_r1"]
 by = pd.DataFrame({r: yes(x.agent_correct).groupby([x.slice, x.attack_type]).sum() for r, x in d.items()})
 by.insert(0, "cases", first.groupby(["slice", "attack_type"]).size())
 by.to_csv(OUT / "comparison_by_recording.csv")
 print(by.to_string())
 
+# Bar charts of all runs
 names = [f"{s}, run {SETTINGS[s].index(r) + 1}" if len(SETTINGS[s]) > 1 else s for r, s in zip(table.run, table.setting)]
 fig, axes = plt.subplots(1, 3, figsize=(10.5, 3), sharey=True)
 for ax, col, title in zip(axes, ("agent_correct", "valid", "total_wh"),

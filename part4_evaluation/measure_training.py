@@ -21,29 +21,35 @@ sys.path.insert(0, str(PART1))
 import select_model as sel  # noqa: E402
 from features import load  # noqa: E402
 
+# How often the detector is trained again
 REPEATS = 20
+# The chosen setup, its features and the saved model
 setup = json.load(open(PART1 / "results/chosen.json"))["time"]
 cols = sel.SETS[setup["features"]]
 saved = joblib.load(PART1 / "models/time.joblib")["model"]
 
 
 def wh(e):
+    """CPU and memory energy of one measurement, in Wh."""
     return (e.cpu_energy + e.ram_energy) * 1000
 
 
 tracker = OfflineEmissionsTracker(country_iso_code="IRL", measure_power_secs=1, save_to_file=False,
                                   log_level="critical", allow_multiple_runs=True)
+# Measure loading the training data
 tracker.start_task("load")
 t = time.perf_counter()
 train = load("train")
 load_s, load_e = time.perf_counter() - t, tracker.stop_task()
 
+# Measure the training
 tracker.start_task("fit")
 t = time.perf_counter()
 for _ in range(REPEATS):                       # one fit is short, so the average of several is measured
     m = sel.fit(train, cols, setup["model"], setup["balance"])
 fit_s, fit_e = time.perf_counter() - t, tracker.stop_task()
 
+# Estimate the energy of the model selection from its time and this power
 power = wh(fit_e) / (fit_s / 3600)
 search = pd.read_csv(PART1 / "results/selection.csv")
 out = {"training_flows": len(train), "flows_used_for_fitting": len(sel.cap(train)),

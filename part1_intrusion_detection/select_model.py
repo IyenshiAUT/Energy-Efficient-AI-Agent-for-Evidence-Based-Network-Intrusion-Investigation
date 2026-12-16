@@ -15,11 +15,14 @@ from sklearn.tree import DecisionTreeClassifier
 import scoring
 from features import BUILT, HERE, RAW, TIME, load
 
+# Seed, most flows per class and recording, number of random draws, and allowed distance from the best score
 SEED, CAP, DRAWS, TOLERANCE = 42, 20_000, 3, 0.02
 DROP = {"c_fin", "s_fin", "s_synack", "bytes_per_s", "refused_share_1s"}    # nearly the same as a kept feature (notebook 01)
+# The four feature sets to compare
 FLOW = [c for c in RAW + BUILT if c not in DROP]
 PAST = [c for c in TIME if c not in DROP]
 SETS = {"flow": FLOW, "flow+port": FLOW + ["dport"], "flow+time": FLOW + PAST, "flow+port+time": FLOW + ["dport"] + PAST}
+# The 16 models to compare: 8 trees, 4 forests and 4 boosting models
 MODELS = {f"tree depth={d} leaf={l}": (DecisionTreeClassifier, dict(max_depth=d, min_samples_leaf=l, random_state=SEED))
           for d, l in itertools.product((4, 6, 8, 12), (5, 50))}
 MODELS |= {f"forest depth={d} leaf={l}": (RandomForestClassifier, dict(n_estimators=200, max_depth=d, min_samples_leaf=l,
@@ -42,6 +45,7 @@ def equal(d, seed):
     for _, g in d.groupby("label"):
         left, parts = n, sorted((x for _, x in g.groupby("recording")), key=len)
         for i, x in enumerate(parts):
+            # Share the remaining number over the remaining recordings
             k = min(len(x), int(np.ceil(left / (len(parts) - i))))
             out.append(x.iloc[rng.choice(len(x), k, replace=False)])
             left -= k
@@ -49,6 +53,7 @@ def equal(d, seed):
 
 
 def fit(d, cols, model, balance, seed=0):
+    """Train one model, either with class weights or with equal class sizes."""
     cls, kw = MODELS[model]
     if balance == "equal":
         t = equal(d, seed)
@@ -59,6 +64,7 @@ def fit(d, cols, model, balance, seed=0):
 
 
 def score(d, pred, classes):
+    """Macro F1 and the F1 of each class, with every recording weighted equally."""
     c, rec = scoring.cells(d, pred, classes)
     return scoring.macro_f1(c, rec)[:2]
 
@@ -68,9 +74,12 @@ if __name__ == "__main__":
     classes = sorted(tr.label.unique())
     small = {"train": cap(tr), "val": cap(va)}
     rows = []
+    # Try every combination of features, model and balancing
     for (s, cols), model, balance in itertools.product(SETS.items(), MODELS, ("weights", "equal")):
         f, size, t0 = {"val": [], "train": []}, [], time.time()
+        # Equal class sizes use random draws, so they are repeated three times
         for seed in range(DRAWS if balance == "equal" else 1):
+            # Train on one part and score on the other, in both directions
             for fit_on, on, to in ((tr, "train", "val"), (va, "val", "train")):
                 m = fit(fit_on, cols, model, balance, seed)
                 f[to].append(score(small[to], m.predict(small[to][cols]), classes)[0])
@@ -79,13 +88,16 @@ if __name__ == "__main__":
                      "fit_train_score_val": np.mean(f["val"]), "fit_val_score_train": np.mean(f["train"]),
                      "mean": (np.mean(f["val"]) + np.mean(f["train"])) / 2, "size_kb": np.mean(size),
                      "seconds": time.time() - t0})
+    # Save all scores, best first
     r = pd.DataFrame(rows).sort_values("mean", ascending=False)
     r.to_csv(HERE / "results/selection.csv", index=False, float_format="%.4f")
+    # Choose the smallest model within 0.02 of the best, with and without history
     chosen = {}
     for name, group in (("time", r[r.features.str.contains("time")]), ("notime", r[~r.features.str.contains("time")])):
         near = group[group["mean"] >= group["mean"].max() - TOLERANCE].sort_values(["size_kb", "n_features"])
         chosen[name] = near.iloc[0][["features", "model", "balance", "mean"]].to_dict()
     json.dump(chosen, open(HERE / "results/chosen.json", "w"), indent=1)
+    # Print a summary
     pd.set_option("display.width", 200)
     print(r.head(15).round(3).to_string(index=False))
     for k in ("features", "balance"):

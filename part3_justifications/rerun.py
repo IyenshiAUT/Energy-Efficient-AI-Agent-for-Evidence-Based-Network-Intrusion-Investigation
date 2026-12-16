@@ -27,6 +27,8 @@ from agent.harness import Investigation, now  # noqa: E402
 
 
 def replay(run_dir):
+    """Run the recorded tool calls again and compare the results. The language model is not used."""
+    # Read the saved trace and load the same detector version
     trace = [json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")]
     start = next(t for t in trace if t["event"] == "investigation_start")
     cfg = start["config"]
@@ -46,6 +48,7 @@ def replay(run_dir):
                          "identical_result": origin["identical_result"],
                          "note": f"cached copy of {t['cache_origin']}", "replay_ms": 0.0, "original_ms": 0.0})
             continue
+        # Run the tool again with the same arguments
         call_no = int(t["call_id"][1:])
         t0, started = time.perf_counter(), now()
         try:
@@ -76,6 +79,7 @@ def replay(run_dir):
                               "started": started, "result_sha256": digest, **row}, ensure_ascii=False) + "\n")
     log.close()
 
+    # Did every required tool run successfully?
     required_ok = {r: any(x["tool"] == r and x["replay_status"] == "ok" for x in rows) for r in T.REQUIRED_TOOLS}
     report = {"run_dir": run_dir, "record_id": record_id, "replayed_calls": len(rows),
               "identical_results": sum(r["identical_result"] for r in rows),
@@ -83,6 +87,7 @@ def replay(run_dir):
               "required_tools_executed": required_ok, "calls": rows}
     json.dump(report, open(os.path.join(out_dir, "rerun_report.json"), "w", encoding="utf-8"), indent=2)
 
+    # Print the comparison
     print(f"Replay of {start['investigation_id']} (record {record_id})")
     print(f"{'call':<5} {'tool':<20} {'original':<14} {'replay':<14} identical  ms")
     for r in rows:
@@ -94,6 +99,7 @@ def replay(run_dir):
 
 
 def full(run_dir):
+    """Investigate the same record again, with the language model and the saved settings."""
     start = next(json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")
                  if json.loads(l)["event"] == "investigation_start")
     cfg = {**start["config"], "detector": T.detector_of(start["model_id"])[0],

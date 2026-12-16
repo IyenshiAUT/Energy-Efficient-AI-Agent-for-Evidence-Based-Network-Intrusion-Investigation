@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "part2_agent"))
 from agent.factcheck import factcheck_run  # noqa: E402
 from agent.tools import detector_of  # noqa: E402
 
+# Load the summary of the run and the true labels
 label = sys.argv[1]
 runs = ROOT / "part2_agent/runs" / label
 summ = pd.read_csv(runs / "summary.csv")
@@ -39,6 +40,7 @@ df["detector_correct"] = df.predicted_class == df.attack_category
 df["agent_attack"] = df.decision == "attack"
 df["true_attack"] = df.attack_category != "benign"
 
+# Evidence and fact-check numbers for each case
 fc_rows = []
 for rd in df.run_dir.fillna(""):
     if not rd:                                         # crashed run: nothing to check
@@ -55,13 +57,16 @@ df = pd.concat([df.reset_index(drop=True), pd.DataFrame(fc_rows)], axis=1)
 
 benign = df[~df.true_attack]
 CLASSES = ["benign", "bruteforce", "dos", "probe"]
+# Cases in which the agent gave a decision
 decided = df[df.agent_class != "abstain"]
 
 
 def macro_f1(d, col):
+    """Macro F1 over the four classes; undecided cases count as missed."""
     return round(f1_score(d.attack_category, d[col], labels=CLASSES, average="macro", zero_division=0), 3)
 
 
+# All metrics of this run
 m = {
     "label": label, "n_cases": len(df),
     "agent_accuracy": round(df.agent_correct.mean(), 3),
@@ -92,6 +97,7 @@ m = {
     "by_slice": {s: {"n": len(g), "agent_acc": round(g.agent_correct.mean(), 3),
                      "detector_acc": round(g.detector_correct.mean(), 3)} for s, g in df.groupby("slice")},
 }
+# Save one row per case, and the metrics
 out = Path(__file__).parent / "results"
 out.mkdir(exist_ok=True)
 df.to_csv(out / f"{label}_cases.csv", index=False)

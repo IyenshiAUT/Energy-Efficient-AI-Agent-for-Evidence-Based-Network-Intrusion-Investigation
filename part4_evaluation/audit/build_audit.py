@@ -43,6 +43,7 @@ CASES = {   # record: (group, {claim: (verdict, reason)})
         "SI1": ("U", "same passage, no RST packets in it")}),
 }
 
+# Read the claims of each case and add the verdicts
 rows = []
 for rid, (group, verdicts) in CASES.items():
     d = glob.glob(str(ROOT / "part2_agent/runs/time_r1" / f"inv-{rid}-*"))[0]
@@ -54,6 +55,7 @@ for rid, (group, verdicts) in CASES.items():
         v, why = verdicts.get(k, ("S", ""))
         rows.append({"record_id": rid, "group": group, "claim_no": k, "verdict": v, "reason": why,
                      "evidence_ids": " ".join(ids), "claim": text})
+# Save the table
 with open(HERE / "claims.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
@@ -61,6 +63,7 @@ with open(HERE / "claims.csv", "w", newline="", encoding="utf-8") as f:
 
 
 def line(name, rs):
+    """Print the totals for one group of claims."""
     n, c = len(rs), {v: sum(r["verdict"] == v for r in rs) for v in "SPU"}
     print(f"{name:40s} n={n:3d}  S={c['S']:3d}  P={c['P']:2d}  U={c['U']:2d}  unsupported={c['U'] / n:.1%}  partial={c['P'] / n:.1%}")
 

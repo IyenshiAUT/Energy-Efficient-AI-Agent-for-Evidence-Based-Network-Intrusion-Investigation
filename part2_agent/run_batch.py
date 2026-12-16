@@ -14,6 +14,7 @@ from agent.tools import Resources  # noqa: E402
 
 
 def main():
+    """Read the options, investigate every case and save a summary table."""
     ap = argparse.ArgumentParser()
     ap.add_argument("record_ids", nargs="*")
     ap.add_argument("--cases", help="text file with one record ID per line")
@@ -24,6 +25,7 @@ def main():
     ap.add_argument("--compact", action="store_true")
     ap.add_argument("--fail-tool", action="append")
     a = ap.parse_args()
+    # Record IDs from the command line or from a file
     ids = list(a.record_ids)
     if a.cases:
         ids += [l.strip() for l in open(a.cases) if l.strip() and not l.startswith("#")]
@@ -31,6 +33,7 @@ def main():
                                    "tools.fail_tools": a.fail_tool})
     resources = Resources(cfg["detector"])           # load data and model once for the whole batch
     rows = []
+    # Run one investigation per record and keep the main results
     for i, rid in enumerate(ids, 1):
         out = Investigation(rid, cfg, resources=resources, label=a.label).run()
         s, v = out["assessment"], out["validation"]
@@ -41,6 +44,7 @@ def main():
         rows.append(row)
         print(f"{i}/{len(ids)} {rid} {s['decision']}/{s['suspected_class']} valid={v['valid']} "
               f"{out['stats']['seconds']}s", flush=True)
+    # Write the summary table
     path = os.path.join(REPO, cfg["output_dir"], a.label, "summary.csv")
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

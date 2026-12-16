@@ -23,6 +23,7 @@ import re
 import sys
 
 CLASSES = ["benign", "dos", "probe", "bruteforce"]
+# Words that say a value is high or low
 HIGH_WORDS = r"\b(high|higher|above|exceed\w*|unusual(ly)?|abnormal(ly)?|elevated|excessive|large)\b"
 LOW_WORDS = r"\b(low|lower|below|small|short)\b"
 TYPICAL = "typical of benign traffic"
@@ -49,6 +50,7 @@ def candidates(item):
     vals = []
 
     def walk(x):
+        """Collect all numbers inside a nested item."""
         if isinstance(x, bool):
             vals.append(float(x))
         elif isinstance(x, (int, float)):
@@ -71,6 +73,7 @@ def candidates(item):
 
 
 def supported(v, is_pct, cands):
+    """True if a number matches one of the candidates, allowing for rounding and percent."""
     for c in cands:
         for target in ((c, c * 100) if not is_pct else (c * 100, c)):
             if target == 0 and v == 0:
@@ -82,12 +85,15 @@ def supported(v, is_pct, cands):
 
 
 def check_claim(text, ids, items, all_cands):
+    """Compare one claim with the evidence it cites and return the problems found."""
     problems = []
+    # The evidence items that the claim cites
     cited = [items[i] for i in ids if i in items]
     if not ids:
         problems.append({"rule": "uncited", "detail": "no evidence ID"})
         return problems
     cands = [c for it in cited for c in candidates(it)]
+    # Rules number and citation: is each number in the evidence?
     for raw, v, pct in numbers_in(text):
         if supported(v, pct, cands):
             continue
@@ -97,6 +103,7 @@ def check_claim(text, ids, items, all_cands):
             problems.append({"rule": "number", "detail": f"{raw} does not appear in any tool result"})
     low = text.lower()
     for it in cited:
+        # Rule shap_sign: does supports or opposes match?
         if it["evidence_id"].startswith("SHAP") and "feature" in it and it["feature"].lower() in low:
             f = it["feature"].lower()
             near = low[max(0, low.find(f) - 120): low.find(f) + 160]
@@ -107,10 +114,12 @@ def check_claim(text, ids, items, all_cands):
                 problems.append({"rule": "shap_sign", "detail": f"{it['evidence_id']} opposes, claim says supports"})
             if says_oppose and it["direction"] == "supports":
                 problems.append({"rule": "shap_sign", "detail": f"{it['evidence_id']} supports, claim says opposes"})
+        # Rule prediction: is it the class that the detector gave?
         if it["evidence_id"].startswith("DET"):
             m = re.search(r"predict\w*\s+(?:the\s+class\s+(?:as\s+)?|as\s+|class\s+)?['\"]?(benign|dos|probe|bruteforce)", low)
             if m and m.group(1) != it["predicted_class"]:
                 problems.append({"rule": "prediction", "detail": f"claim says {m.group(1)}, detector predicted {it['predicted_class']}"})
+        # Rules comparison and percentile: does high or low match the tool?
         if it["evidence_id"].startswith("OBS") and it["feature"].lower() in low:
             comp = it.get("comparison", "")
             f = it["feature"].lower()
@@ -131,14 +140,17 @@ def check_claim(text, ids, items, all_cands):
 
 
 def factcheck_run(run_dir):
+    """Check all claims of one run, save the result as factcheck.json and return it."""
     trace = [json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")]
     a = json.load(open(os.path.join(run_dir, "assessment.json"), encoding="utf-8"))
+    # Evidence ID -> evidence item, from the successful tool calls
     items = {}
     for t in trace:
         if t["event"] == "tool_call" and t["status"] == "ok":
             for it in json.load(open(os.path.join(run_dir, t["result_file"]), encoding="utf-8")).get("evidence", []):
                 items[it["evidence_id"]] = it
 
+    # Collect all claims with the IDs they cite
     claims = [("key_finding", f["finding"], f.get("evidence_ids", [])) for f in a.get("key_findings", [])]
     claims += [("security_interpretation", s["claim"], s.get("evidence_ids", [])) for s in a.get("security_interpretation", [])]
     me = a.get("model_evidence")
@@ -174,6 +186,7 @@ def factcheck_run(run_dir):
     # A claim is "unsupported" if a rule other than the softer citation-mismatch rule fails
     for r_ in results:
         r_["unsupported"] = any(p["rule"] != "citation" for p in r_["problems"])
+    # Totals for the run
     n = len(results)
     flagged = sum(r["unsupported"] for r in results)
     out = {"run_dir": os.path.basename(run_dir), "claims_checked": n, "claims_unsupported": flagged,

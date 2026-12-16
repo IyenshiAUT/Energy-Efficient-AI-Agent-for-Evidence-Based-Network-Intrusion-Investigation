@@ -15,6 +15,7 @@ from agent.harness import Investigation, load_config  # noqa: E402
 
 
 def main():
+    """Read the options, run one investigation and print the result."""
     ap = argparse.ArgumentParser()
     ap.add_argument("record_id")
     ap.add_argument("--config")
@@ -24,6 +25,7 @@ def main():
     ap.add_argument("--fail-tool", action="append", help="make this tool fail (diagnostic experiment)")
     ap.add_argument("--label", help="sub-folder of runs/ for this run")
     a = ap.parse_args()
+    # Settings from config.yaml, changed by the options above
     cfg = load_config(a.config, **{"llm.model": a.model, "detector": a.detector,
                                    "tools.compact_results": True if a.compact else None,
                                    "tools.fail_tools": a.fail_tool})

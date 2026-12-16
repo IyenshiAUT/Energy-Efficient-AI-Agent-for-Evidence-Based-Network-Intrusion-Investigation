@@ -51,18 +51,21 @@ class Trace:
     """Append-only JSONL trace; every line is written and flushed when the event happens."""
 
     def __init__(self, run_dir, investigation_id):
+        """Create the run folder and open the trace file."""
         self.dir = run_dir
         self.inv = investigation_id
         os.makedirs(os.path.join(run_dir, "results"), exist_ok=True)
         self.f = open(os.path.join(run_dir, "trace.jsonl"), "a", encoding="utf-8")   # append-only log
 
     def write(self, event, **fields):
+        """Add one event to the trace."""
         rec = {"investigation_id": self.inv, "event": event, "timestamp": now(), **fields}
         self.f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
         self.f.flush()                                # written immediately, not at the end
         return rec
 
     def save_result(self, call_id, result):
+        """Save a tool result and return its file name and checksum."""
         # Full tool result to results/<call_id>.json; the SHA-256 lets the validator detect later edits
         path = os.path.join("results", f"{call_id}.json")
         data = json.dumps(result, indent=2, ensure_ascii=False, default=str)
@@ -70,6 +73,7 @@ class Trace:
         return path.replace(os.sep, "/"), hashlib.sha256(data.encode("utf-8")).hexdigest()
 
     def close(self):
+        """Close the trace file."""
         self.f.close()
 
 
@@ -91,6 +95,7 @@ class Investigation:
     """State and control of one investigation (one alert = one record ID)."""
 
     def __init__(self, record_id, cfg, resources=None, label=None):
+        """Set up the run: tools, trace, first messages, counters and limits."""
         self.cfg = cfg
         self.record_id = record_id
         # val-... = training and validation records (development), rec-... = test records (evaluation)
@@ -128,6 +133,7 @@ class Investigation:
 
     # -- one LLM call -----------------------------------------------------------------------------
     def chat(self, purpose, **kw):
+        """Send the conversation to the model once and log the answer, its time and its tokens."""
         llm = self.cfg["llm"]
         t = time.perf_counter()
         start = now()
@@ -159,6 +165,7 @@ class Investigation:
 
     # -- one tool call ----------------------------------------------------------------------------
     def call_tool(self, name, args):
+        """Run one tool that the model asked for, save the result and give it back to the model."""
         key = (name, json.dumps({k: v for k, v in (args or {}).items() if k != "purpose"}, sort_keys=True))
         if key in self.call_cache:
             return self.cached_call(name, args, self.call_cache[key])
@@ -244,6 +251,7 @@ class Investigation:
 
     # -- main loop --------------------------------------------------------------------------------
     def run(self):
+        """Main loop: the model asks for tools until it is finished or a limit is reached."""
         self.t0 = time.perf_counter()
         b = self.cfg["budgets"]
         self.trace.write("investigation_start", record_id=self.record_id, config=self.cfg,
