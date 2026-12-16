@@ -1,0 +1,17 @@
+run,model,features,macro_f1,f1_benign,f1_bruteforce,f1_dos,f1_probe,gain_over_flow,gain_low,gain_high
+"train A, test B",tree,flow,0.5011,0.5641,0.2031,0.3502,0.8870,0.0000,0.0000,0.0000
+"train A, test B",tree,flow+prev_servers only,0.8209,0.8369,0.9722,0.5864,0.8881,0.3198,0.2755,0.3663
+"train A, test B",tree,flow+time without prev_servers,0.6411,0.5982,0.2024,0.7733,0.9904,0.1400,0.1349,0.1457
+"train A, test B",tree,flow+time,0.8962,0.8354,0.9722,0.7876,0.9896,0.3951,0.3500,0.4420
+"train A, test B",forest,flow,0.4510,0.5676,0.1411,0.2270,0.8685,0.0000,0.0000,0.0000
+"train A, test B",forest,flow+prev_servers only,0.7906,0.8220,0.9734,0.4928,0.8741,0.3395,0.2953,0.3785
+"train A, test B",forest,flow+time without prev_servers,0.6221,0.6012,0.1207,0.7737,0.9926,0.1710,0.1512,0.1926
+"train A, test B",forest,flow+time,0.9004,0.8402,0.9745,0.7939,0.9931,0.4494,0.4062,0.4860
+"train B, test A",tree,flow,0.5870,0.5696,0.6555,0.3541,0.7689,0.0000,0.0000,0.0000
+"train B, test A",tree,flow+prev_servers only,0.7276,0.7478,0.9838,0.4561,0.7226,0.1406,0.1323,0.1490
+"train B, test A",tree,flow+time without prev_servers,0.7251,0.6304,0.6551,0.6411,0.9739,0.1381,0.1258,0.1446
+"train B, test A",tree,flow+time,0.8217,0.7346,0.9878,0.6390,0.9255,0.2347,0.2221,0.2432
+"train B, test A",forest,flow,0.5290,0.6147,0.6532,0.1735,0.6747,0.0000,0.0000,0.0000
+"train B, test A",forest,flow+prev_servers only,0.7050,0.7558,0.9938,0.3625,0.7081,0.1760,0.1682,0.1856
+"train B, test A",forest,flow+time without prev_servers,0.6784,0.6362,0.4990,0.6465,0.9320,0.1494,0.1288,0.1647
+"train B, test A",forest,flow+time,0.8481,0.8158,0.9968,0.6474,0.9323,0.3191,0.3097,0.3275

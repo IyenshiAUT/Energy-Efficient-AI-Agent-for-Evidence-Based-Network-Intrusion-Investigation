@@ -1,73 +1,36 @@
 {
-  "record_id": "rec-f22193",
-  "target_class": "probe",
+  "query": "UDP flood attack characteristics",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
   "evidence": [
     {
-      "evidence_id": "SHAP4",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
-      "output_scale": "probability of the target class",
-      "base_value": 0.25,
-      "target_score": 0.0007,
-      "sum_check": 0.0007,
-      "other_features_total": 0.0059,
-      "dst_port_share_of_support": 0.0,
-      "shortcut_warning": null
+      "evidence_id": "KB4.1",
+      "passage_id": "nmap-scan#p020",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 9.02,
+      "text": "SCTP is a relatively new alternative to the TCP and UDP protocols, combining most characteristics of TCP and UDP, and also adding new features like multi-homing and multi-streaming. It is mostly being used for SS7/SIGTRAN related services but has the potential to be used for other applications as well. SCTP INIT scan is the SCTP equivalent of a TCP SYN scan. It can be performed quickly, scanning thousands of ports per second on a fast network not hampered by restrictive firewalls. Like SYN scan, INIT scan is relatively unobtrusive and stealthy, since it never completes SCTP associations. It also allows clear, reliable differentiation between the open , closed , and filtered states."
     },
     {
-      "evidence_id": "SHAP4.dst_port",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "feature": "dst_port",
-      "value": 80,
-      "contribution": -0.4535,
-      "direction": "opposes"
+      "evidence_id": "KB4.2",
+      "passage_id": "mitre-attack#p012",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1498/001",
+      "section": "T1498.001 Direct Network Flood",
+      "bm25_score": 8.74,
+      "text": "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. Direct Network Floods are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well."
     },
     {
-      "evidence_id": "SHAP4.dst_bytes",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "feature": "dst_bytes",
-      "value": 0,
-      "contribution": 0.0848,
-      "direction": "supports"
-    },
-    {
-      "evidence_id": "SHAP4.src_bytes",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "feature": "src_bytes",
-      "value": 0,
-      "contribution": 0.0636,
-      "direction": "supports"
-    },
-    {
-      "evidence_id": "SHAP4.src_pkts",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "feature": "src_pkts",
-      "value": 2,
-      "contribution": 0.0489,
-      "direction": "supports"
-    },
-    {
-      "evidence_id": "SHAP4.conn_state",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "feature": "conn_state",
-      "value": "REJ",
-      "contribution": 0.0284,
-      "direction": "supports"
-    },
-    {
-      "evidence_id": "SHAP4.hist_resp_data",
-      "record_id": "rec-f22193",
-      "target_class": "probe",
-      "feature": "hist_resp_data",
-      "value": 0,
-      "contribution": -0.0274,
-      "direction": "opposes"
+      "evidence_id": "KB4.3",
+      "passage_id": "mitre-attack#p021",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1499/002",
+      "section": "T1499.002 Service Exhaustion Flood",
+      "bm25_score": 7.48,
+      "text": "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services; however, others have been targeted as well. Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service. One example of this type of attack is known as a simple HTTP flood, where an adversary sends a large number of HTTP requests to a web server to overwhelm it and/or an application that runs on top of it. This flood relies on raw volume to accomplish the objective, exhausting any of the various resources required by the victim software to provide the service."
     }
   ]
 }

@@ -1,0 +1,5 @@
+trained_on,features,macro_f1,ci_low,ci_high
+random split,flow+port,0.9966,0.9950,0.9977
+random split,flow+time,0.9898,0.9725,0.9985
+unseen recordings,flow+port,0.7134,0.6833,0.7470
+unseen recordings,flow+time,0.8925,0.8628,0.9617

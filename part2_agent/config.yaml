@@ -1,4 +1,6 @@
 # Agent configuration (baseline). Override with --config or command-line flags.
+detector: time               # Part 1 detector; notime_tree = same model without time features (comparison only)
+
 llm:
   model: qwen3:14b           # Ollama tag; Qwen3-14B, Apache-2.0, Q4_K_M quantisation (9.3 GB)
   host: http://localhost:11434

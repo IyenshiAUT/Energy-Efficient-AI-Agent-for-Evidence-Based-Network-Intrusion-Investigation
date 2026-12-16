@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-f22193",
+  "target_class": "dos",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.9992,
+      "sum_check": 0.9992,
+      "other_features_total": 0.0023,
+      "dst_port_share_of_support": 0.606,
+      "shortcut_warning": "61% of the support for dos comes from dst_port alone. The detector is known to over-rely on the port; check the behaviour features or explain an alternative class before relying on this."
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "feature": "dst_port",
+      "value": 80,
+      "contribution": 0.4876,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.hist_resp_data",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "feature": "hist_resp_data",
+      "value": 0,
+      "contribution": 0.2849,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.is_GET_mthd",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "feature": "is_GET_mthd",
+      "value": 0,
+      "contribution": -0.0311,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.conn_state",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "feature": "conn_state",
+      "value": "REJ",
+      "contribution": 0.0257,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.src_bytes",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "feature": "src_bytes",
+      "value": 0,
+      "contribution": -0.013,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.files_total_bytes",
+      "record_id": "rec-f22193",
+      "target_class": "dos",
+      "feature": "files_total_bytes",
+      "value": 0,
+      "contribution": -0.0072,
+      "direction": "opposes"
+    }
+  ]
+}

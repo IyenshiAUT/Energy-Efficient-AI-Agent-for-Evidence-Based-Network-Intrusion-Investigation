@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-f22193",
+  "target_class": "probe",
+  "evidence": [
+    {
+      "evidence_id": "SHAP4",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.0007,
+      "sum_check": 0.0007,
+      "other_features_total": 0.0059,
+      "dst_port_share_of_support": 0.0,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP4.dst_port",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "feature": "dst_port",
+      "value": 80,
+      "contribution": -0.4535,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP4.dst_bytes",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "feature": "dst_bytes",
+      "value": 0,
+      "contribution": 0.0848,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.src_bytes",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "feature": "src_bytes",
+      "value": 0,
+      "contribution": 0.0636,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.src_pkts",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "feature": "src_pkts",
+      "value": 2,
+      "contribution": 0.0489,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.conn_state",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "feature": "conn_state",
+      "value": "REJ",
+      "contribution": 0.0284,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.hist_resp_data",
+      "record_id": "rec-f22193",
+      "target_class": "probe",
+      "feature": "hist_resp_data",
+      "value": 0,
+      "contribution": -0.0274,
+      "direction": "opposes"
+    }
+  ]
+}

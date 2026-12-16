@@ -1,7 +1,7 @@
 """Run a batch of investigations and record latency, tokens, calls, peak memory and energy for each one.
 
     python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label eff_baseline_r1
-    python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label eff_compact_r1 --compact
+    python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label eff_lean_r1 --no-closing-summary
 
 The agent harness is not changed: Investigation.run() is wrapped from outside, so the LLM, all tools, retrieval,
 validation and report writing are inside the measured boundary.
@@ -18,7 +18,7 @@ Memory
 - peak_vram_mb whole-card memory in use (sampled)
 - peak_ram_mb  resident memory of this Python process plus all Ollama processes (sampled)
 
-Before measuring, the model is unloaded and loaded again (cold-load cost, reported as setup), one validation case
+Before measuring, the model is unloaded and loaded again (cold-load cost, reported as setup), one development case
 is run as an unmeasured warm-up, and the GPU's idle power with the model loaded is recorded.
 """
 import argparse
@@ -44,7 +44,7 @@ from agent.tools import Resources  # noqa: E402
 logging.getLogger("codecarbon").disabled = True
 from codecarbon import OfflineEmissionsTracker  # noqa: E402
 
-WARMUP_CASE = "val-631175"
+WARMUP_CASE = (ROOT / "part4_evaluation/dev_cases.txt").read_text().split()[0]
 
 
 class Meter:
@@ -99,12 +99,13 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--config")
     ap.add_argument("--model")
+    ap.add_argument("--detector", choices=["time", "notime_tree"])
     ap.add_argument("--compact", action="store_true")
     ap.add_argument("--no-closing-summary", action="store_true")
     ap.add_argument("--concise", action="store_true")
     a = ap.parse_args()
     ids = [l.strip() for l in open(a.cases) if l.strip() and not l.startswith("#")]
-    cfg = load_config(a.config, **{"llm.model": a.model, "tools.compact_results": True if a.compact else None,
+    cfg = load_config(a.config, **{"llm.model": a.model, "detector": a.detector, "tools.compact_results": True if a.compact else None,
                                    "agent.closing_summary": False if a.no_closing_summary else None,
                                    "agent.concise_assessment": True if a.concise else None})
     out = ROOT / "part4_evaluation/results/energy"
@@ -126,9 +127,9 @@ def main():
     client.generate(model=cfg["llm"]["model"], keep_alive="60m", options=cfg["llm"]["options"])
     load = meter.stop()
     meter.start()
-    resources = {"dev": Resources("dev"), "test": Resources("test")}
+    resources = Resources(cfg["detector"])
     res_load = meter.stop()
-    warm = Investigation(WARMUP_CASE, cfg, resources=resources["dev"], label=a.label + "_warmup").run()
+    warm = Investigation(WARMUP_CASE, cfg, resources=resources, label=a.label + "_warmup").run()
     time.sleep(10)
     meter.start()
     time.sleep(30)
@@ -140,8 +141,7 @@ def main():
         meter.start()
         error, res = "", None
         try:
-            res = Investigation(rid, cfg, resources=resources["dev" if rid.startswith("val-") else "test"],
-                                label=a.label).run()
+            res = Investigation(rid, cfg, resources=resources, label=a.label).run()
         except Exception as e:                                          # keep the failed case in the table
             error = f"{type(e).__name__}: {e}"
         m = meter.stop()

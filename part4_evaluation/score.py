@@ -1,6 +1,6 @@
 """Score an agent batch against the hidden labels (labels are only read here, after the runs).
 
-    python part4_evaluation/score.py test_baseline
+    python part4_evaluation/score.py test_time
 
 Writes part4_evaluation/results/<label>_cases.csv (one row per case) and
 <label>_metrics.json, and prints a short table.
@@ -8,7 +8,7 @@ Writes part4_evaluation/results/<label>_cases.csv (one row per case) and
 How undecided cases are counted: an insufficient_evidence decision (or a run that crashed) stays in every total.
 It counts as WRONG in accuracy and as a missed case of its true class in macro F1; it is never an alert, so it does
 not add a false positive. Coverage (share of cases with a decision) and accuracy on decided cases are reported next
-to it. The cases are a stratified sample with hard cases added, so these numbers are not population estimates.
+to it. The cases are a fixed number per recording, so these numbers are not population estimates.
 """
 import json
 import sys
@@ -20,20 +20,15 @@ from sklearn.metrics import f1_score
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "part2_agent"))
 from agent.factcheck import factcheck_run  # noqa: E402
+from agent.tools import detector_of  # noqa: E402
 
 label = sys.argv[1]
 runs = ROOT / "part2_agent/runs" / label
 summ = pd.read_csv(runs / "summary.csv")
-cases = pd.read_csv(Path(__file__).parent / "cases_with_labels.csv")
-if summ.record_id.str.startswith("val-").all():       # development batch: validation labels, no detector file
-    cases = pd.read_csv(ROOT / "data/processed/agent/dev_labels.csv").assign(slice="dev", predicted_class="n/a")
-    det = {}
-    for rid, rd in zip(summ.record_id, summ.run_dir.fillna("")):
-        for p in sorted((ROOT / rd / "results").glob("C*.json")) if rd else []:
-            for it in json.load(open(p, encoding="utf-8")).get("evidence", []):
-                if it["evidence_id"].startswith("DET"):
-                    det[rid] = it["predicted_class"]
-    cases["predicted_class"] = cases.record_id.map(det).fillna("n/a")
+name = "dev_cases" if summ.record_id.str.startswith("val-").all() else "cases"
+cases = pd.read_csv(Path(__file__).parent / f"{name}_with_labels.csv")
+start = json.loads(open(ROOT / summ.run_dir.dropna().iloc[0] / "trace.jsonl", encoding="utf-8").readline())
+cases = cases.rename(columns={f"pred_{detector_of(start['model_id'])}": "predicted_class"})      # detector of this batch
 df = summ.merge(cases, on="record_id", how="left")
 
 # agent's class: "benign" for a benign decision, otherwise its suspected class

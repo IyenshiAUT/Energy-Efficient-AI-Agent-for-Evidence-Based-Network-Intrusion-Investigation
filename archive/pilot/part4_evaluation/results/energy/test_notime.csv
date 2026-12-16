@@ -1,0 +1,4 @@
+record_id,decision,suspected_class,severity,confidence,status,valid,evidence_resolution,seconds,llm_calls,tool_calls,prompt_tokens,output_tokens,run_dir,wall_s,gpu_wh,gpu_wh_from_power,mean_gpu_w,peak_vram_mb,peak_ram_mb,cc_gpu_wh,cpu_wh,ram_wh,error,total_wh
+rec-73678d,benign,none,none,high,complete,True,1.0,50.1,6,4,21959,1740,part2_agent\runs\test_notime\inv-rec-73678d-20261215T231813-25ca,50.11,2.03773,2.00932,144.3,11142,3230,2.03773,0.51505,0.13924,,2.69202
+rec-df940a,attack,bruteforce,medium,high,complete,True,1.0,50.02,7,5,28529,1692,part2_agent\runs\test_notime\inv-rec-df940a-20261215T231903-3e62,50.03,2.08859,2.08461,150.0,11142,4265,2.08859,0.50973,0.13899,,2.73731
+rec-9f1ac5,attack,probe,medium,high,complete,True,1.0,61.46,10,8,50481,1732,part2_agent\runs\test_notime\inv-rec-9f1ac5-20261215T231953-08d9,61.47,2.26727,2.27282,133.1,11142,5656,2.26727,0.64893,0.17077,,3.08697

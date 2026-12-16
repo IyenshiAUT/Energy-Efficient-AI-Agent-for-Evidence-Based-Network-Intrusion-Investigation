@@ -1,6 +1,6 @@
 """Run several investigations in a row and write a summary table (no labels are read here).
 
-    python part2_agent/run_batch.py val-631175 val-1f6638 --label dev_batch1
+    python part2_agent/run_batch.py val-a9ccb6 val-d48e72 --label dev_batch1
     python part2_agent/run_batch.py --cases part4_evaluation/cases.txt --label baseline --model qwen3:14b
 """
 import argparse
@@ -20,20 +20,19 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--config")
     ap.add_argument("--model")
+    ap.add_argument("--detector", choices=["time", "notime_tree"])
     ap.add_argument("--compact", action="store_true")
     ap.add_argument("--fail-tool", action="append")
     a = ap.parse_args()
     ids = list(a.record_ids)
     if a.cases:
         ids += [l.strip() for l in open(a.cases) if l.strip() and not l.startswith("#")]
-    cfg = load_config(a.config, **{"llm.model": a.model, "tools.compact_results": True if a.compact else None,
+    cfg = load_config(a.config, **{"llm.model": a.model, "detector": a.detector, "tools.compact_results": True if a.compact else None,
                                    "tools.fail_tools": a.fail_tool})
-    resources = {}
+    resources = Resources(cfg["detector"])           # load data and model once for the whole batch
     rows = []
     for i, rid in enumerate(ids, 1):
-        rs = "dev" if rid.startswith("val-") else "test"
-        resources.setdefault(rs, Resources(rs))      # load data and models once for the whole batch
-        out = Investigation(rid, cfg, resources=resources[rs], label=a.label).run()
+        out = Investigation(rid, cfg, resources=resources, label=a.label).run()
         s, v = out["assessment"], out["validation"]
         row = {"record_id": rid, "decision": s["decision"], "suspected_class": s["suspected_class"],
                "severity": s["severity"], "confidence": s["confidence"], "status": s["investigation_status"],

@@ -1,5 +1,5 @@
 {
-  "run_dir": "inv-rec-f22193-20261215T071915-4d7c",
+  "run_dir": "inv-rec-7906dc-20261216T005735-20a0",
   "required_tools_completed": {
     "inspect_traffic": true,
     "run_detector": true,
@@ -7,16 +7,14 @@
     "retrieve_knowledge": true
   },
   "all_required_tools_completed": true,
-  "tool_calls": 6,
+  "tool_calls": 4,
   "failed_tool_calls": 0,
   "cached_tool_calls": [],
   "result_file_problems": [],
   "cited_evidence_ids": 14,
   "unresolved_evidence_ids": [],
   "cited_passages": [
-    "rfc4732#p013",
-    "rfc4987#p012",
-    "rfc4987#p041"
+    "mitre-attack#p012"
   ],
   "unresolved_passage_ids": [],
   "evidence_resolution_rate": 1.0,

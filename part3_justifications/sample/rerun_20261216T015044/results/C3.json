@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-7906dc",
+  "target_class": "dos",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.8482,
+      "sum_check": 0.8482,
+      "other_features_total": 0.1281,
+      "dst_port_share_of_support": 0.103,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.payload_share",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "payload_share",
+      "value": 0,
+      "contribution": 0.2988,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_ip_bytes",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "dst_ip_bytes",
+      "value": 0,
+      "contribution": -0.2192,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.attempts_60s",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "attempts_60s",
+      "value": 9796,
+      "contribution": 0.121,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.refused_share_60s",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "refused_share_60s",
+      "value": 0,
+      "contribution": 0.1168,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "dst_port",
+      "value": 80,
+      "contribution": 0.084,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.0687,
+      "direction": "supports"
+    }
+  ]
+}

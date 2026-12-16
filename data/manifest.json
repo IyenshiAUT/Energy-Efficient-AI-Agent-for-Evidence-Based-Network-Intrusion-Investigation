@@ -1,0 +1,167 @@
+{
+  "syn_nping": {
+    "path": "DoS/DoS/Network_Layer/syn_nping.pcap",
+    "bytes": 294387521,
+    "sha256": "959b7de1f558b8270136d9074c82f122bceaaea131f9f85684def763c4b68ccd"
+  },
+  "ack_nping": {
+    "path": "DoS/DoS/Network_Layer/tcp_nping.pcap",
+    "bytes": 530882375,
+    "sha256": "b8f1f3c1f482cea0272568a5313bb3a91a77bb6fd1b9f5552894ae9608e59132"
+  },
+  "udp_nping": {
+    "path": "DoS/DoS/Network_Layer/udp_nping.pcap",
+    "bytes": 1843687493,
+    "sha256": "c5223658ea5c5d1b5ff333354039024921967982bcd63692406429ed359da08d"
+  },
+  "slowloris_1": {
+    "path": "DoS/DoS/Network_Layer/slowloris.pcap",
+    "bytes": 634878505,
+    "sha256": "da4953b44fb971a1cfe5179667a787465b64449f4246126ef1ace178370031e6"
+  },
+  "scan_tcp2": {
+    "path": "Probe/Probe/Network_Layer/portscan_tcp2.pcap",
+    "bytes": 140507475,
+    "sha256": "3225f638d2b46c3345a7ceaa8c78747552ed3e1a71ee82770b36140a439a0a0c"
+  },
+  "scan_tcp3": {
+    "path": "Probe/Probe/Network_Layer/portscan_tcp3.pcap",
+    "bytes": 28706268,
+    "sha256": "61074816642a02946061ab158106dd62bbf15c1473afb0bfd977aaeb8288fd8e"
+  },
+  "os_xprobe2": {
+    "path": "Probe/Probe/Network_Layer/osfingerprinting_xprobe2.pcap",
+    "bytes": 189080278,
+    "sha256": "145f64819d0cd6830f505dac666f556b3d41b5ffc974b03f26e850f7226ea5fc"
+  },
+  "ftp_hydra": {
+    "path": "BruteForce/BruteForce/Higher_Layer/ftp_hydra.pcap",
+    "bytes": 403521743,
+    "sha256": "765cb4a08a20278bd23db79af22ecb66bc1b22fc59ad74553208792b4536a934"
+  },
+  "ssh_medusa": {
+    "path": "BruteForce/BruteForce/Higher_Layer/ssh_medusa.pcap",
+    "bytes": 2355975594,
+    "sha256": "4fd3a2abf74bb3286c75a8e444d9c42c70c67353b1fa08ce8947745b0b49ef43"
+  },
+  "benign_3": {
+    "path": "Benign/Benign/Network_data/benign_3.pcap",
+    "bytes": 479048096,
+    "sha256": "1e74c4b43f887448040a8ca4d74340afedf1b270fc8b019d3f84fade344962d9"
+  },
+  "benign_1": {
+    "path": "Benign/Benign/Network_data/benign_1.pcap",
+    "bytes": 1964331146,
+    "sha256": "f9b27c5819574ea58fa7d488561cf8152dd4bee0630e4702aa191f80d9e3472b"
+  },
+  "syn_hping3": {
+    "path": "DoS/DoS/Network_Layer/syn_hping3.pcap",
+    "bytes": 3099432641,
+    "sha256": "cc6d7c9f77ca310d1bb1c0b101d2ec8654639f73bd3a767ba5d44eecd7888feb"
+  },
+  "ack_hping3": {
+    "path": "DoS/DoS/Network_Layer/tcp_ack_hping3.pcap",
+    "bytes": 1525111730,
+    "sha256": "e388a68fd2b7a33bf4251e64f4cdfcb8dac12c52bc8ba091b1ad072801e97f52"
+  },
+  "udp_other": {
+    "path": "DoS/DoS/Network_Layer/udp.pcap",
+    "bytes": 2630767779,
+    "sha256": "c38798aac888c609abe15c821c964c1ac92e6722e642089875a73a4664467e9b"
+  },
+  "slowloris_2": {
+    "path": "DoS/DoS/Network_Layer/slowloris2.pcap",
+    "bytes": 1932957451,
+    "sha256": "811ed999bf68a84ee217fbabb5a1799961b2e8e7dfc6acb07143f6876430251d"
+  },
+  "scan_masscan": {
+    "path": "Probe/Probe/Network_Layer/portscan_masscan.pcap",
+    "bytes": 873475951,
+    "sha256": "e2a55aaf1939e2e33fad84e750db896243dc05f8b5de87dcca27e9e5e2f5c423"
+  },
+  "os_nmap": {
+    "path": "Probe/Probe/Network_Layer/osfingerprinting_nmap.pcap",
+    "bytes": 497489457,
+    "sha256": "84d1f94898ea16adcc4b5bf4ec941b1bfc0a641efb0c84a5761f327e273f24ea"
+  },
+  "ftp_medusa": {
+    "path": "BruteForce/BruteForce/Higher_Layer/ftp_medusa.pcap",
+    "bytes": 409702806,
+    "sha256": "0007239453181d04a6c713e8493459d304a17e1affef6060b7c853eb9ffeced3"
+  },
+  "ssh_hydra2": {
+    "path": "BruteForce/BruteForce/Higher_Layer/ssh_hydra2.pcap",
+    "bytes": 4101252587,
+    "sha256": "93d6594b386a5ac3a95a873410e1923980ccfb30b562a4767b7b5217b904fa44"
+  },
+  "benign_0": {
+    "path": "Benign/Benign/Network_data/benign.pcap",
+    "bytes": 71108907,
+    "sha256": "662375cde632060afca77282723ba4b34d8a3bd4e850ebd24ed257b4eff70488"
+  },
+  "benign_6": {
+    "path": "Benign/Benign/Network_data/benign_6.pcap",
+    "bytes": 4086276674,
+    "sha256": "d45261fee50223649c017e5f3efb8a25d27c6ddcdd1b9b037cf188fe193af135"
+  },
+  "icmp_nping": {
+    "path": "DoS/DoS/Network_Layer/icmp_nping.pcap",
+    "bytes": 505113905,
+    "sha256": "ffdadb0b312499ca703cad712c2ca88102bdebb2465d971aba49bb7c64e2e14e"
+  },
+  "icmp_hping3": {
+    "path": "DoS/DoS/Network_Layer/icmp_hping3.pcap",
+    "bytes": 799608085,
+    "sha256": "c36dfbf4c67b1bdc4519378c14487ed0e3d4d27dcbe13c14f11243f3bcfe1b06"
+  },
+  "ddos_syn_hping3": {
+    "path": "DDOS/DDOS/Network_Layer/ddos_syn_hping3.pcap",
+    "bytes": 1452547341,
+    "sha256": "0d35a9f8849c4217181d217e0b7e2aed9abb061c19116e9ca1187ef04cace08b"
+  },
+  "ddos_ack_nping": {
+    "path": "DDOS/DDOS/Network_Layer/ddos_ack_nping.pcap",
+    "bytes": 2500388040,
+    "sha256": "caee9da0c90a81c80e3458d01ba891259f600be3bebd857232bae784822ef3bc"
+  },
+  "ddos_udp_hping3": {
+    "path": "DDOS/DDOS/Network_Layer/ddos_udp_hping3.pcap",
+    "bytes": 446950202,
+    "sha256": "491d72af78bf8119e42f0488d572438dff9830c233b404525681950f47dea2d0"
+  },
+  "ddos_icmp_hping3": {
+    "path": "DDOS/DDOS/Network_Layer/ddos_icmp_hping3.pcap",
+    "bytes": 224211674,
+    "sha256": "ce4268f5f57336c6df61c2693d87906b0f5fcede444e7ba11c5a372498d61d15"
+  },
+  "ddos_slowloris": {
+    "path": "DDOS/DDOS/Network_Layer/ddos_slowloris.pcap",
+    "bytes": 2042120309,
+    "sha256": "1b810b228b82d4cdabf38cf351871915bb14a2e566399d7a899539a262b60e64"
+  },
+  "scan_tcp1": {
+    "path": "Probe/Probe/Network_Layer/portscan_tcp1.pcap",
+    "bytes": 541615873,
+    "sha256": "0b64069fd8118c42c488d45508b48f37992c71256b4fd2aff4a96766cf9b9671"
+  },
+  "scan_udp": {
+    "path": "Probe/Probe/Network_Layer/portscan_udp.pcap",
+    "bytes": 652242990,
+    "sha256": "5f46e03e241915ea515de0958f8f44d4b747c94374e82ae4538ec2d26abe5224"
+  },
+  "ssh_hydra": {
+    "path": "BruteForce/BruteForce/Higher_Layer/ssh_hydra.pcap",
+    "bytes": 9819049916,
+    "sha256": "e8544967f440201ac6db7ac8da6c733f66999fba9da79316167eb8581d07284c"
+  },
+  "benign_2": {
+    "path": "Benign/Benign/Network_data/benign_2.pcap",
+    "bytes": 5094414054,
+    "sha256": "3baec9ce2b8be3c09571c0b2ca072bf4113e0686dd274bbfabef66f3c97f23ac"
+  },
+  "benign_5": {
+    "path": "Benign/Benign/Network_data/benign_5.pcap",
+    "bytes": 4160108153,
+    "sha256": "1e3c2585b481dd9443c91df2b778590d323c644bd667ea459136ed0eae14ceba"
+  }
+}

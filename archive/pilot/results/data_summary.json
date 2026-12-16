@@ -1,0 +1,126 @@
+{
+ "A": {
+  "ack_nping": {
+   "benign": 6037,
+   "bruteforce": 0,
+   "dos": 11,
+   "probe": 0
+  },
+  "benign_1": {
+   "benign": 1699,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 0
+  },
+  "ftp_hydra": {
+   "benign": 2370,
+   "bruteforce": 390,
+   "dos": 0,
+   "probe": 0
+  },
+  "os_xprobe2": {
+   "benign": 587,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 3468
+  },
+  "scan_tcp2": {
+   "benign": 178,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 59958
+  },
+  "scan_tcp3": {
+   "benign": 113,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 43
+  },
+  "slowloris_1": {
+   "benign": 2388,
+   "bruteforce": 0,
+   "dos": 35476,
+   "probe": 0
+  },
+  "ssh_medusa": {
+   "benign": 1355,
+   "bruteforce": 473,
+   "dos": 0,
+   "probe": 0
+  },
+  "syn_nping": {
+   "benign": 6014,
+   "bruteforce": 0,
+   "dos": 74698,
+   "probe": 0
+  },
+  "udp_nping": {
+   "benign": 5413,
+   "bruteforce": 0,
+   "dos": 1831,
+   "probe": 0
+  }
+ },
+ "B": {
+  "ack_hping3": {
+   "benign": 1122,
+   "bruteforce": 0,
+   "dos": 256756,
+   "probe": 0
+  },
+  "benign_0": {
+   "benign": 1097,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 0
+  },
+  "benign_6": {
+   "benign": 5182,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 0
+  },
+  "ftp_medusa": {
+   "benign": 1295,
+   "bruteforce": 2019,
+   "dos": 0,
+   "probe": 0
+  },
+  "os_nmap": {
+   "benign": 1589,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 15876
+  },
+  "scan_masscan": {
+   "benign": 1096,
+   "bruteforce": 0,
+   "dos": 0,
+   "probe": 189941
+  },
+  "slowloris_2": {
+   "benign": 3073,
+   "bruteforce": 0,
+   "dos": 1537,
+   "probe": 0
+  },
+  "ssh_hydra2": {
+   "benign": 2512,
+   "bruteforce": 53,
+   "dos": 0,
+   "probe": 0
+  },
+  "syn_hping3": {
+   "benign": 2851,
+   "bruteforce": 0,
+   "dos": 2411028,
+   "probe": 0
+  },
+  "udp_other": {
+   "benign": 939,
+   "bruteforce": 0,
+   "dos": 9,
+   "probe": 0
+  }
+ }
+}

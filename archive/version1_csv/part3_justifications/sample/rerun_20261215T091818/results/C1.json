@@ -1,0 +1,363 @@
+{
+  "record_id": "rec-f22193",
+  "reference_source": "benign flows of the training split (52419 flows)",
+  "evidence": [
+    {
+      "evidence_id": "OBS1.dst_port",
+      "record_id": "rec-f22193",
+      "feature": "dst_port",
+      "description": "Destination port (targeted service)",
+      "value": 80,
+      "benign_reference": {
+        "5%": 53,
+        "25%": 53,
+        "50%": 80,
+        "75%": 443,
+        "95%": 8080
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.service",
+      "record_id": "rec-f22193",
+      "feature": "service",
+      "description": "Application protocol recognised by Zeek ('-' = none)",
+      "value": "-",
+      "benign_reference": {
+        "most_common_benign_values": {
+          "dns": 0.3814,
+          "http": 0.2964,
+          "-": 0.1963,
+          "ssl": 0.1078,
+          "quic,ssl": 0.0136
+        }
+      },
+      "comparison": "19.6% of benign training flows have this value"
+    },
+    {
+      "evidence_id": "OBS1.duration",
+      "record_id": "rec-f22193",
+      "feature": "duration",
+      "description": "Connection duration in seconds",
+      "value": 0.0001,
+      "benign_reference": {
+        "5%": 0.0001,
+        "25%": 0.0035,
+        "50%": 0.9064,
+        "75%": 16.5173,
+        "95%": 127.1168
+      },
+      "comparison": "LOWER than 95% of benign flows (below the 5th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.src_bytes",
+      "record_id": "rec-f22193",
+      "feature": "src_bytes",
+      "description": "Payload bytes sent by the client",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 53,
+        "50%": 240,
+        "75%": 8815,
+        "95%": 45000
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.dst_bytes",
+      "record_id": "rec-f22193",
+      "feature": "dst_bytes",
+      "description": "Payload bytes sent back by the server",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 127,
+        "50%": 453,
+        "75%": 1417569,
+        "95%": 13641361
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.conn_state",
+      "record_id": "rec-f22193",
+      "feature": "conn_state",
+      "description": "Zeek connection state (S0 = no reply, SF = normal close, REJ = rejected)",
+      "value": "REJ",
+      "benign_reference": {
+        "most_common_benign_values": {
+          "SF": 0.8479,
+          "S0": 0.0517,
+          "S1": 0.0492,
+          "RSTO": 0.0211,
+          "OTH": 0.0137
+        }
+      },
+      "comparison": "not among the 5 most common values in benign training flows"
+    },
+    {
+      "evidence_id": "OBS1.history",
+      "record_id": "rec-f22193",
+      "feature": "history",
+      "description": "Zeek connection history (upper case = client events, lower case = server events)",
+      "value": "Sr",
+      "benign_reference": {
+        "most_common_benign_values": {
+          "Dd": 0.3256,
+          "ShADTadttTtTFf": 0.1855,
+          "ShADTadtFf": 0.0703,
+          "ShADadttFf": 0.0571,
+          "ShADadFf": 0.0454
+        }
+      },
+      "comparison": "not among the 5 most common values in benign training flows"
+    },
+    {
+      "evidence_id": "OBS1.src_pkts",
+      "record_id": "rec-f22193",
+      "feature": "src_pkts",
+      "description": "Packets sent by the client",
+      "value": 2,
+      "benign_reference": {
+        "5%": 1,
+        "25%": 2,
+        "50%": 12,
+        "75%": 820,
+        "95%": 9753
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.src_ip_bytes",
+      "record_id": "rec-f22193",
+      "feature": "src_ip_bytes",
+      "description": "IP-level bytes sent by the client (including headers)",
+      "value": 80,
+      "benign_reference": {
+        "5%": 71,
+        "25%": 136,
+        "50%": 614,
+        "75%": 122968,
+        "95%": 1484766
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.dst_pkts",
+      "record_id": "rec-f22193",
+      "feature": "dst_pkts",
+      "description": "Packets sent by the server",
+      "value": 2,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 1,
+        "50%": 10,
+        "75%": 1702,
+        "95%": 23808
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.dst_ip_bytes",
+      "record_id": "rec-f22193",
+      "feature": "dst_ip_bytes",
+      "description": "IP-level bytes sent by the server (including headers)",
+      "value": 80,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 187,
+        "50%": 1168,
+        "75%": 2907538,
+        "95%": 28709362
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.ip_proto",
+      "record_id": "rec-f22193",
+      "feature": "ip_proto",
+      "description": "IP protocol number (6 = TCP, 17 = UDP, 1 = ICMP)",
+      "value": 6,
+      "benign_reference": {
+        "5%": 6,
+        "25%": 6,
+        "50%": 6,
+        "75%": 17,
+        "95%": 17
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.http_trans_depth",
+      "record_id": "rec-f22193",
+      "feature": "http_trans_depth",
+      "description": "Number of HTTP requests in the connection",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 6,
+        "95%": 132
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.files_total_bytes",
+      "record_id": "rec-f22193",
+      "feature": "files_total_bytes",
+      "description": "Bytes of files transferred",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 7195,
+        "95%": 211668
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.is_GET_mthd",
+      "record_id": "rec-f22193",
+      "feature": "is_GET_mthd",
+      "description": "An HTTP GET request was seen (0/1)",
+      "value": 0,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.2905
+      },
+      "comparison": "71.0% of benign training flows have the value 0"
+    },
+    {
+      "evidence_id": "OBS1.is_file_transfered",
+      "record_id": "rec-f22193",
+      "feature": "is_file_transfered",
+      "description": "A file was transferred (0/1)",
+      "value": 0,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.3002
+      },
+      "comparison": "70.0% of benign training flows have the value 0"
+    },
+    {
+      "evidence_id": "OBS1.byte_ratio",
+      "record_id": "rec-f22193",
+      "feature": "byte_ratio",
+      "description": "Server bytes per client byte (how much the server answered)",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0.7991,
+        "50%": 3.9883,
+        "75%": 31.5008,
+        "95%": 3020.7906
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.pkts_per_sec",
+      "record_id": "rec-f22193",
+      "feature": "pkts_per_sec",
+      "description": "Packets per second in the connection",
+      "value": 42553.1915,
+      "benign_reference": {
+        "5%": 0.3498,
+        "25%": 15.9386,
+        "50%": 152.6888,
+        "75%": 948.6541,
+        "95%": 127232.1429
+      },
+      "comparison": "high for benign traffic (between the 75th and 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.src_bytes_per_pkt",
+      "record_id": "rec-f22193",
+      "feature": "src_bytes_per_pkt",
+      "description": "Average payload bytes per client packet",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 8.2,
+        "50%": 44,
+        "75%": 54.878,
+        "95%": 174.1951
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.dst_bytes_per_pkt",
+      "record_id": "rec-f22193",
+      "feature": "dst_bytes_per_pkt",
+      "description": "Average payload bytes per server packet",
+      "value": 0,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 32,
+        "50%": 145.5,
+        "75%": 832.8843,
+        "95%": 1412.2054
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.hist_len",
+      "record_id": "rec-f22193",
+      "feature": "hist_len",
+      "description": "Number of events in the connection history",
+      "value": 2,
+      "benign_reference": {
+        "5%": 1,
+        "25%": 2,
+        "50%": 8,
+        "75%": 11,
+        "95%": 14
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS1.handshake_done",
+      "record_id": "rec-f22193",
+      "feature": "handshake_done",
+      "description": "TCP handshake completed (0/1)",
+      "value": 0,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.6003
+      },
+      "comparison": "40.0% of benign training flows have the value 0"
+    },
+    {
+      "evidence_id": "OBS1.hist_resp_data",
+      "record_id": "rec-f22193",
+      "feature": "hist_resp_data",
+      "description": "Server sent data (0/1)",
+      "value": 0,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.8926
+      },
+      "comparison": "10.7% of benign training flows have the value 0"
+    },
+    {
+      "evidence_id": "OBS1.hist_orig_fin",
+      "record_id": "rec-f22193",
+      "feature": "hist_orig_fin",
+      "description": "Client closed the connection normally (0/1)",
+      "value": 0,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.5291
+      },
+      "comparison": "47.1% of benign training flows have the value 0"
+    },
+    {
+      "evidence_id": "OBS1.hist_resp_rst",
+      "record_id": "rec-f22193",
+      "feature": "hist_resp_rst",
+      "description": "Server reset the connection (0/1)",
+      "value": 1,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.0233
+      },
+      "comparison": "2.3% of benign training flows have the value 1"
+    }
+  ]
+}

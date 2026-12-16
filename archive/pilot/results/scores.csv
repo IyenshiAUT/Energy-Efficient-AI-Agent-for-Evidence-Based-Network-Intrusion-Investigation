@@ -1,0 +1,21 @@
+run,model,features,macro_f1,f1_benign,f1_bruteforce,f1_dos,f1_probe,benign_flagged,top_features,ci_low,ci_high
+"primary: train A, test B",tree,flow,0.5011,0.5641,0.2031,0.3502,0.8870,0.0422,"c_fin 0.32, c_bytes 0.21, s_payload 0.18, pkts_per_s 0.16",0.4542,0.5477
+"primary: train A, test B",tree,flow+port,0.7167,0.7515,0.9797,0.2710,0.8645,0.0407,"c_fin 0.30, c_bytes 0.20, s_payload 0.16, pkts_per_s 0.14",0.6928,0.7359
+"primary: train A, test B",tree,flow+time,0.8962,0.8354,0.9722,0.7876,0.9896,0.0186,"prev_servers 0.30, c_fin 0.30, c_bytes 0.25, prev_same_port_share 0.06",0.8735,0.9115
+"primary: train A, test B",tree,flow+port+time,0.9000,0.8343,0.9797,0.7948,0.9912,0.0072,"c_fin 0.30, prev_servers 0.27, c_bytes 0.25, dport 0.07",0.8772,0.9148
+"primary: train A, test B",tree,time,0.7758,0.9097,0.5323,0.6888,0.9724,0.1648,"prev_servers 0.32, prev_ports 0.28, prev_attempts 0.19, prev_same_port_share 0.15",0.7663,0.7823
+"primary: train A, test B",forest,flow,0.4510,0.5676,0.1411,0.2270,0.8685,0.0015,,0.4169,0.4904
+"primary: train A, test B",forest,flow+port,0.6553,0.7354,0.9796,0.0457,0.8604,0.0011,,0.6319,0.6756
+"primary: train A, test B",forest,flow+time,0.9004,0.8402,0.9745,0.7939,0.9931,0.0070,,0.8778,0.9160
+"primary: train A, test B",forest,flow+port+time,0.9020,0.8389,0.9796,0.7952,0.9942,0.0018,,0.8798,0.9166
+"primary: train A, test B",forest,time,0.7783,0.9147,0.5356,0.6924,0.9705,0.1560,,0.7690,0.7846
+"swapped: train B, test A",tree,flow,0.5870,0.5696,0.6555,0.3541,0.7689,0.1164,"c_fin 0.30, pkts_per_s 0.24, c_bytes 0.16, c_pkts 0.09",0.5756,0.6047
+"swapped: train B, test A",tree,flow+port,0.7954,0.8129,1.0000,0.7319,0.6368,0.0032,"dport 0.67, pkts_per_s 0.28, c_payload 0.02, s_payload 0.01",0.7746,0.8005
+"swapped: train B, test A",tree,flow+time,0.8217,0.7346,0.9878,0.6390,0.9255,0.0429,"prev_ports 0.33, c_fin 0.27, prev_servers 0.27, s_pkts 0.05",0.8099,0.8356
+"swapped: train B, test A",tree,flow+port+time,0.8661,0.8869,1.0000,0.7060,0.8714,0.0449,"dport 0.41, prev_ports 0.33, prev_servers 0.24, c_payload 0.01",0.8557,0.8800
+"swapped: train B, test A",tree,time,0.7337,0.9196,0.5447,0.5990,0.8716,0.0957,"prev_ports 0.39, prev_servers 0.29, prev_attempts 0.19, prev_same_port_share 0.11",0.7074,0.7591
+"swapped: train B, test A",forest,flow,0.5290,0.6147,0.6532,0.1735,0.6747,0.0435,,0.5182,0.5445
+"swapped: train B, test A",forest,flow+port,0.6334,0.7200,1.0000,0.1334,0.6803,0.0444,,0.6245,0.6488
+"swapped: train B, test A",forest,flow+time,0.8481,0.8158,0.9968,0.6474,0.9323,0.0430,,0.8398,0.8601
+"swapped: train B, test A",forest,flow+port+time,0.8504,0.8351,1.0000,0.6476,0.9190,0.0429,,0.8425,0.8609
+"swapped: train B, test A",forest,time,0.7028,0.9189,0.4364,0.5824,0.8735,0.0953,,0.6798,0.7269

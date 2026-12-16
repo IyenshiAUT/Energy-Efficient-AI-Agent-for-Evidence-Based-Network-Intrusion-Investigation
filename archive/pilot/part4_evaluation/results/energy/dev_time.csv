@@ -1,0 +1,12 @@
+record_id,decision,suspected_class,severity,confidence,status,valid,evidence_resolution,seconds,llm_calls,tool_calls,prompt_tokens,output_tokens,run_dir,wall_s,gpu_wh,gpu_wh_from_power,mean_gpu_w,peak_vram_mb,peak_ram_mb,cc_gpu_wh,cpu_wh,ram_wh,error,total_wh
+val-4c5d90,attack,dos,high,high,complete,True,1.0,46.54,6,4,24632,1563,part2_agent\runs\dev_time\inv-val-4c5d90-20261215T230725-050a,46.55,1.87386,1.84271,142.5,11236,3384,1.87386,0.47386,0.12936,,2.47708
+val-4851dc,attack,bruteforce,high,high,complete,True,1.0,41.09,6,4,24954,1342,part2_agent\runs\dev_time\inv-val-4851dc-20261215T230812-336a,41.11,1.68207,1.68576,147.6,11142,4381,1.68207,0.41984,0.11421,,2.21612
+val-19351c,attack,dos,high,high,complete,True,1.0,46.28,6,4,24630,1553,part2_agent\runs\dev_time\inv-val-19351c-20261215T230853-abd5,46.29,1.90975,1.90771,148.4,11142,5367,1.90975,0.48774,0.12861,,2.5261
+val-f78ad1,attack,dos,high,high,complete,True,1.0,46.94,6,4,24597,1584,part2_agent\runs\dev_time\inv-val-f78ad1-20261215T230939-9ab9,46.96,1.95011,1.95409,149.8,11142,6354,1.95011,0.4963,0.13045,,2.57686
+val-a2c86d,attack,probe,medium,high,complete,False,0.8889,40.77,6,4,24260,1328,part2_agent\runs\dev_time\inv-val-a2c86d-20261215T231026-9ddd,40.78,1.66964,1.67052,147.5,11142,6344,1.66964,0.53266,0.11329,,2.31559
+val-2a6993,attack,probe,medium,high,complete,True,1.0,45.54,7,5,30334,1493,part2_agent\runs\dev_time\inv-val-2a6993-20261215T231107-669b,45.56,1.89541,1.8918,149.5,11142,5373,1.89542,0.63662,0.12656,,2.65859
+val-a71ce2,attack,dos,high,high,complete,False,0.8889,51.33,6,4,24594,1733,part2_agent\runs\dev_time\inv-val-a71ce2-20261215T231152-d882,51.34,2.13174,2.13286,149.5,11142,5350,2.13174,0.71739,0.14264,,2.99177
+val-eb7b4a,attack,bruteforce,high,high,complete,True,1.0,46.59,6,4,24969,1562,part2_agent\runs\dev_time\inv-val-eb7b4a-20261215T231244-8d84,46.6,1.95314,1.94922,150.6,11142,5798,1.95314,0.46711,0.12946,,2.54971
+val-ba5b94,attack,probe,medium,high,complete,True,1.0,54.67,9,7,41306,1857,part2_agent\runs\dev_time\inv-val-ba5b94-20261215T231330-8e9c,54.69,2.30803,2.30852,152.0,11142,6814,2.30803,0.54993,0.15193,,3.00989
+val-00be01,benign,none,none,high,complete,True,1.0,44.81,6,4,24226,1503,part2_agent\runs\dev_time\inv-val-00be01-20261215T231425-3fde,44.82,1.87623,1.86968,150.2,11142,8265,1.87623,0.46197,0.12452,,2.46272
+val-00be02,benign,none,none,high,complete,True,1.0,53.15,7,5,30634,1786,part2_agent\runs\dev_time\inv-val-00be02-20261215T231510-3424,53.16,2.23634,2.24231,151.8,11142,8372,2.23634,0.53768,0.14768,,2.9217

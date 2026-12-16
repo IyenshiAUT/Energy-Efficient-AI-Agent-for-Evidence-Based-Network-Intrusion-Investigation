@@ -1,0 +1,82 @@
+{
+  "label": "test_time_lean",
+  "config": {
+    "llm": {
+      "model": "qwen3:14b",
+      "host": "http://localhost:11434",
+      "think": false,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 12288,
+        "num_predict": 2048
+      }
+    },
+    "budgets": {
+      "max_tool_calls": 12,
+      "max_llm_calls": 16,
+      "max_total_tokens": 80000,
+      "max_seconds": 300,
+      "max_reminders": 2,
+      "max_tool_failures": 2
+    },
+    "agent": {
+      "closing_summary": false,
+      "concise_assessment": false
+    },
+    "tools": {
+      "compact_results": false,
+      "fail_tools": []
+    },
+    "output_dir": "C:\\Users\\BLACKBOX\\Desktop\\Research Data\\Iyenshi\\New\\Energy-Efficient-AI-Agent-for-Evidence-Based-Network-Intrusion-Investigation\\temporal_experiment\\full_pipeline\\part2_agent\\runs"
+  },
+  "n_cases": 30,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "driver": "610.88",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_codecarbon": "AMD Ryzen 7 7700 8-Core Processor",
+    "ram_gb": 15.1,
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "codecarbon": {
+    "version": "3.3.3",
+    "cpu_power_w_last": 36.653058685087984,
+    "ram_power_w_last": 10.0
+  },
+  "setup": {
+    "model_cold_load": {
+      "wall_s": 11.77,
+      "gpu_wh": 0.05303,
+      "gpu_wh_from_power": 0.05241,
+      "mean_gpu_w": 16.0,
+      "peak_vram_mb": 11046,
+      "peak_ram_mb": 204
+    },
+    "resources_load": {
+      "wall_s": 1.78,
+      "gpu_wh": 0.00752,
+      "gpu_wh_from_power": 0.00981,
+      "mean_gpu_w": 19.8,
+      "peak_vram_mb": 11046,
+      "peak_ram_mb": 1226
+    },
+    "warmup_case": {
+      "seconds": 44.73,
+      "llm_calls": 7,
+      "tool_calls": 5,
+      "prompt_tokens": 38704,
+      "output_tokens": 1284
+    }
+  },
+  "idle_gpu_w_model_loaded": 3.9,
+  "batch_seconds": 1314.4,
+  "batch_gpu_wh": 53.2432,
+  "models_loaded": [
+    {
+      "model": "qwen3:14b",
+      "size": 11168907263,
+      "size_vram": 11168907263
+    }
+  ]
+}

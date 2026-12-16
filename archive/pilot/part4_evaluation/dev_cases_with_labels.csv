@@ -1,0 +1,12 @@
+record_id,attack_category,attack_type,slice
+val-4c5d90,dos,udp_nping,udp_nping
+val-4851dc,bruteforce,ssh_medusa,ssh_medusa
+val-19351c,dos,ack_nping,ack_nping
+val-f78ad1,dos,slowloris_1,slowloris_1
+val-a2c86d,probe,scan_tcp3,scan_tcp3
+val-2a6993,probe,os_xprobe2,os_xprobe2
+val-a71ce2,dos,syn_nping,syn_nping
+val-eb7b4a,bruteforce,ftp_hydra,ftp_hydra
+val-ba5b94,probe,scan_tcp2,scan_tcp2
+val-00be01,benign,benign_1,benign_1
+val-00be02,benign,ftp_hydra,ftp_hydra

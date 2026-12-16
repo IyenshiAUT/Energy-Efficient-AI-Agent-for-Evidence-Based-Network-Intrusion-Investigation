@@ -1,9 +1,9 @@
 """Run one investigation from the command line.
 
 Examples (from the repository root):
-    python part2_agent/run_investigation.py rec-e419e3
-    python part2_agent/run_investigation.py rec-e419e3 --model qwen3:8b --compact
-    python part2_agent/run_investigation.py rec-e419e3 --fail-tool explain_prediction     # diagnostic run
+    python part2_agent/run_investigation.py rec-7906dc
+    python part2_agent/run_investigation.py rec-7906dc --model qwen3:8b --compact
+    python part2_agent/run_investigation.py val-a9ccb6 --fail-tool explain_prediction     # diagnostic run
 """
 import argparse
 import json
@@ -19,11 +19,12 @@ def main():
     ap.add_argument("record_id")
     ap.add_argument("--config")
     ap.add_argument("--model")
+    ap.add_argument("--detector", choices=["time", "notime_tree"])
     ap.add_argument("--compact", action="store_true", help="send shorter tool results to the model")
     ap.add_argument("--fail-tool", action="append", help="make this tool fail (diagnostic experiment)")
     ap.add_argument("--label", help="sub-folder of runs/ for this run")
     a = ap.parse_args()
-    cfg = load_config(a.config, **{"llm.model": a.model,
+    cfg = load_config(a.config, **{"llm.model": a.model, "detector": a.detector,
                                    "tools.compact_results": True if a.compact else None,
                                    "tools.fail_tools": a.fail_tool})
     out = Investigation(a.record_id, cfg, label=a.label).run()     # full loop: tools -> assessment -> validation -> report

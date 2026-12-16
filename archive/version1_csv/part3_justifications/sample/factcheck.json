@@ -1,0 +1,106 @@
+{
+  "run_dir": "inv-rec-f22193-20261215T071915-4d7c",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The connection duration is extremely low (0.0001 seconds), which is below the 5th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packets per second (42553.19) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server did not send data (hist_resp_data = 0), which is uncommon for benign traffic (only 10.7% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.hist_resp_data"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server reset the connection (hist_resp_rst = 1), which is rare in benign traffic (only 2.3% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.hist_resp_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted 'dos' with a high score of 0.9992, and the runner-up class was 'probe' with a score of 0.0007.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'dst_port' (value 80) contributed the most to the 'dos' prediction (48.76% of the support).",
+      "evidence_ids": [
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior is consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, causing the victim to instantiate state for half-open connections, which can exhaust resources.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is heavily influenced by the destination port (80), which is a known weakness of the model.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3.hist_resp_data",
+        "SHAP3.is_GET_mthd",
+        "SHAP3.src_bytes",
+        "SHAP3.files_total_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

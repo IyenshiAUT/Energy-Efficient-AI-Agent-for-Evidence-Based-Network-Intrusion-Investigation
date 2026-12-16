@@ -1,0 +1,4 @@
+setup,features,model,balance,macro_f1,f1_benign,f1_bruteforce,f1_dos,f1_probe,benign_flagged,ci_low,ci_high
+time,flow+port+time,tree depth=6 leaf=5,weights,0.8278,0.9365,0.9916,0.7347,0.6485,0.0559,0.8005,0.8446
+notime,flow+port,boosting leaves=7 rate=0.05,equal,0.8316,0.7414,0.9999,0.9759,0.6091,0.1140,0.8161,0.8401
+notime_tree,flow+port,tree depth=6 leaf=5,weights,0.8195,0.7352,0.9818,0.9494,0.6115,0.1218,0.7949,0.8358

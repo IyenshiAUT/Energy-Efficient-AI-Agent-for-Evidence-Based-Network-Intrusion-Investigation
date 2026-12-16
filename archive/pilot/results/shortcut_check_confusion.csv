@@ -1,0 +1,65 @@
+benign,bruteforce,dos,probe,run,model,features,true
+0.9578,0.0007,0.0357,0.0058,"train A, test B",tree,flow,benign
+0.8868,0.1132,0.0000,0.0000,"train A, test B",tree,flow,bruteforce
+0.5439,0.0000,0.2203,0.2358,"train A, test B",tree,flow,dos
+0.0076,0.0011,0.0019,0.9894,"train A, test B",tree,flow,probe
+0.9874,0.0003,0.0116,0.0006,"train A, test B",tree,flow+prev_servers only,benign
+0.0397,0.9603,0.0000,0.0000,"train A, test B",tree,flow+prev_servers only,bruteforce
+0.3313,0.0089,0.4208,0.2389,"train A, test B",tree,flow+prev_servers only,dos
+0.0013,0.0060,0.0028,0.9900,"train A, test B",tree,flow+prev_servers only,probe
+0.9528,0.0016,0.0373,0.0082,"train A, test B",tree,flow+time without prev_servers,benign
+0.8868,0.1132,0.0000,0.0000,"train A, test B",tree,flow+time without prev_servers,bruteforce
+0.3398,0.0036,0.6566,0.0000,"train A, test B",tree,flow+time without prev_servers,dos
+0.0061,0.0004,0.0043,0.9891,"train A, test B",tree,flow+time without prev_servers,probe
+0.9814,0.0003,0.0114,0.0068,"train A, test B",tree,flow+time,benign
+0.0397,0.9603,0.0000,0.0000,"train A, test B",tree,flow+time,bruteforce
+0.3274,0.0089,0.6583,0.0054,"train A, test B",tree,flow+time,dos
+0.0009,0.0060,0.0018,0.9913,"train A, test B",tree,flow+time,probe
+0.9985,0.0001,0.0006,0.0008,"train A, test B",forest,flow,benign
+0.9241,0.0759,0.0000,0.0000,"train A, test B",forest,flow,bruteforce
+0.5848,0.0000,0.1281,0.2871,"train A, test B",forest,flow,dos
+0.0109,0.0000,0.0004,0.9886,"train A, test B",forest,flow,probe
+0.9988,0.0003,0.0005,0.0004,"train A, test B",forest,flow+prev_servers only,benign
+0.0397,0.9603,0.0000,0.0000,"train A, test B",forest,flow+prev_servers only,bruteforce
+0.3874,0.0089,0.3276,0.2760,"train A, test B",forest,flow+prev_servers only,dos
+0.0042,0.0035,0.0015,0.9909,"train A, test B",forest,flow+prev_servers only,probe
+0.9931,0.0001,0.0002,0.0066,"train A, test B",forest,flow+time without prev_servers,benign
+0.9357,0.0643,0.0000,0.0000,"train A, test B",forest,flow+time without prev_servers,bruteforce
+0.3680,0.0000,0.6320,0.0000,"train A, test B",forest,flow+time without prev_servers,dos
+0.0067,0.0000,0.0016,0.9917,"train A, test B",forest,flow+time without prev_servers,probe
+0.9930,0.0002,0.0001,0.0067,"train A, test B",forest,flow+time,benign
+0.0380,0.9600,0.0020,0.0000,"train A, test B",forest,flow+time,bruteforce
+0.3297,0.0088,0.6612,0.0003,"train A, test B",forest,flow+time,dos
+0.0031,0.0014,0.0023,0.9932,"train A, test B",forest,flow+time,probe
+0.8836,0.0000,0.0720,0.0444,"train B, test A",tree,flow,benign
+0.5093,0.4876,0.0000,0.0032,"train B, test A",tree,flow,bruteforce
+0.6976,0.0000,0.3024,0.0000,"train B, test A",tree,flow,dos
+0.0121,0.0000,0.3336,0.6543,"train B, test A",tree,flow,probe
+0.9561,0.0001,0.0020,0.0418,"train B, test A",tree,flow+prev_servers only,benign
+0.0000,0.9759,0.0128,0.0112,"train B, test A",tree,flow+prev_servers only,bruteforce
+0.5824,0.0002,0.4103,0.0071,"train B, test A",tree,flow+prev_servers only,dos
+0.0185,0.0078,0.3739,0.5998,"train B, test A",tree,flow+prev_servers only,probe
+0.9490,0.0010,0.0483,0.0017,"train B, test A",tree,flow+time without prev_servers,benign
+0.5114,0.4876,0.0000,0.0011,"train B, test A",tree,flow+time without prev_servers,bruteforce
+0.5037,0.0000,0.4945,0.0018,"train B, test A",tree,flow+time without prev_servers,dos
+0.0466,0.0000,0.0000,0.9534,"train B, test A",tree,flow+time without prev_servers,probe
+0.9571,0.0000,0.0429,0.0000,"train B, test A",tree,flow+time,benign
+0.0074,0.9759,0.0167,0.0000,"train B, test A",tree,flow+time,bruteforce
+0.5025,0.0000,0.4975,0.0000,"train B, test A",tree,flow+time,dos
+0.1386,0.0000,0.0001,0.8613,"train B, test A",tree,flow+time,probe
+0.9565,0.0000,0.0002,0.0433,"train B, test A",forest,flow,benign
+0.5124,0.4850,0.0026,0.0000,"train B, test A",forest,flow,bruteforce
+0.6308,0.0000,0.1269,0.2423,"train B, test A",forest,flow,dos
+0.0124,0.0000,0.3331,0.6545,"train B, test A",forest,flow,probe
+0.9567,0.0002,0.0001,0.0431,"train B, test A",forest,flow+prev_servers only,benign
+0.0063,0.9879,0.0026,0.0032,"train B, test A",forest,flow+prev_servers only,bruteforce
+0.5563,0.0000,0.2956,0.1480,"train B, test A",forest,flow+prev_servers only,dos
+0.0124,0.0000,0.3331,0.6545,"train B, test A",forest,flow+prev_servers only,probe
+0.9565,0.0000,0.0431,0.0004,"train B, test A",forest,flow+time without prev_servers,benign
+0.6676,0.3324,0.0000,0.0000,"train B, test A",forest,flow+time without prev_servers,bruteforce
+0.3705,0.0000,0.4982,0.1313,"train B, test A",forest,flow+time without prev_servers,dos
+0.0124,0.0000,0.0000,0.9876,"train B, test A",forest,flow+time without prev_servers,probe
+0.9570,0.0000,0.0426,0.0004,"train B, test A",forest,flow+time,benign
+0.0063,0.9937,0.0000,0.0000,"train B, test A",forest,flow+time,bruteforce
+0.3703,0.0000,0.4990,0.1306,"train B, test A",forest,flow+time,dos
+0.0124,0.0000,0.0000,0.9876,"train B, test A",forest,flow+time,probe

@@ -8,12 +8,12 @@ A locally run, open-weight LLM agent that investigates one network-flow alert by
 pip install -r requirements.txt                 # from the repository root
 ollama pull qwen3:14b                           # local model (9.3 GB)
 python part2_agent/knowledge/build_corpus.py    # only if knowledge/passages.jsonl is missing
-python part2_agent/run_investigation.py rec-e419e3                       # one investigation
-python part2_agent/run_investigation.py val-2cd030 --fail-tool explain_prediction   # diagnostic: tool failure
-python part2_agent/run_batch.py val-631175 val-1f6638 --label demo       # several cases + summary.csv
+python part2_agent/run_investigation.py rec-7906dc                       # one investigation
+python part2_agent/run_investigation.py val-a9ccb6 --fail-tool explain_prediction   # diagnostic: tool failure
+python part2_agent/run_batch.py val-a9ccb6 val-d48e72 --label demo       # several cases + summary.csv
 ```
 
-Record IDs starting with `rec-` are **test** records (held out for the Part 4 evaluation). IDs starting with `val-` are **validation** records, used only for prompt and harness development.
+Record IDs starting with `rec-` are **test** records (held out for the Part 4 evaluation). IDs starting with `val-` come from training and validation recordings and are used only for development.
 
 Each run writes a folder `part2_agent/runs/<label>/<investigation_id>/`:
 
@@ -54,12 +54,12 @@ The model chooses which tools to call, in which order and with which arguments, 
 
 ## Tools ([agent/tools.py](agent/tools.py))
 
-All tools read only label-free inputs: `data/processed/agent/records.csv` (or `dev_records.csv`), the Part 1 detector files and the knowledge corpus. The label files are never opened by the agent.
+All tools read only label-free inputs: [records.csv](records.csv), the Part 1 detector files and the knowledge corpus. The label files are never opened by the agent.
 
 | Tool | Input | Returns (each item has an evidence ID) |
 |---|---|---|
-| `inspect_traffic` | `record_id`, optional `features` list | `OBS<n>.<feature>`: observed value and comparison with the benign reference (training-split percentiles; share of benign flows for 0/1 flags and text values) |
-| `run_detector` | `record_id` | `DET<n>`: predicted class, four class scores, runner-up class, model ID `dt-netslab5g-v2` |
+| `inspect_traffic` | `record_id`, optional `features` list | `OBS<n>.<feature>`: observed value and comparison with the benign reference (percentiles of benign flows; share of benign flows for 0/1 flags) |
+| `run_detector` | `record_id` | `DET<n>`: predicted class, four class scores, runner-up class, model ID `dt-packets-time-v1` |
 | `explain_prediction` | `record_id`, optional `target_class`, `top_k` | `SHAP<n>`: target class, output scale (probability), base value, score, sum check, share of support from `dst_port` with a shortcut warning above 50%; `SHAP<n>.<feature>`: value, contribution, supports/opposes |
 | `retrieve_knowledge` | `query`, optional `top_k` (1–5) | `KB<n>.<rank>`: passage ID, source title, publisher, URL, section, BM25 score, passage text |
 
@@ -99,7 +99,7 @@ The harness adds `case_id`, `investigation_id`, `investigation_status`, `missing
 | Component | Model | Licence | Details |
 |---|---|---|---|
 | Agent LLM | **Qwen3-14B** via Ollama tag `qwen3:14b` (digest `bdbd181c33f2`) | Apache 2.0 | 14.8 B parameters, Q4_K_M quantisation, 9.3 GB; thinking mode off |
-| Detector | Decision tree `dt-netslab5g-v2` (Part 1) | own work | 0.02 MB |
+| Detector | Decision tree `dt-packets-time-v1` ([Part 1](../part1_intrusion_detection/README.md)) | own work | about 10 KB |
 | Explanations | SHAP `TreeExplainer` | MIT | exact, tree-path-dependent, probability scale |
 | Retrieval | BM25 Okapi (`rank-bm25`) | Apache 2.0 | keyword retrieval, no embedding model needed |
 
@@ -114,11 +114,13 @@ Generation settings: temperature 0, seed 42, context 12,288 tokens (investigatio
 | `agent.closing_summary` | `true` | `false`: the model ends the tool phase with the word DONE instead of a free-text summary. Less energy, but more invented evidence IDs (see [Part 4](../part4_evaluation/README.md)) |
 | `agent.concise_assessment` | `false` | `true`: asks for shorter sentences; all fields stay required |
 | `tools.compact_results` | `false` | `true`: shorter tool results are sent to the model; full results are still saved |
-| `llm.model` | `qwen3:14b` | `qwen3:8b` was tested as the smaller model |
+| `llm.model` | `qwen3:14b` | Any other local Ollama model; `qwen3:8b` was tested in [Version 1](../archive/version1_csv/part4_evaluation/README.md) |
+| `detector` | `time` | `notime_tree`: the same detector without history features, for comparison |
 
-The system prompt includes the detector's **known weaknesses** (reliance on `dst_port`, Slowloris and OS-fingerprinting confusions, no context beyond one flow), so the agent checks them instead of trusting the detector score.
+The system prompt names the detector's **known weaknesses**: reliance on the port, floods that are one long connection, Slowloris, and normal clients that retry a refused connection. They were measured on validation recordings only ([validation_by_recording.csv](../part1_intrusion_detection/results/validation_by_recording.csv)), so the agent checks them instead of trusting the detector score.
 
-**Where these weaknesses come from:** when the prompt was written, Part 1 reported the final detector's errors by sub-type only for the **test** split, and the two confusions the prompt names (Slowloris as bruteforce, OS fingerprinting as benign) are the most common ones there. This general information from the test results may therefore have reached the agent; no labels of individual records did. A validation table added later ([notebook 02](../part1_intrusion_detection/02_detector_training.ipynb), Section 5b) shows that both errors also occur on validation, but that Slowloris as benign and OS fingerprinting as dos are more frequent there. The prompt was not changed, because the Part 4 results were produced with it.
+## Agent inputs
+[prepare_inputs.py](prepare_inputs.py) writes everything the agent needs from Part 1: a card per detector (feature names, descriptions, benign reference), the flow records without labels, and the case lists of Part 4.
 
 ## Knowledge collection ([knowledge/](knowledge/))
 
@@ -139,9 +141,9 @@ The system prompt includes the detector's **known weaknesses** (reliance on `dst
 
 ## Development notes
 
-The prompt and harness were developed on **validation** records only (`val-…`, runs under `runs/dev_*`), so the test records stay unseen for Part 4. One early smoke test used the test record `rec-e419e3`; it is excluded from the Part 4 case set.
+The harness was developed in [Version 1](../archive/version1_csv/part2_agent/README.md). For this data only the prompt sentences about the data and the detector's weaknesses changed. They were checked on 21 training and validation cases (21 of 21 correct and valid) and then frozen.
 
-Issues found during development and how they were fixed:
+Issues found during development in Version 1 and how they were fixed:
 
 | Issue | Fix |
 |---|---|
@@ -153,13 +155,7 @@ Issues found during development and how they were fixed:
 | The same search repeated up to 10 times | Identical calls return the cached result (marked with its origin) and count against the budget |
 | GPU out of memory during the final call (other applications using the GPU) | LLM calls retried once; context window reduced to 12,288 tokens |
 
-**Example of conflicting evidence leading to an extra call and an insufficient-evidence decision:** held-out case `rec-eeab18` in the Part 4 batch `eff_baseline_r1`.
-1. The detector predicted `bruteforce` with a score of 0.954.
-2. The agent explained that class, then made a follow-up call to explain the runner-up class `probe`, and searched for both mechanisms.
-3. It noted that port 8000 is not a usual brute-force target and that the behaviour did not match a probe either.
-4. It decided `insufficient_evidence`, with medium confidence, and recommended human review.
-
-The flow was a Slowloris attack, so the detector was wrong and the agent was right to doubt it, although it did not consider Slowloris itself. This behaviour is not reliable: in another Slowloris case with the same wrong prediction (`rec-69819f`), the agent accepted `bruteforce`.
+**When the evidence conflicts:** in test case `rec-305c27` (a benign ping) the detector predicted `dos` with a score of 0.989. In the lean run the agent also explained the class `probe`, found that duration, packets and bytes were normal, and decided `benign`, which is correct. In the normal run it accepted `dos` for the same case, so this behaviour is not reliable.
 
 ## Checklist
 - [x] Investigation objective, tool descriptions, architecture, input/output schemas, structured final assessment

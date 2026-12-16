@@ -1,11 +1,11 @@
-# Incident report: rec-f22193
+# Incident report: rec-7906dc
 
 | | |
 |---|---|
-| Investigation | `inv-rec-f22193-20261215T071915-4d7c` |
-| Started | 2026-12-15T07:19:15.187+00:00 |
+| Investigation | `inv-rec-7906dc-20261216T005735-20a0` |
+| Started | 2026-12-16T00:57:35.655+00:00 |
 | Agent model | qwen3:14b (local, Ollama) |
-| Detector | dt-netslab5g-v2 |
+| Detector | dt-packets-time-v1 |
 | Status | complete (agent_finished) |
 
 ## Decision
@@ -14,95 +14,92 @@
 |---|---|---|---|---|
 | **attack** | dos | high | high | no |
 
-The network flow record exhibits characteristics consistent with a denial-of-service (dos) attack, including a very short duration, high packets per second, and a server reset. The detector's prediction of 'dos' is supported by the observed behavior, despite the model's known over-reliance on the destination port.
+The network flow record rec-7906dc is classified as a denial-of-service (DoS) attack. The observed features, including a high number of attempts, lack of server response, and use of UDP protocol, align with the characteristics of a UDP flood attack. The trained detector predicted 'dos' with a high score, and the SHAP explanation supports this prediction with features such as payload_share, attempts_60s, refused_share_60s, dst_port, and closed_normally.
 
 ## Key findings
 
-- The connection duration is extremely low (0.0001 seconds), which is below the 5th percentile of benign traffic.
-  - `OBS1.duration` duration = 0.0001 (LOWER than 95% of benign flows (below the 5th percentile))
-- The packets per second (42553.19) is high for benign traffic (between the 75th and 95th percentile).
-  - `OBS1.pkts_per_sec` pkts_per_sec = 42553.1915 (high for benign traffic (between the 75th and 95th percentile))
-- The server did not send data (hist_resp_data = 0), which is uncommon for benign traffic (only 10.7% of benign flows have this value).
-  - `OBS1.hist_resp_data` hist_resp_data = 0 (10.7% of benign training flows have the value 0)
-- The server reset the connection (hist_resp_rst = 1), which is rare in benign traffic (only 2.3% of benign flows have this value).
-  - `OBS1.hist_resp_rst` hist_resp_rst = 1 (2.3% of benign training flows have the value 1)
-- The detector predicted 'dos' with a high score of 0.9992, and the runner-up class was 'probe' with a score of 0.0007.
-  - `DET2` predicted dos, scores {'benign': 0.0001, 'bruteforce': 0.0, 'dos': 0.9992, 'probe': 0.0007}
-- The feature 'dst_port' (value 80) contributed the most to the 'dos' prediction (48.76% of the support).
-  - `SHAP3.dst_port` dst_port = 80: +0.4876 to P(dos) (supports)
+- The IP protocol is UDP (value 17), which is typical for UDP flood attacks.
+  - `OBS1.ip_proto` ip_proto = 17 (typical of benign traffic (between the 25th and 75th percentile))
+- The number of attempts in the last 60 seconds is extremely high (9796), which is above the 95th percentile for benign traffic.
+  - `OBS1.attempts_60s` attempts_60s = 9796 (HIGHER than 95% of benign flows (above the 95th percentile))
+- The server sent 0 packets, which is low for benign traffic (between the 5th and 25th percentile).
+  - `OBS1.dst_pkts` dst_pkts = 0 (low for benign traffic (between the 5th and 25th percentile))
+- The server did not reply, which is 11.9% of benign flows.
+  - `OBS1.no_reply` no_reply = 1 (11.9% of benign training flows have the value 1)
+- The predicted class is 'dos' with a score of 0.8482, and the runner-up class is 'probe' with a score of 0.0771.
+  - `DET2` predicted dos, scores {'benign': 0.0748, 'bruteforce': 0.0, 'dos': 0.8482, 'probe': 0.0771}
+- The feature 'payload_share' (value 0) supports the 'dos' class, and the feature 'attempts_60s' (value 9796) supports the 'dos' class.
+  - `SHAP3.payload_share` payload_share = 0: +0.2988 to P(dos) (supports)
+  - `SHAP3.attempts_60s` attempts_60s = 9796: +0.1210 to P(dos) (supports)
 
 ## Observed behaviour
 
-The flow has a very short duration, high packets per second, no data sent by the server, and a server reset. These are consistent with a denial-of-service attack.
+The network flow record shows a high number of attempts, lack of server response, and use of UDP protocol, which are typical of a UDP flood attack.
 
 ## Model evidence
 
 Explained class: **dos**; output scale: probability of the target class.
 
-The model's prediction of 'dos' is heavily influenced by the destination port (80), which is a known weakness of the model.
+The SHAP explanation supports the 'dos' class with features such as payload_share, attempts_60s, refused_share_60s, dst_port, and closed_normally.
 
 Supporting features:
-- `SHAP3.dst_port` dst_port = 80: +0.4876 to P(dos) (supports)
-- `SHAP3.hist_resp_data` hist_resp_data = 0: +0.2849 to P(dos) (supports)
+- `SHAP3.payload_share` payload_share = 0: +0.2988 to P(dos) (supports)
+- `SHAP3.attempts_60s` attempts_60s = 9796: +0.1210 to P(dos) (supports)
+- `SHAP3.refused_share_60s` refused_share_60s = 0: +0.1168 to P(dos) (supports)
+- `SHAP3.dst_port` dst_port = 80: +0.0840 to P(dos) (supports)
 
 Opposing features:
-- `SHAP3.is_GET_mthd` is_GET_mthd = 0: -0.0311 to P(dos) (opposes)
-- `SHAP3.src_bytes` src_bytes = 0: -0.0130 to P(dos) (opposes)
-- `SHAP3.files_total_bytes` files_total_bytes = 0: -0.0072 to P(dos) (opposes)
+- `SHAP3.dst_ip_bytes` dst_ip_bytes = 0: -0.2192 to P(dos) (opposes)
 
 *Feature attributions describe the detector's behaviour, not the real-world cause of the traffic.*
 
 ## Conflicting evidence
 
-- The model's prediction is heavily influenced by the destination port (80), which is a known weakness of the model.
+- none reported
 
 ## Security interpretation
 
-- The observed behavior is consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, causing the victim to instantiate state for half-open connections, which can exhaust resources.
-  - `KB5.1` [rfc4732#p013] RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)
-  - `KB5.2` [rfc4987#p041] RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)
-  - `KB5.3` [rfc4987#p012] RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)
+- UDP flood attacks are characterized by sending a high volume of network traffic to a target, often using stateless protocols like UDP or ICMP.
+  - `KB4.2` [mitre-attack#p012] MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)
+- Direct Network Floods can use any network protocol, but stateless protocols like UDP or ICMP are commonly used.
+  - `KB4.2` [mitre-attack#p012] MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)
 
 ## Alternative explanations
 
-- The flow could be a TCP SYN port scan, but the evidence (e.g., high packets per second, no data sent by the server, and a server reset) is more consistent with a denial-of-service attack than a port scan.
+- The observed behavior could be a benign UDP traffic if the high number of attempts is due to legitimate traffic, but the lack of server response and the use of UDP protocol align more with a UDP flood attack.
 
 ## Limitations
 
-- The model's prediction is heavily influenced by the destination port (80), which is a known weakness of the model.
+- The detector uses dst_port, which may not be reliable if the attack targets a common port like 80. However, the high number of attempts and lack of server response strongly support the 'dos' class.
 
 ## Recommended response
 
-This flow is highly likely to be a denial-of-service attack. Further investigation is recommended to confirm the attack vector and mitigate potential impacts on the network infrastructure.
+The network flow record should be blocked or mitigated as it is classified as a denial-of-service (DoS) attack. Further investigation may be required to determine the source of the attack and implement appropriate countermeasures to prevent future attacks of this nature.
 
 ## Sources cited
 
-- `rfc4732#p013`: RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006), IETF/IAB. https://www.rfc-editor.org/rfc/rfc4732.txt
-- `rfc4987#p041`: RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007), IETF. https://www.rfc-editor.org/rfc/rfc4987.txt
-- `rfc4987#p012`: RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007), IETF. https://www.rfc-editor.org/rfc/rfc4987.txt
+- `mitre-attack#p012`: MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004), The MITRE Corporation. https://attack.mitre.org/techniques/T1498/001
 
 ## Execution trace
 
 | Call | Tool | Purpose | Arguments | Status | ms | Evidence IDs |
 |---|---|---|---|---|---|---|
-| C1 | inspect_traffic | Understand the observed values of the network flow record and compare them with the benign reference percentiles to identify any anomalies. | `{"record_id": "rec-f22193"}` | ok | 37 | 25 |
-| C2 | run_detector | Determine the predicted class of the network flow record using the trained intrusion detector. | `{"record_id": "rec-f22193"}` | ok | 53 | 1 |
-| C3 | explain_prediction | Understand which features contributed to the detector's prediction of 'dos' for the network flow record. | `{"record_id": "rec-f22193", "target_class": "dos", "top_k": 6}` | ok | 5 | 7 |
-| C4 | explain_prediction | Understand which features contributed to the detector's prediction of 'probe' as the runner-up class for the network flow record. | `{"record_id": "rec-f22193", "target_class": "probe", "top_k": 6}` | ok | 4 | 7 |
-| C5 | retrieve_knowledge | Find information about the 'dos' class and the behavior of TCP SYN flood attacks to understand if the network flow record matches a known attack pattern. | `{"query": "TCP SYN flood half-open connections"}` | ok | 4 | 3 |
-| C6 | retrieve_knowledge | Find information about the 'probe' class and the behavior of TCP SYN port scans to understand if the network flow record matches a known scanning pattern. | `{"query": "TCP SYN port scan RST closed port"}` | ok | 2 | 3 |
+| C1 | inspect_traffic | Understand the observed features of the network flow record to determine if it aligns with benign or malicious behavior. | `{"record_id": "rec-7906dc"}` | ok | 1 | 35 |
+| C2 | run_detector | Determine the predicted class of the network flow record using the trained intrusion detector. | `{"record_id": "rec-7906dc"}` | ok | 3 | 1 |
+| C3 | explain_prediction | Understand which features contributed to the detector's prediction of 'dos' for the network flow record. | `{"record_id": "rec-7906dc", "target_class": "dos", "top_k": 6}` | ok | 3 | 7 |
+| C4 | retrieve_knowledge | Find information about UDP flood attacks and whether the observed behavior aligns with such an attack. | `{"query": "UDP flood attack characteristics"}` | ok | 20 | 3 |
 
-LLM calls: 8, tool calls: 6, tokens in/out: 40341/2039, wall-clock: 63.93 s
+LLM calls: 6, tool calls: 4, tokens in/out: 31517/1932, wall-clock: 59.41 s
 
 ## Validation
 
 - All required tools completed: **True** {'inspect_traffic': True, 'run_detector': True, 'explain_prediction': True, 'retrieve_knowledge': True}
 - Evidence references resolving: 100% (unresolved: none)
-- Retrieved passages cited: rfc4732#p013, rfc4987#p012, rfc4987#p041
+- Retrieved passages cited: mitre-attack#p012
 - Result files intact: True
 - **Valid: True**
 
 ## Automatic fact check
 
-- Claims checked: 8; flagged as unsupported: **0**; citation mismatches (true value, imprecise citation): 0
+- Claims checked: 9; flagged as unsupported: **0**; citation mismatches (true value, imprecise citation): 0
 - Whether each cited passage supports its claim is checked in the manual audit.

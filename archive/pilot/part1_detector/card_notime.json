@@ -1,0 +1,197 @@
+{
+ "model_id": "dt-temporal-notime-v1",
+ "algorithm": "DecisionTreeClassifier",
+ "features": [
+  "dst_port",
+  "ip_proto",
+  "duration",
+  "src_pkts",
+  "dst_pkts",
+  "src_ip_bytes",
+  "dst_ip_bytes",
+  "src_bytes",
+  "dst_bytes",
+  "pkts_per_sec",
+  "bytes_per_sec",
+  "src_syn",
+  "src_rst",
+  "dst_rst",
+  "src_fin",
+  "dst_fin",
+  "dst_synack"
+ ],
+ "descriptions": {
+  "dst_port": "destination port",
+  "ip_proto": "IP protocol number (1 ICMP, 6 TCP, 17 UDP)",
+  "duration": "seconds from first to last packet of the flow",
+  "src_pkts": "packets sent by the client",
+  "dst_pkts": "packets sent by the server",
+  "src_ip_bytes": "bytes sent by the client, with IP headers",
+  "dst_ip_bytes": "bytes sent by the server, with IP headers",
+  "src_bytes": "payload bytes sent by the client",
+  "dst_bytes": "payload bytes sent by the server",
+  "pkts_per_sec": "packets per second in both directions",
+  "bytes_per_sec": "bytes per second in both directions",
+  "src_syn": "SYN packets sent by the client",
+  "src_rst": "RST packets sent by the client",
+  "dst_rst": "RST packets sent by the server",
+  "src_fin": "FIN packets sent by the client",
+  "dst_fin": "FIN packets sent by the server",
+  "dst_synack": "SYN-ACK packets sent by the server (the server accepted the connection)"
+ },
+ "trained_on": [
+  "syn_nping",
+  "ack_nping",
+  "udp_nping",
+  "slowloris_1",
+  "scan_tcp2",
+  "scan_tcp3",
+  "os_xprobe2",
+  "ftp_hydra",
+  "ssh_medusa",
+  "benign_3",
+  "benign_1"
+ ],
+ "reference": {
+  "flows": 26154,
+  "numeric": {
+   "dst_port": {
+    "mean": 3004.2788483597155,
+    "5%": 0.0,
+    "25%": 443.0,
+    "50%": 443.0,
+    "75%": 3478.0,
+    "95%": 19806.35
+   },
+   "ip_proto": {
+    "mean": 9.26473961917871,
+    "5%": 1.0,
+    "25%": 6.0,
+    "50%": 6.0,
+    "75%": 17.0,
+    "95%": 17.0
+   },
+   "duration": {
+    "mean": 12.430507115644263,
+    "5%": 8.057355880737311e-05,
+    "25%": 0.08031916618347168,
+    "50%": 8.085083961486816,
+    "75%": 16.34588187932968,
+    "95%": 54.23470470905304
+   },
+   "src_pkts": {
+    "mean": 26.921350462644337,
+    "5%": 1.0,
+    "25%": 1.0,
+    "50%": 2.0,
+    "75%": 3.0,
+    "95%": 38.0
+   },
+   "dst_pkts": {
+    "mean": 35.88973006041141,
+    "5%": 0.0,
+    "25%": 1.0,
+    "50%": 3.0,
+    "75%": 6.0,
+    "95%": 35.0
+   },
+   "src_ip_bytes": {
+    "mean": 19616.891680048942,
+    "5%": 41.0,
+    "25%": 68.0,
+    "50%": 104.0,
+    "75%": 204.0,
+    "95%": 12105.999999999942
+   },
+   "dst_ip_bytes": {
+    "mean": 23367.071040758583,
+    "5%": 0.0,
+    "25%": 60.0,
+    "50%": 208.0,
+    "75%": 312.0,
+    "95%": 7178.049999999996
+   },
+   "src_bytes": {
+    "mean": 18400.29398944712,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 6.0,
+    "75%": 80.0,
+    "95%": 7500.0
+   },
+   "dst_bytes": {
+    "mean": 21717.63554332033,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 96.0,
+    "95%": 3986.0
+   },
+   "pkts_per_sec": {
+    "mean": 209.39546323490646,
+    "5%": 0.19644184339987336,
+    "25%": 0.48448984476658025,
+    "50%": 1.3226245842455713,
+    "75%": 52.59606248059185,
+    "95%": 1000.0
+   },
+   "bytes_per_sec": {
+    "mean": 18222.26953000303,
+    "5%": 12.556798174889192,
+    "25%": 25.24180693578915,
+    "50%": 103.60560200289345,
+    "75%": 6705.290971674571,
+    "95%": 100000.0
+   },
+   "src_syn": {
+    "mean": 0.88254186740078,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 2.0,
+    "95%": 3.0
+   },
+   "src_rst": {
+    "mean": 0.09941117993423568,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 0.0
+   },
+   "dst_rst": {
+    "mean": 0.10583467156075553,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 1.0
+   },
+   "src_fin": {
+    "mean": 0.05012617572837807,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 0.0
+   },
+   "dst_fin": {
+    "mean": 0.07486426550432056,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 0.0
+   },
+   "dst_synack": {
+    "mean": 1.8759272004282328,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 5.0,
+    "95%": 6.0
+   }
+  },
+  "text": {}
+ }
+}

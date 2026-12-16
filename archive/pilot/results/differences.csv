@@ -1,0 +1,9 @@
+run,hypothesis,model,comparison,difference,ci_low,ci_high
+"primary: train A, test B",H1,tree,flow+time minus flow,0.3951,0.3500,0.4420
+"primary: train A, test B",H3,tree,flow+port+time minus flow+time,0.0038,0.0021,0.0055
+"primary: train A, test B",H1,forest,flow+time minus flow,0.4494,0.4062,0.4860
+"primary: train A, test B",H3,forest,flow+port+time minus flow+time,0.0016,0.0001,0.0033
+"swapped: train B, test A",H1,tree,flow+time minus flow,0.2347,0.2221,0.2432
+"swapped: train B, test A",H3,tree,flow+port+time minus flow+time,0.0443,0.0356,0.0548
+"swapped: train B, test A",H1,forest,flow+time minus flow,0.3191,0.3097,0.3275
+"swapped: train B, test A",H3,forest,flow+port+time minus flow+time,0.0023,-0.0007,0.0061

@@ -28,7 +28,7 @@ Every item a tool returns gets an evidence ID that names the call that produced 
 
 | Evidence | ID | Example |
 |---|---|---|
-| Observation (one feature of the record vs the benign reference) | `OBS<call>.<feature>` | `OBS1.conn_state` |
+| Observation (one feature of the record vs the benign reference) | `OBS<call>.<feature>` | `OBS1.attempts_60s` |
 | Detector output | `DET<call>` | `DET2` |
 | Explanation summary (class, scale, base value, shortcut check) | `SHAP<call>` | `SHAP3` |
 | Feature contribution | `SHAP<call>.<feature>` | `SHAP3.dst_port` |
@@ -50,7 +50,7 @@ python part3_justifications/rerun.py part2_agent/runs/<label>/<investigation_id>
 python part3_justifications/rerun.py part2_agent/runs/<label>/<investigation_id> --full
 ```
 
-The replay writes `rerun_<timestamp>/` (replayed trace, results, `rerun_report.json`) inside the run folder and prints a table showing, for every call, the original and replayed status and whether the result is **byte-identical** (same SHA-256). Example from development case `val-929212`:
+The replay writes `rerun_<timestamp>/` (replayed trace, results, `rerun_report.json`) inside the run folder and prints a table showing, for every call, the original and replayed status and whether the result is **byte-identical** (same SHA-256). Example from Version 1:
 
 ```
 call  tool                 original       replay         identical  ms
@@ -64,7 +64,7 @@ Required tools executed in replay: all True
 Identical results: 6/6
 ```
 
-A replay of the diagnostic run with a simulated tool failure reproduces the failed calls as failed (8/8 identical) and shows `explain_prediction: False`, matching the incomplete original.
+All 90 test investigations of Part 4 were replayed: 479 of 479 tool calls gave identical results.
 
 ### Validation ([validate.py](../part2_agent/agent/validate.py))
 
@@ -86,7 +86,7 @@ The final-assessment schema ([prompts.py](../part2_agent/agent/prompts.py)) has 
 
 | Brief element | Assessment field | Evidence |
 |---|---|---|
-| **Observed behaviour**: values, supporting records, deviation from a documented benign reference | `observed_behaviour`, `key_findings` | `OBS…` items: value + percentile band / share among **benign training flows** (reference in `part1_intrusion_detection/models/benign_reference.json`) |
+| **Observed behaviour**: values, supporting records, deviation from a documented benign reference | `observed_behaviour`, `key_findings` | `OBS…` items: value + percentile band / share among **benign training flows** (reference in `part1_intrusion_detection/models/card_time.json`) |
 | **Model evidence**: supporting and opposing features, explained class, output scale | `model_evidence` {`explained_class`, `output_scale`, `supporting_features`, `opposing_features`, `summary`} | `SHAP…` items; the report adds that attributions describe the model, not the real-world cause |
 | **Security interpretation** with passage ID and source | `security_interpretation` [claim + IDs] | `KB…` items, resolved in the report to passage ID, source title, publisher and URL |
 | **Uncertainty**: benign alternatives, conflicting evidence, missing context; classifier score vs certainty | `alternative_explanations`, `conflicting_evidence`, `limitations`, `confidence`, `human_review_recommended` | The detector score (`DET…`) and the agent's `confidence` are separate fields; `insufficient_evidence` is a valid decision |
@@ -109,10 +109,6 @@ A claim failing any rule other than `citation` counts as **automatically unsuppo
 
 The rules are deliberately conservative (they only flag what can be checked mechanically). Whether a retrieved passage really supports a security claim, and whether the reasoning is sound, is judged in the **manual audit** of Part 4.
 
-**Fix on 15 December 2026:** the first version ignored numbers inside retrieved passages, so it wrongly flagged claims such as "FTP (21/TCP)" that quote a cited passage. Passage text is now included. Only the check changed, not the agent's output.
-
-Test on earlier development runs: the checker flagged the known false claim "hist_resp_data = 0 … above the benign 95th percentile" (`percentile` rule) and a share (60.7%) that appeared in no evidence item, and separated three correct numbers cited from the wrong item as `citation` mismatches.
-
 ## 3. Final assessment and incident report
 
 Each run produces:
@@ -121,16 +117,16 @@ Each run produces:
 
 ## Sample incident
 
-[sample/](sample/) holds one complete investigation of the held-out test case `rec-f22193` (a TCP SYN flood; the label was not visible to the agent): `report.md`, `assessment.json`, `trace.jsonl`, `results/`, `validation.json`, `factcheck.json`, `messages.json` and the replay output. It is a copy of the run in the Part 4 batch `eff_baseline_r1`.
+[sample/](sample/) holds one complete investigation of the test case `rec-7906dc` (a UDP flood; the label was not visible to the agent): `report.md`, `assessment.json`, `trace.jsonl`, `results/`, `validation.json`, `factcheck.json`, `messages.json` and the replay output.
 
-- **Outcome:** attack / dos, which is correct. The agent made six calls, including two follow-ups to test the runner-up class (explaining `probe` and searching for port-scan behaviour).
-- **Checks:** validation passed (all cited IDs resolve), the automatic fact check flagged 0 of 8 claims, and the replay in `sample/rerun_*/` reproduced 6 of 6 tool results byte-identically.
-- **Why this case:** it was picked by hand from the correct, valid runs because every section is filled in and the named mechanism matches the attack. It shows the format; it is not a typical or random case. Part 4 reports all 37.
+- **Outcome:** attack / dos, which is correct, after four tool calls.
+- **Checks:** all cited IDs resolve, the fact check flagged 0 of 9 claims, and the replay reproduced 4 of 4 tool results.
+- **Why this case:** it is the first case of the list, so it was not picked for its result.
 
 Flaws in this report, found by reading it:
-- It says `dst_port` gives "48.76% of the support". The contribution is +0.4876 probability; the tool's share of support is 60.6%. The fact check accepts the number because it does appear in the cited item.
-- The flow was rejected (`REJ`: SYN answered by RST), so the half-open state described in the cited passages did not occur in this flow. A single flow like this also fits a SYN scan of a closed port.
-- Confidence is "high" and no human review is recommended, although most of the model support comes from the port.
+- It reports no conflicting evidence, although `dst_ip_bytes` clearly opposed the prediction (-0.2192).
+- It does not consider a UDP port scan as an alternative, which would also give many unanswered UDP flows.
+- It recommends blocking and no human review, based on a single flow record.
 
 Replay the sample:
 

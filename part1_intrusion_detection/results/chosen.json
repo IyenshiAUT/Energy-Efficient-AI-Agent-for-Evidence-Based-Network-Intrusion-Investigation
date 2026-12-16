@@ -1,0 +1,14 @@
+{
+ "time": {
+  "features": "flow+port+time",
+  "model": "tree depth=6 leaf=5",
+  "balance": "weights",
+  "mean": 0.8746680438128456
+ },
+ "notime": {
+  "features": "flow+port",
+  "model": "boosting leaves=7 rate=0.05",
+  "balance": "equal",
+  "mean": 0.7601236958722257
+ }
+}

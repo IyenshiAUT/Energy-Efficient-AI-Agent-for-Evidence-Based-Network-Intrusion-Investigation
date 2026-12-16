@@ -1,14 +1,15 @@
 """The four investigation tools.
 
 Every tool reads only label-free inputs:
-    data/processed/agent/records.csv               record IDs and the 25 model features
-    part1_intrusion_detection/models/*              detector, category codes, benign reference, model card
+    part2_agent/records.csv                         record IDs and flow features
+    part1_intrusion_detection/models/*              detectors, and cards with feature names and the benign reference
     part2_agent/knowledge/passages.jsonl            local security-knowledge corpus
-The file with the true labels (data/processed/agent/labels.csv) is never opened here.
+The files with the true labels (part4_evaluation/*_with_labels.csv) are never opened here.
 
 Each tool returns a dict with an "evidence" list. Every evidence item carries an evidence ID
 that the harness registers, so the final assessment can cite it and the validator can resolve it.
 """
+import copy
 import json
 import os
 import re
@@ -30,20 +31,14 @@ class InvalidInput(Exception):
 
 
 class Resources:
-    """Loads everything the tools need once per process."""
+    """Loads everything the tools need once per process. detector: "time", or "notime_tree" for the comparison."""
 
-    def __init__(self, record_set="test"):
-        name = {"test": "records.csv", "dev": "dev_records.csv"}[record_set]
-        self.records = pd.read_csv(os.path.join(REPO, "data/processed/agent", name)).set_index("record_id")
-        info = json.load(open(os.path.join(REPO, "data/processed/features.json")))
-        self.features = info["model_features"]
-        self.text_features = info["text_features"]
-        self.descriptions = info.get("descriptions", {})
-        self.model = joblib.load(os.path.join(P1, "models/detector.joblib"))
-        enc = json.load(open(os.path.join(P1, "models/encoders.json")))
-        self.codes, self.unseen = enc["codes"], enc["unseen_code"]
-        self.reference = json.load(open(os.path.join(P1, "models/benign_reference.json")))
-        card = json.load(open(os.path.join(P1, "models/model_card.json")))
+    def __init__(self, detector="time"):
+        self.detector = detector
+        self.records = pd.read_csv(os.path.join(REPO, "part2_agent/records.csv")).set_index("record_id")
+        card = json.load(open(os.path.join(P1, f"models/card_{detector}.json")))
+        self.features, self.descriptions, self.reference = card["features"], card["descriptions"], card["reference"]
+        self.model = joblib.load(os.path.join(P1, f"models/{detector}.joblib"))["model"]
         self.model_id, self.algorithm = card["model_id"], card["algorithm"]
         self.classes = list(self.model.classes_)
         self._explainer = None
@@ -59,11 +54,8 @@ class Resources:
         return self.records.loc[record_id]
 
     def encode(self, row):
-        """Turn a record into the detector's input (text values -> training-split codes)."""
-        x = row[self.features].copy()
-        for c in self.text_features:
-            x[c] = self.codes[c].get(str(row[c]), self.unseen)
-        return pd.DataFrame([x.astype(float).values], columns=self.features)
+        """Turn a record into the detector's input (same order; the detector was trained with short column names)."""
+        return pd.DataFrame([row[self.features].astype(float).values], columns=self.model.feature_names_in_)
 
     @property
     def explainer(self):                              # created on first use (about 1-2 s)
@@ -101,7 +93,7 @@ def fmt(v):
 
 
 # 0/1 flags: compared by the share of benign flows with the same value, not by percentiles
-BINARY = {"is_GET_mthd", "is_file_transfered", "handshake_done", "hist_resp_data", "hist_orig_fin", "hist_resp_rst"}
+BINARY = {"no_reply", "accepted", "refused", "closed_normally"}
 
 
 def benign_position(value, ref):
@@ -131,13 +123,7 @@ def inspect_traffic(res, call_no, record_id, features=None):
         v = row[f]
         item = {"evidence_id": f"OBS{call_no}.{f}", "record_id": record_id, "feature": f,
                 "description": res.descriptions.get(f, ""), "value": fmt(v)}
-        if f in res.text_features:                   # text value: how common is it in benign traffic?
-            shares = res.reference["text"][f]
-            share = shares.get(str(v))
-            item["benign_reference"] = {"most_common_benign_values": shares}
-            item["comparison"] = (f"{share:.1%} of benign training flows have this value" if share is not None
-                                  else "not among the 5 most common values in benign training flows")
-        elif f in BINARY:
+        if f in BINARY:
             share1 = float(res.reference["numeric"][f]["mean"])
             share = share1 if int(v) == 1 else 1 - share1
             item["benign_reference"] = {"share_of_benign_flows_with_value_1": round(share1, 4)}
@@ -240,7 +226,7 @@ TOOL_SCHEMAS = [
         "parameters": {"type": "object", "properties": {
             "record_id": {"type": "string", "description": "Record ID, e.g. rec-1a2b3c"},
             "features": {"type": "array", "items": {"type": "string"},
-                         "description": "Optional subset of feature names; omit to get all 25 features"}},
+                         "description": "Optional subset of feature names; omit to get all {n_features} features"}},
             "required": ["record_id"]}}},
     {"type": "function", "function": {
         "name": "run_detector",
@@ -278,5 +264,20 @@ for _schema in TOOL_SCHEMAS:
     _params["properties"]["purpose"] = {"type": "string",
                                         "description": "One short sentence: what this call should find out and why"}
     _params["required"].append("purpose")
+
+
+
+def detector_of(model_id):
+    """Detector name from a model ID, e.g. dt-packets-time-v1 -> time."""
+    return re.fullmatch(r"dt-packets-(.+)-v\d+", model_id).group(1)
+
+
+def tool_schemas(res):
+    """The schemas with the number of features of this detector filled in."""
+    schemas = copy.deepcopy(TOOL_SCHEMAS)
+    d = schemas[0]["function"]["parameters"]["properties"]["features"]
+    d["description"] = d["description"].format(n_features=len(res.features))
+    return schemas
+
 
 REQUIRED_TOOLS = ["inspect_traffic", "run_detector", "explain_prediction", "retrieve_knowledge"]

@@ -93,8 +93,9 @@ class Investigation:
     def __init__(self, record_id, cfg, resources=None, label=None):
         self.cfg = cfg
         self.record_id = record_id
-        # val-... = validation records (development), rec-... = test records (evaluation)
-        self.res = resources or T.Resources("dev" if record_id.startswith("val-") else "test")
+        # val-... = training and validation records (development), rec-... = test records (evaluation)
+        self.res = resources or T.Resources(cfg["detector"])
+        self.schemas = T.tool_schemas(self.res)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
         self.id = f"inv-{record_id}-{stamp}-{uuid.uuid4().hex[:4]}"
         out = os.path.join(REPO, cfg["output_dir"], label or "", self.id)
@@ -103,7 +104,8 @@ class Investigation:
         self.client = Client(host=cfg["llm"]["host"])
         # The conversation starts with the instructions and the alert; tool results are appended as we go
         self.agent_cfg = cfg.get("agent", {})          # efficiency options; absent in older stored configs
-        self.messages = [{"role": "system", "content": system_prompt(self.agent_cfg.get("closing_summary", True))},
+        self.messages = [{"role": "system", "content": system_prompt(
+            self.res.detector, self.agent_cfg.get("closing_summary", True))},
                          {"role": "user", "content": USER_TEMPLATE.format(record_id=record_id)}]
         self.evidence = {}             # evidence_id -> {"call_id", "tool", "item"}
         self.tool_status = {t: [] for t in T.REQUIRED_TOOLS}   # status of every call per required tool
@@ -254,7 +256,7 @@ class Investigation:
                 self.stop_reason = f"budget_exhausted:{reason}"
                 break
             # 2. ask the model what to do next (it may request one or more tools)
-            msg = self.chat("investigate", tools=T.TOOL_SCHEMAS)
+            msg = self.chat("investigate", tools=self.schemas)
             self.messages.append(msg)
             if msg.tool_calls:
                 # 3. run each requested tool, unless the tool-call budget is used up

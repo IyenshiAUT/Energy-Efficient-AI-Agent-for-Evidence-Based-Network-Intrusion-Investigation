@@ -1,0 +1,69 @@
+{
+  "run_dir": "full_pipeline/part3_justifications/sample",
+  "record_id": "rec-7906dc",
+  "replayed_calls": 4,
+  "identical_results": 4,
+  "all_identical": true,
+  "required_tools_executed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "calls": [
+    {
+      "call_id": "C1",
+      "tool": "inspect_traffic",
+      "arguments": {
+        "record_id": "rec-7906dc"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 1.2,
+      "original_ms": 0.7
+    },
+    {
+      "call_id": "C2",
+      "tool": "run_detector",
+      "arguments": {
+        "record_id": "rec-7906dc"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 10.5,
+      "original_ms": 2.8
+    },
+    {
+      "call_id": "C3",
+      "tool": "explain_prediction",
+      "arguments": {
+        "record_id": "rec-7906dc",
+        "target_class": "dos",
+        "top_k": 6
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 1329.7,
+      "original_ms": 2.6
+    },
+    {
+      "call_id": "C4",
+      "tool": "retrieve_knowledge",
+      "arguments": {
+        "query": "UDP flood attack characteristics"
+      },
+      "original_status": "ok",
+      "replay_status": "ok",
+      "identical_result": true,
+      "note": "",
+      "replay_ms": 21.5,
+      "original_ms": 19.6
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+
+scores
+                         run   model        features  macro_f1  f1_benign  f1_bruteforce  f1_dos  f1_probe  benign_flagged                                       top_features  ci_low  ci_high
+0   primary: train A, test B    tree            flow     0.501      0.564          0.203   0.350     0.887           0.042  c_fin 0.32, c_bytes 0.21, s_payload 0.18, pkts...   0.454    0.548
+1   primary: train A, test B    tree       flow+port     0.717      0.751          0.980   0.271     0.865           0.041  c_fin 0.30, c_bytes 0.20, s_payload 0.16, pkts...   0.693    0.736
+2   primary: train A, test B    tree       flow+time     0.896      0.835          0.972   0.788     0.990           0.019  prev_servers 0.30, c_fin 0.30, c_bytes 0.25, p...   0.873    0.911
+3   primary: train A, test B    tree  flow+port+time     0.900      0.834          0.980   0.795     0.991           0.007  c_fin 0.30, prev_servers 0.27, c_bytes 0.25, d...   0.877    0.915
+4   primary: train A, test B    tree            time     0.776      0.910          0.532   0.689     0.972           0.165  prev_servers 0.32, prev_ports 0.28, prev_attem...   0.766    0.782
+5   primary: train A, test B  forest            flow     0.451      0.568          0.141   0.227     0.869           0.001                                                NaN   0.417    0.490
+6   primary: train A, test B  forest       flow+port     0.655      0.735          0.980   0.046     0.860           0.001                                                NaN   0.632    0.676
+7   primary: train A, test B  forest       flow+time     0.900      0.840          0.974   0.794     0.993           0.007                                                NaN   0.878    0.916
+8   primary: train A, test B  forest  flow+port+time     0.902      0.839          0.980   0.795     0.994           0.002                                                NaN   0.880    0.917
+9   primary: train A, test B  forest            time     0.778      0.915          0.536   0.692     0.971           0.156                                                NaN   0.769    0.785
+10  swapped: train B, test A    tree            flow     0.587      0.570          0.656   0.354     0.769           0.116  c_fin 0.30, pkts_per_s 0.24, c_bytes 0.16, c_p...   0.576    0.605
+11  swapped: train B, test A    tree       flow+port     0.795      0.813          1.000   0.732     0.637           0.003  dport 0.67, pkts_per_s 0.28, c_payload 0.02, s...   0.775    0.800
+12  swapped: train B, test A    tree       flow+time     0.822      0.735          0.988   0.639     0.925           0.043  prev_ports 0.33, c_fin 0.27, prev_servers 0.27...   0.810    0.836
+13  swapped: train B, test A    tree  flow+port+time     0.866      0.887          1.000   0.706     0.871           0.045  dport 0.41, prev_ports 0.33, prev_servers 0.24...   0.856    0.880
+14  swapped: train B, test A    tree            time     0.734      0.920          0.545   0.599     0.872           0.096  prev_ports 0.39, prev_servers 0.29, prev_attem...   0.707    0.759
+15  swapped: train B, test A  forest            flow     0.529      0.615          0.653   0.173     0.675           0.043                                                NaN   0.518    0.544
+16  swapped: train B, test A  forest       flow+port     0.633      0.720          1.000   0.133     0.680           0.044                                                NaN   0.624    0.649
+17  swapped: train B, test A  forest       flow+time     0.848      0.816          0.997   0.647     0.932           0.043                                                NaN   0.840    0.860
+18  swapped: train B, test A  forest  flow+port+time     0.850      0.835          1.000   0.648     0.919           0.043                                                NaN   0.842    0.861
+19  swapped: train B, test A  forest            time     0.703      0.919          0.436   0.582     0.874           0.095                                                NaN   0.680    0.727
+
+differences
+                        run hypothesis   model                      comparison  difference     ci_low  ci_high
+0  primary: train A, test B         H1    tree            flow+time minus flow       0.395  3.500e-01    0.442
+1  primary: train A, test B         H3    tree  flow+port+time minus flow+time       0.004  2.081e-03    0.006
+2  primary: train A, test B         H1  forest            flow+time minus flow       0.449  4.062e-01    0.486
+3  primary: train A, test B         H3  forest  flow+port+time minus flow+time       0.002  1.468e-04    0.003
+4  swapped: train B, test A         H1    tree            flow+time minus flow       0.235  2.221e-01    0.243
+5  swapped: train B, test A         H3    tree  flow+port+time minus flow+time       0.044  3.555e-02    0.055
+6  swapped: train B, test A         H1  forest            flow+time minus flow       0.319  3.097e-01    0.328
+7  swapped: train B, test A         H3  forest  flow+port+time minus flow+time       0.002 -6.888e-04    0.006
+
+h2_random_vs_unseen
+          trained_on   features  macro_f1  ci_low  ci_high
+0       random split  flow+port     0.997   0.995    0.998
+1       random split  flow+time     0.990   0.973    0.998
+2  unseen recordings  flow+port     0.713   0.683    0.747
+3  unseen recordings  flow+time     0.892   0.863    0.962
+458e2f4a89bfaea5ded18ccfd0416d9d0a45bb86b7e865efe52bc4b11c2c529a *src/03_experiment.py
