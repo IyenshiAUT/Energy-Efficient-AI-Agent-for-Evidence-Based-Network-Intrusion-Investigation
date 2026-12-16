@@ -48,7 +48,7 @@ The agent was tested on 37 held-out cases for decision quality, justification qu
 | Unsupported claims, automatic | 5 of 298 (1.7%) | a number, direction or class contradicts the tool results |
 | **Unsupported claims, manual audit** | **8 of 68 (11.8%)** | the cited evidence is off-topic or contradicts the claim |
 
-Use the audit figure as the unsupported-claim rate. The automatic check found none of the 8 audited cases, because it cannot judge what a passage means. Details, per-case notes and the reviewer status are in [audit/README.md](audit/README.md).
+Use the audit figure as the unsupported-claim rate. The automatic check found none of the 8 audited cases, because it cannot judge what a passage means. The audit was an AI-assisted draft that no person confirmed, so its files are not included.
 
 ## 4. Diagnostic: tool failure (separate from the results above)
 
@@ -158,7 +158,8 @@ No fine-tuning was done. The whole model search costs about as much as two basel
 ## 7. Rerun
 
 ```bash
-python part4_evaluation/start_queue.py "part4_evaluation/cases.txt|<label>|" "part4_evaluation/cases.txt|<label>|--no-closing-summary"
+python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label <label>                        # baseline
+python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label <label> --no-closing-summary   # lean
 python part4_evaluation/score.py <label>            # quality metrics for one batch
 python part4_evaluation/compare.py                  # comparison tables (labels are listed at the top of the script)
 python part4_evaluation/plot_comparison.py          # figure
