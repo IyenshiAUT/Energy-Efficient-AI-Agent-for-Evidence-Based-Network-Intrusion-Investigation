@@ -44,17 +44,22 @@ for w in (1, 10, 60):
                  f"refused_share_{w}s": (f"refused_share_{w}s", f"share of finished flows that the server refused ({w} s)")}
 RENAME = {k: v[0] for k, v in DESCRIBE.items()}
 
-seen, test = pd.concat([load("train"), load("val")], ignore_index=True), load("test")
-for arm in ARMS:
-    saved = joblib.load(MODELS / f"{arm}.joblib")
-    cols, m = saved["columns"], saved["model"]
-    ben = seen.loc[seen.label == "benign", cols].astype(float)
-    ref = {RENAME[c]: {"mean": ben[c].mean(), **{f"{q}%": ben[c].quantile(q / 100) for q in (5, 25, 50, 75, 95)}} for c in cols}
-    json.dump({"model_id": f"dt-packets-{arm}-v1", "algorithm": "DecisionTreeClassifier", "setup": saved["setup"],
-               "features": [RENAME[c] for c in cols], "descriptions": {RENAME[c]: DESCRIBE[c][1] for c in cols},
-               "reference": {"flows": len(ben), "numeric": ref, "text": {}}},
-              open(MODELS / f"card_{arm}.json", "w"), indent=1)
-    test[f"pred_{arm}"], seen[f"pred_{arm}"] = m.predict(test[cols]), m.predict(seen[cols])
+# The cases were drawn with the labels of the first scoring, so keep_pings=True repeats the same draw
+seen, test = pd.concat([load("train", True), load("val", True)], ignore_index=True), load("test", True)
+FITS = ((MODELS / "first_fit", "v1", seen), (MODELS, "v2", load("train")))       # folder, version, data of the reference
+for folder, version, data in FITS:
+    for arm in ARMS:
+        saved = joblib.load(folder / f"{arm}.joblib")
+        cols = saved["columns"]
+        ben = data.loc[data.label == "benign", cols].astype(float)
+        ref = {RENAME[c]: {"mean": ben[c].mean(), **{f"{q}%": ben[c].quantile(q / 100) for q in (5, 25, 50, 75, 95)}} for c in cols}
+        json.dump({"model_id": f"dt-packets-{arm}-{version}", "algorithm": "DecisionTreeClassifier", "setup": saved["setup"],
+                   "features": [RENAME[c] for c in cols], "descriptions": {RENAME[c]: DESCRIBE[c][1] for c in cols},
+                   "reference": {"flows": len(ben), "numeric": ref, "text": {}}},
+                  open(folder / f"card_{arm}.json", "w"), indent=1)
+for arm in ARMS:                                                  # predictions of the detector the agent runs used
+    saved = joblib.load(MODELS / f"first_fit/{arm}.joblib")
+    test[f"pred_{arm}"], seen[f"pred_{arm}"] = (saved["model"].predict(d[saved["columns"]]) for d in (test, seen))
 
 
 def pick(d, n_attack, n_benign, prefix, seed):

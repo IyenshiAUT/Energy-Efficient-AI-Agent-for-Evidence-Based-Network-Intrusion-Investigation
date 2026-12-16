@@ -1,0 +1,7 @@
+setup,features,model,balance,counting,accuracy,macro_precision,macro_recall,macro_f1,benign_flagged,f1_benign,f1_bruteforce,f1_dos,f1_probe,size_kb,ms_per_flow,ci_low,ci_high
+time,flow+port+time,tree depth=6 leaf=5,weights,recordings equal,0.8328,0.8671,0.8328,0.8278,0.0559,0.9365,0.9916,0.7347,0.6485,8.8750,0.5705,0.8005,0.8446
+time,flow+port+time,tree depth=6 leaf=5,weights,per flow,0.4439,0.7057,0.8093,0.6554,0.0205,0.9837,0.7766,0.3702,0.4910,8.8750,0.5705,,
+notime,flow+port,boosting leaves=7 rate=0.05,equal,recordings equal,0.8361,0.8516,0.8361,0.8316,0.1140,0.7414,0.9999,0.9759,0.6091,342.5732,2.9244,0.8161,0.8401
+notime,flow+port,boosting leaves=7 rate=0.05,equal,per flow,0.4569,0.7435,0.8320,0.6297,0.0036,0.0444,0.9801,0.9946,0.4996,342.5732,2.9244,,
+notime_tree,flow+port,tree depth=6 leaf=5,weights,recordings equal,0.8240,0.8402,0.8240,0.8195,0.1218,0.7352,0.9818,0.9494,0.6115,9.0498,0.4944,0.7949,0.8358
+notime_tree,flow+port,tree depth=6 leaf=5,weights,per flow,0.4589,0.7455,0.8303,0.6312,0.0121,0.0441,0.9801,0.9980,0.5028,9.0498,0.4944,,

@@ -25,6 +25,11 @@ def label(d, kind, subtype):
     return y
 
 
+def pings(d):
+    """Operator pings inside DoS recordings of another protocol. label() calls them dos (PROTOCOL.md, change 7)."""
+    return (d.label == "dos") & (d.proto == 1) & (d.subtype != "icmp")
+
+
 def weights(d):
     """Equal total weight per class, and per recording within each class."""
     size = d.groupby(["label", "recording"]).t.transform("size")

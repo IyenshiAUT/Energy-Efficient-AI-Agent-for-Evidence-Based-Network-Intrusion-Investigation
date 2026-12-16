@@ -1,6 +1,6 @@
 # Part 4: Quality and Efficiency
 
-The agent on 30 fixed test cases in three settings, one run each. Every run uses the same cases, computer and limits.
+The agent on 30 fixed test cases in three settings, one run each. **These runs used the first version of the detector** (fitted on training + validation, `models/first_fit/` in Part 1); they will be repeated with the current one. Every run uses the same cases, computer and limits.
 
 ## Files
 | File | What it does |
@@ -47,7 +47,7 @@ The agent on 30 fixed test cases in three settings, one run each. Every run uses
 - Hardware: AMD Ryzen 7 7700, 16 GB RAM, NVIDIA RTX 5060 Ti 16 GB, Windows 11.
 
 ## Still to do
-- [ ] Repeat the runs after the training-data fix in [Part 1](../part1_intrusion_detection/README.md), twice per setting
+- [ ] Repeat the runs with the current detector of [Part 1](../part1_intrusion_detection/README.md), twice per setting
 - [ ] Tool-failure experiment
 - [ ] Manual audit of representative cases
 - [ ] Energy of detector training

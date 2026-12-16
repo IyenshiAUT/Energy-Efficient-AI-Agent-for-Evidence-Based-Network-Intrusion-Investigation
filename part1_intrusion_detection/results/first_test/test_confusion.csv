@@ -1,0 +1,25 @@
+benign,bruteforce,dos,probe,setup,counting,true
+0.9441,0.0032,0.0513,0.0014,time,recordings equal,benign
+0.0135,0.9865,0.0000,0.0000,time,recordings equal,bruteforce
+0.0586,0.0000,0.9007,0.0407,time,recordings equal,dos
+0.0000,0.0000,0.4999,0.5001,time,recordings equal,probe
+15349.0000,41.0000,242.0000,39.0000,time,per flow,benign
+1.0000,73.0000,0.0000,0.0000,time,per flow,bruteforce
+165.0000,0.0000,202649.0000,12310.0000,time,per flow,dos
+20.0000,0.0000,676771.0000,332446.0000,time,per flow,probe
+0.8860,0.0002,0.0016,0.1122,notime,recordings equal,benign
+0.0000,1.0000,0.0000,0.0000,notime,recordings equal,bruteforce
+0.0084,0.0000,0.9558,0.0357,notime,recordings equal,dos
+0.4958,0.0000,0.0015,0.5027,notime,recordings equal,probe
+15615.0000,2.0000,28.0000,26.0000,notime,per flow,benign
+0.0000,74.0000,0.0000,0.0000,notime,per flow,bruteforce
+284.0000,0.0000,214837.0000,3.0000,notime,per flow,dos
+671146.0000,1.0000,2038.0000,336052.0000,notime,per flow,probe
+0.8782,0.0370,0.0100,0.0748,notime_tree,recordings equal,benign
+0.0000,1.0000,0.0000,0.0000,notime_tree,recordings equal,bruteforce
+0.0157,0.0000,0.9129,0.0715,notime_tree,recordings equal,dos
+0.4950,0.0000,0.0001,0.5048,notime_tree,recordings equal,probe
+15481.0000,2.0000,171.0000,17.0000,notime_tree,per flow,benign
+0.0000,74.0000,0.0000,0.0000,notime_tree,per flow,bruteforce
+506.0000,0.0000,214611.0000,7.0000,notime_tree,per flow,dos
+670135.0000,1.0000,192.0000,338909.0000,notime_tree,per flow,probe

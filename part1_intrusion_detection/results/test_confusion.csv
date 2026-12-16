@@ -1,13 +1,25 @@
-benign,bruteforce,dos,probe,setup,true
-0.9441,0.0032,0.0513,0.0014,time,benign
-0.0135,0.9865,0.0000,0.0000,time,bruteforce
-0.0586,0.0000,0.9007,0.0407,time,dos
-0.0000,0.0000,0.4999,0.5001,time,probe
-0.8860,0.0002,0.0016,0.1122,notime,benign
-0.0000,1.0000,0.0000,0.0000,notime,bruteforce
-0.0084,0.0000,0.9558,0.0357,notime,dos
-0.4958,0.0000,0.0015,0.5027,notime,probe
-0.8782,0.0370,0.0100,0.0748,notime_tree,benign
-0.0000,1.0000,0.0000,0.0000,notime_tree,bruteforce
-0.0157,0.0000,0.9129,0.0715,notime_tree,dos
-0.4950,0.0000,0.0001,0.5048,notime_tree,probe
+benign,bruteforce,dos,probe,setup,counting,true
+0.9178,0.0000,0.0014,0.0809,time,recordings equal,benign
+0.0270,0.9730,0.0000,0.0000,time,recordings equal,bruteforce
+0.1691,0.0000,0.8309,0.0000,time,recordings equal,dos
+0.4988,0.0000,0.0000,0.5012,time,recordings equal,probe
+15502.0000,0.0000,15.0000,154.0000,time,per flow,benign
+2.0000,72.0000,0.0000,0.0000,time,per flow,bruteforce
+44034.0000,0.0000,171087.0000,0.0000,time,per flow,dos
+675295.0000,0.0000,1.0000,333941.0000,time,per flow,probe
+0.9130,0.0000,0.0019,0.0851,notime,recordings equal,benign
+0.0270,0.9730,0.0000,0.0000,notime,recordings equal,bruteforce
+0.4319,0.0000,0.5377,0.0304,notime,recordings equal,dos
+0.0008,0.0000,0.0002,0.9990,notime,recordings equal,probe
+15503.0000,0.0000,19.0000,149.0000,notime,per flow,benign
+2.0000,72.0000,0.0000,0.0000,notime,per flow,bruteforce
+182212.0000,0.0000,16866.0000,16043.0000,notime,per flow,dos
+612.0000,0.0000,102.0000,1008523.0000,notime,per flow,probe
+0.9109,0.0000,0.0048,0.0843,notime_tree,recordings equal,benign
+0.0135,0.9730,0.0000,0.0135,notime_tree,recordings equal,bruteforce
+0.3436,0.0000,0.2818,0.3746,notime_tree,recordings equal,dos
+0.0025,0.0000,0.0036,0.9939,notime_tree,recordings equal,probe
+15447.0000,0.0000,78.0000,146.0000,notime_tree,per flow,benign
+1.0000,72.0000,0.0000,1.0000,notime_tree,per flow,bruteforce
+109099.0000,0.0000,2287.0000,103735.0000,notime_tree,per flow,dos
+3391.0000,0.0000,2369.0000,1003477.0000,notime_tree,per flow,probe

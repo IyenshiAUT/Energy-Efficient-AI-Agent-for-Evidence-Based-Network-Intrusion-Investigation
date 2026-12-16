@@ -84,7 +84,8 @@ def time_features(d):
         d[c] = out[c]
 
 
-def load(side):
+def load(side, keep_pings=False):
+    """All flows of one part. keep_pings=True gives the labels as they were in the first test scoring."""
     parts, cache = [], ROOT / "data/features"
     cache.mkdir(parents=True, exist_ok=True)
     for name, r in RECS[RECS.side == side].iterrows():
@@ -99,4 +100,5 @@ def load(side):
             d = d[d.groupby("label").t.transform("size") >= scoring.MIN_FLOWS]
             d.to_pickle(f)
         parts.append(pd.read_pickle(f))
-    return pd.concat(parts, ignore_index=True)
+    d = pd.concat(parts, ignore_index=True)
+    return d if keep_pings else d[~scoring.pings(d)].reset_index(drop=True)

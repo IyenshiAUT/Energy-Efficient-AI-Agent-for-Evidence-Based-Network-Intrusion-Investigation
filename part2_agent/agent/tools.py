@@ -2,7 +2,7 @@
 
 Every tool reads only label-free inputs:
     part2_agent/records.csv                         record IDs and flow features
-    part1_intrusion_detection/models/*              detectors, and cards with feature names and the benign reference
+    part1_intrusion_detection/models/first_fit/*    detectors, and cards with feature names and the benign reference
     part2_agent/knowledge/passages.jsonl            local security-knowledge corpus
 The files with the true labels (part4_evaluation/*_with_labels.csv) are never opened here.
 
@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-P1 = os.path.join(REPO, "part1_intrusion_detection")
+MODELS = os.path.join(REPO, "part1_intrusion_detection/models/first_fit")       # the detectors of the current agent runs
 
 
 class ToolError(Exception):
@@ -36,9 +36,9 @@ class Resources:
     def __init__(self, detector="time"):
         self.detector = detector
         self.records = pd.read_csv(os.path.join(REPO, "part2_agent/records.csv")).set_index("record_id")
-        card = json.load(open(os.path.join(P1, f"models/card_{detector}.json")))
+        card = json.load(open(os.path.join(MODELS, f"card_{detector}.json")))
         self.features, self.descriptions, self.reference = card["features"], card["descriptions"], card["reference"]
-        self.model = joblib.load(os.path.join(P1, f"models/{detector}.joblib"))["model"]
+        self.model = joblib.load(os.path.join(MODELS, f"{detector}.joblib"))["model"]
         self.model_id, self.algorithm = card["model_id"], card["algorithm"]
         self.classes = list(self.model.classes_)
         self._explainer = None

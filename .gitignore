@@ -2,6 +2,7 @@
 data/raw/
 data/flows/
 data/features/
+data/predictions/
 data/*.log
 archive/version1_csv/data/raw/
 archive/version1_csv/data/processed/

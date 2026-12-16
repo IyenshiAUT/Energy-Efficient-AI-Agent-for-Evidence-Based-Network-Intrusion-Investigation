@@ -1,0 +1,369 @@
+{
+ "model_id": "dt-packets-time-v1",
+ "algorithm": "DecisionTreeClassifier",
+ "setup": [
+  "flow+port+time",
+  "tree depth=6 leaf=5",
+  "weights"
+ ],
+ "features": [
+  "ip_proto",
+  "duration",
+  "src_pkts",
+  "dst_pkts",
+  "src_ip_bytes",
+  "dst_ip_bytes",
+  "src_bytes",
+  "dst_bytes",
+  "src_syn",
+  "src_rst",
+  "dst_rst",
+  "pkts_per_sec",
+  "src_bytes_per_pkt",
+  "dst_bytes_per_pkt",
+  "src_pkt_share",
+  "src_byte_share",
+  "payload_share",
+  "no_reply",
+  "accepted",
+  "refused",
+  "closed_normally",
+  "dst_port",
+  "attempts_1s",
+  "ports_1s",
+  "same_port_share_1s",
+  "attempts_10s",
+  "ports_10s",
+  "same_port_share_10s",
+  "refused_share_10s",
+  "attempts_60s",
+  "ports_60s",
+  "same_port_share_60s",
+  "refused_share_60s",
+  "since_prev",
+  "burst"
+ ],
+ "descriptions": {
+  "ip_proto": "IP protocol number (1 ICMP, 6 TCP, 17 UDP)",
+  "duration": "seconds from first to last packet; flows are cut after 60 s",
+  "src_pkts": "packets sent by the client",
+  "dst_pkts": "packets sent by the server",
+  "src_ip_bytes": "bytes sent by the client, with IP headers",
+  "dst_ip_bytes": "bytes sent by the server, with IP headers",
+  "src_bytes": "payload bytes sent by the client",
+  "dst_bytes": "payload bytes sent by the server",
+  "src_syn": "SYN packets sent by the client",
+  "src_rst": "RST packets sent by the client",
+  "dst_rst": "RST packets sent by the server",
+  "pkts_per_sec": "packets per second, both directions",
+  "src_bytes_per_pkt": "mean size of a client packet",
+  "dst_bytes_per_pkt": "mean size of a server packet",
+  "src_pkt_share": "share of the packets sent by the client (0 to 1)",
+  "src_byte_share": "share of the bytes sent by the client (0 to 1)",
+  "payload_share": "share of the bytes that is payload (0 to 1)",
+  "no_reply": "1 if the server sent nothing back",
+  "accepted": "1 if the server accepted the TCP connection (SYN-ACK seen)",
+  "refused": "1 if the server refused the TCP connection (RST, no SYN-ACK)",
+  "closed_normally": "1 if both sides ended the TCP connection with FIN",
+  "dst_port": "destination port (0 for ICMP)",
+  "attempts_1s": "flows from the same client to the same server in the 1 s before this flow",
+  "ports_1s": "different destination ports among those flows (1 s)",
+  "same_port_share_1s": "share of those flows to the same port as this flow (1 s)",
+  "attempts_10s": "flows from the same client to the same server in the 10 s before this flow",
+  "ports_10s": "different destination ports among those flows (10 s)",
+  "same_port_share_10s": "share of those flows to the same port as this flow (10 s)",
+  "refused_share_10s": "share of finished flows that the server refused (10 s)",
+  "attempts_60s": "flows from the same client to the same server in the 60 s before this flow",
+  "ports_60s": "different destination ports among those flows (60 s)",
+  "same_port_share_60s": "share of those flows to the same port as this flow (60 s)",
+  "refused_share_60s": "share of finished flows that the server refused (60 s)",
+  "since_prev": "seconds since the previous flow to this server (60 = none in the last 60 s)",
+  "burst": "share of the last 60 s of attempts that came in the last second (0 to 1)"
+ },
+ "reference": {
+  "flows": 53022,
+  "numeric": {
+   "ip_proto": {
+    "mean": 9.323959865716118,
+    "5%": 6.0,
+    "25%": 6.0,
+    "50%": 6.0,
+    "75%": 17.0,
+    "95%": 17.0
+   },
+   "duration": {
+    "mean": 12.008885780376705,
+    "5%": 0.0,
+    "25%": 0.021600544452667236,
+    "50%": 4.009974002838135,
+    "75%": 16.341870665550232,
+    "95%": 57.21425422430035
+   },
+   "src_pkts": {
+    "mean": 42.170325525253666,
+    "5%": 1.0,
+    "25%": 1.0,
+    "50%": 2.0,
+    "75%": 5.0,
+    "95%": 132.9499999999971
+   },
+   "dst_pkts": {
+    "mean": 44.64305382671344,
+    "5%": 0.0,
+    "25%": 1.0,
+    "50%": 2.0,
+    "75%": 6.0,
+    "95%": 128.0
+   },
+   "src_ip_bytes": {
+    "mean": 34288.83052317906,
+    "5%": 41.0,
+    "25%": 68.0,
+    "50%": 104.0,
+    "75%": 264.0,
+    "95%": 56995.29999999996
+   },
+   "dst_ip_bytes": {
+    "mean": 24595.445777224548,
+    "5%": 0.0,
+    "25%": 60.0,
+    "50%": 180.0,
+    "75%": 338.0,
+    "95%": 14504.0
+   },
+   "src_bytes": {
+    "mean": 32408.59567726604,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 40.0,
+    "75%": 88.0,
+    "95%": 46636.79999999993
+   },
+   "dst_bytes": {
+    "mean": 22586.895741390366,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 24.0,
+    "75%": 128.0,
+    "95%": 6126.0
+   },
+   "src_syn": {
+    "mean": 0.7535739881558599,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "95%": 3.0
+   },
+   "src_rst": {
+    "mean": 0.16685526762475952,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 1.0
+   },
+   "dst_rst": {
+    "mean": 0.13092678510806835,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 1.0
+   },
+   "pkts_per_sec": {
+    "mean": 222.98485567155177,
+    "5%": 0.2209326077976204,
+    "25%": 0.4912048110480683,
+    "50%": 6.187540679284108,
+    "75%": 124.83883595468987,
+    "95%": 1000.0
+   },
+   "src_bytes_per_pkt": {
+    "mean": 132.4729774812717,
+    "5%": 40.0,
+    "25%": 52.0,
+    "50%": 62.0,
+    "75%": 71.0,
+    "95%": 837.9077765456518
+   },
+   "dst_bytes_per_pkt": {
+    "mean": 108.86872187347443,
+    "5%": 0.0,
+    "25%": 52.0,
+    "50%": 52.0,
+    "75%": 74.18452380952381,
+    "95%": 423.0
+   },
+   "src_pkt_share": {
+    "mean": 0.5014977433272351,
+    "5%": 0.16666666666666666,
+    "25%": 0.375,
+    "50%": 0.5,
+    "75%": 0.5027624309392266,
+    "95%": 1.0
+   },
+   "src_byte_share": {
+    "mean": 0.4909057681938209,
+    "5%": 0.15040650406504066,
+    "25%": 0.25,
+    "50%": 0.5,
+    "75%": 0.6,
+    "95%": 1.0
+   },
+   "payload_share": {
+    "mean": 0.3716667719369667,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.39849624060150374,
+    "75%": 0.7227722772277227,
+    "95%": 0.9365093054054993
+   },
+   "no_reply": {
+    "mean": 0.11896948436498057,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 1.0
+   },
+   "accepted": {
+    "mean": 0.3389536418845008,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "95%": 1.0
+   },
+   "refused": {
+    "mean": 0.029176568216966542,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 0.0
+   },
+   "closed_normally": {
+    "mean": 0.0556372826373958,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 1.0
+   },
+   "dst_port": {
+    "mean": 4346.168514956056,
+    "5%": 53.0,
+    "25%": 443.0,
+    "50%": 443.0,
+    "75%": 3478.0,
+    "95%": 30201.0
+   },
+   "attempts_1s": {
+    "mean": 10.926294745577307,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "95%": 11.0
+   },
+   "ports_1s": {
+    "mean": 0.30447738674512465,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "95%": 1.0
+   },
+   "same_port_share_1s": {
+    "mean": 0.18195167659997186,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 1.0
+   },
+   "attempts_10s": {
+    "mean": 13.359039643921392,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 2.0,
+    "95%": 26.0
+   },
+   "ports_10s": {
+    "mean": 0.9719361774357814,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "95%": 2.0
+   },
+   "same_port_share_10s": {
+    "mean": 0.32509108432364975,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "95%": 1.0
+   },
+   "refused_share_10s": {
+    "mean": 0.029569552850723962,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 0.08
+   },
+   "attempts_60s": {
+    "mean": 25.43097204933801,
+    "5%": 0.0,
+    "25%": 2.0,
+    "50%": 5.0,
+    "75%": 11.0,
+    "95%": 116.0
+   },
+   "ports_60s": {
+    "mean": 2.4744634302742257,
+    "5%": 0.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 2.0,
+    "95%": 3.0
+   },
+   "same_port_share_60s": {
+    "mean": 0.6220262104853912,
+    "5%": 0.0,
+    "25%": 0.16666666666666666,
+    "50%": 0.8,
+    "75%": 1.0,
+    "95%": 1.0
+   },
+   "refused_share_60s": {
+    "mean": 0.026076261172491635,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "95%": 0.07140324214792153
+   },
+   "since_prev": {
+    "mean": 17.42083677533823,
+    "5%": 0.0006361007690429688,
+    "25%": 0.8826109766960144,
+    "50%": 10.235054016113281,
+    "75%": 24.92177951335907,
+    "95%": 60.0
+   },
+   "burst": {
+    "mean": 0.07996067161162945,
+    "5%": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.010309278350515464,
+    "95%": 0.625
+   }
+  },
+  "text": {}
+ }
+}

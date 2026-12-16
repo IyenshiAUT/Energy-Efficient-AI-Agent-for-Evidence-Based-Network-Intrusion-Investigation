@@ -120,6 +120,8 @@ Generation settings: temperature 0, seed 42, context 12,288 tokens (investigatio
 The system prompt names the detector's **known weaknesses**: reliance on the port, floods that are one long connection, Slowloris, and normal clients that retry a refused connection. They were measured on validation recordings only ([validation_by_recording.csv](../part1_intrusion_detection/results/validation_by_recording.csv)), so the agent checks them instead of trusting the detector score.
 
 ## Agent inputs
+The agent runs so far used the first version of the detector (`models/first_fit/`, fitted on training + validation). The next runs will use the current one.
+
 [prepare_inputs.py](prepare_inputs.py) writes everything the agent needs from Part 1: a card per detector (feature names, descriptions, benign reference), the flow records without labels, and the case lists of Part 4.
 
 ## Knowledge collection ([knowledge/](knowledge/))

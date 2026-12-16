@@ -8,5 +8,6 @@
 | `raw/` | The captures | No: `part1_intrusion_detection/download.py` |
 | `flows/` | One file of flows per recording | No: `part1_intrusion_detection/make_flows.py` |
 | `features/` | Cached features | No: created on first use |
+| `predictions/` | Prediction and class scores of every test flow | No: `part1_intrusion_detection/final_test.py` |
 
 The recordings and their split are listed in [recordings.csv](../part1_intrusion_detection/recordings.csv). Figures for the report are in [part1_intrusion_detection/results/figures/](../part1_intrusion_detection/results/figures/).
