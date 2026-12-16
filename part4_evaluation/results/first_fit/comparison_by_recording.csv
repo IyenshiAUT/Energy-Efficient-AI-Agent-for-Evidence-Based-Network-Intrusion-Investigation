@@ -1,0 +1,17 @@
+slice,attack_type,cases,test_notime,test_time,test_time_lean
+benign,benign_5,1,0,0,1
+benign,ddos_ack_nping,1,1,1,1
+benign,ddos_icmp_hping3,1,1,1,1
+benign,ddos_slowloris,1,1,1,1
+benign,ddos_syn_hping3,1,1,1,1
+benign,ddos_udp_hping3,1,0,1,1
+benign,scan_tcp1,1,1,1,1
+benign,scan_udp,1,1,1,1
+benign,ssh_hydra,1,1,1,1
+bruteforce,ssh_hydra,3,3,3,3
+dos,ddos_ack_nping,3,3,2,3
+dos,ddos_slowloris,3,2,3,3
+dos,ddos_syn_hping3,3,3,3,3
+dos,ddos_udp_hping3,3,3,3,3
+probe,scan_tcp1,3,3,3,3
+probe,scan_udp,3,0,0,0

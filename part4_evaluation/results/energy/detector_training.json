@@ -1,0 +1,20 @@
+{
+  "training_flows": 208197,
+  "flows_used_for_fitting": 98065,
+  "refit_agrees_with_saved_model": 1.0,
+  "load_features": {
+    "seconds": 0.1,
+    "cpu_ram_wh_modelled": 0.0016
+  },
+  "one_fit": {
+    "repeats": 20,
+    "mean_seconds": 0.604,
+    "cpu_ram_wh_modelled": 0.0079
+  },
+  "model_selection": {
+    "setups": 128,
+    "seconds": 716,
+    "cpu_ram_wh_estimated": 9.37
+  },
+  "modelled_power_w_during_fit": 47.1
+}

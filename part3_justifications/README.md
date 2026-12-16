@@ -50,6 +50,8 @@ python part3_justifications/rerun.py part2_agent/runs/<label>/<investigation_id>
 python part3_justifications/rerun.py part2_agent/runs/<label>/<investigation_id> --full
 ```
 
+A full rerun can differ in wording. For the sample it gave the same decision and completed all required tools, but used another search query.
+
 The replay writes `rerun_<timestamp>/` (replayed trace, results, `rerun_report.json`) inside the run folder and prints a table showing, for every call, the original and replayed status and whether the result is **byte-identical** (same SHA-256). Example from Version 1:
 
 ```

@@ -1,14 +1,14 @@
 record_id,attack_category,attack_type,slice,pred_time,pred_notime_tree
 val-a9ccb6,bruteforce,ftp_hydra,bruteforce,bruteforce,bruteforce
-val-d48e72,dos,ack_hping3,dos,dos,dos
+val-d48e72,dos,ack_hping3,dos,dos,benign
 val-4ccc3d,dos,udp_nping,dos,dos,dos
 val-729c92,bruteforce,ssh_medusa,bruteforce,bruteforce,bruteforce
 val-152012,benign,benign_6,benign,benign,benign
 val-98491d,bruteforce,ftp_medusa,bruteforce,bruteforce,bruteforce
 val-773fd8,bruteforce,ssh_hydra2,bruteforce,bruteforce,bruteforce
 val-45522e,probe,scan_tcp2,probe,probe,probe
-val-7a40d3,dos,syn_hping3,dos,dos,dos
-val-320592,dos,syn_nping,dos,dos,dos
+val-7a40d3,dos,syn_hping3,dos,dos,probe
+val-320592,dos,syn_nping,dos,dos,probe
 val-5d7c79,dos,icmp_nping,dos,dos,dos
 val-6f70ad,dos,ack_nping,dos,dos,dos
 val-2a4bc5,probe,scan_tcp3,probe,probe,probe
@@ -17,6 +17,6 @@ val-f6f8d6,probe,os_nmap,probe,probe,probe
 val-a9c629,probe,os_xprobe2,probe,probe,probe
 val-5399d8,dos,slowloris_1,dos,dos,dos
 val-7f767a,benign,benign_1,benign,benign,benign
-val-fd9e8b,dos,udp_other,dos,dos,dos
-val-359c4b,dos,slowloris_2,dos,dos,dos
+val-fd9e8b,dos,udp_other,dos,benign,benign
+val-359c4b,dos,slowloris_2,dos,dos,benign
 val-034983,probe,scan_masscan,probe,probe,probe

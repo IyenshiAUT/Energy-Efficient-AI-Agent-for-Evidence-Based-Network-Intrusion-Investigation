@@ -1,6 +1,6 @@
 """Score an agent batch against the hidden labels (labels are only read here, after the runs).
 
-    python part4_evaluation/score.py test_time
+    python part4_evaluation/score.py time_r1
 
 Writes part4_evaluation/results/<label>_cases.csv (one row per case) and
 <label>_metrics.json, and prints a short table.
@@ -28,7 +28,7 @@ summ = pd.read_csv(runs / "summary.csv")
 name = "dev_cases" if summ.record_id.str.startswith("val-").all() else "cases"
 cases = pd.read_csv(Path(__file__).parent / f"{name}_with_labels.csv")
 start = json.loads(open(ROOT / summ.run_dir.dropna().iloc[0] / "trace.jsonl", encoding="utf-8").readline())
-cases = cases.rename(columns={f"pred_{detector_of(start['model_id'])}": "predicted_class"})      # detector of this batch
+cases = cases.rename(columns={f"pred_{detector_of(start['model_id'])[0]}": "predicted_class"})      # detector of this batch
 df = summ.merge(cases, on="record_id", how="left")
 
 # agent's class: "benign" for a benign decision, otherwise its suspected class

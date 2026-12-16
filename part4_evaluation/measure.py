@@ -1,7 +1,7 @@
 """Run a batch of investigations and record latency, tokens, calls, peak memory and energy for each one.
 
-    python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label eff_baseline_r1
-    python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label eff_lean_r1 --no-closing-summary
+    python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label time_r1
+    python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label lean_r1 --no-closing-summary
 
 The agent harness is not changed: Investigation.run() is wrapped from outside, so the LLM, all tools, retrieval,
 validation and report writing are inside the measured boundary.

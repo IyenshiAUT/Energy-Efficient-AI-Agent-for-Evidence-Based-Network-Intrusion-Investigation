@@ -1,0 +1,9 @@
+# Tool-failure experiment: the first two cases of each class in cases.txt (PROTOCOL.md, change 10)
+rec-7906dc
+rec-8a415a
+rec-cc4e38
+rec-bb328b
+rec-7ead25
+rec-1b10bc
+rec-42f51c
+rec-f8ff00

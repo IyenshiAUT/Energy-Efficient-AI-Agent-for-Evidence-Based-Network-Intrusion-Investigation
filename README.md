@@ -7,10 +7,9 @@ The detector is trained on flows rebuilt from the original packet captures of [N
 ## Results so far
 1. **Detector:** macro F1 of 0.807 on unseen recordings (95% interval 0.773 to 0.836). This is the second scoring of the test part; [Part 1](part1_intrusion_detection/README.md) explains why.
 2. **Recent history did not clearly help overall.** Adding what the client did in the last 1, 10 and 60 seconds raised validation macro F1 from 0.760 to 0.875, but the test did not confirm it (0.807 with history, 0.850 without). It finds more floods but misses an unseen UDP scan.
-3. **Agent:** 25 of 30 test alerts decided correctly, against 26 for the detector alone. The agent adds an explanation and an evidence trail, not accuracy.
-4. **Efficiency:** removing the closing summary cut energy per investigation by 17%, but investigations with fully valid evidence fell from 27 to 17 of 30.
-
-Results 3 and 4 come from one run per setting with the first version of the detector (fitted on training + validation). They will be repeated with the current one.
+3. **Agent:** 22 of 30 test alerts decided correctly, against 24 for the detector alone. The agent adds an explanation, an evidence trail and some caution: it left 6 alerts undecided, and the detector was wrong in 4 of them.
+4. **Efficiency:** removing the closing summary cut energy per investigation by 14% (95% interval 7.5% to 19.9%), but investigations with fully valid evidence fell from 28 to 17 of 30. The saving is not worth it when the evidence matters.
+5. **Tool failure:** when a required tool failed, the agent said so and gave no verdict in all 16 runs.
 
 ## Contents
 | Path | Contents | Status |
@@ -19,7 +18,7 @@ Results 3 and 4 come from one run per setting with the first version of the dete
 | [part1_intrusion_detection/](part1_intrusion_detection/) | Packets to flows, features, model selection, test | Done |
 | [part2_agent/](part2_agent/) | Agent harness, four tools, knowledge collection | Done |
 | [part3_justifications/](part3_justifications/) | Trace, evidence IDs, validation, rerun command, sample report | Done |
-| [part4_evaluation/](part4_evaluation/) | Agent quality and energy comparison | Partly done |
+| [part4_evaluation/](part4_evaluation/) | Agent quality and energy comparison | Done, except the human review of the audit |
 | [part5_demo/](part5_demo/) | Demo video | To do |
 | [part6_report/](part6_report/) | Report | To do |
 | [data/](data/) | Dataset notes and file checksums; captures and flows are not in git | |
@@ -27,10 +26,7 @@ Results 3 and 4 come from one run per setting with the first version of the dete
 | [References/](References/) | Background papers | |
 
 ## Open steps
-- [ ] Repeat the agent runs with the current detector, twice each for the normal and lean setting
-- [ ] Tool-failure experiment
-- [ ] Manual audit of claims
-- [ ] Energy of detector training
+- [ ] Human review of the claim audit ([review sheet](part4_evaluation/audit/audit_review.xlsx))
 - [ ] Demo video and report
 
 ## Run
@@ -57,6 +53,8 @@ python part3_justifications/rerun.py part3_justifications/sample
 # Part 4
 python part4_evaluation/measure.py --cases part4_evaluation/cases.txt --label my_run
 python part4_evaluation/score.py my_run
+python part4_evaluation/compare.py                              # comparison of the five runs
+python part4_evaluation/measure_training.py                     # energy of detector training
 ```
 
 The saved models, cases and results are in git, so Parts 2 to 4 work without the captures. The full agent runs are not in git, apart from the sample.

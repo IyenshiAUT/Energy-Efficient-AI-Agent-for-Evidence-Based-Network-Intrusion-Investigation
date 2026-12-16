@@ -1,0 +1,55 @@
+{
+  "label": "time_r2",
+  "n_cases": 30,
+  "agent_accuracy": 0.733,
+  "detector_accuracy_same_cases": 0.8,
+  "agent_macro_f1": 0.827,
+  "detector_macro_f1_same_cases": 0.818,
+  "coverage": 0.8,
+  "accuracy_on_decided_cases": 0.917,
+  "agent_detector_agreement": 0.8,
+  "abstained": 6,
+  "abstention_rate": 0.2,
+  "incomplete_rate": 0.0,
+  "n_benign_cases": 9,
+  "agent_false_positive_rate": 0.0,
+  "agent_missed_attacks": 2,
+  "valid_rate": 0.933,
+  "complete_rate": 1.0,
+  "mean_evidence_resolution": 0.988,
+  "evidence_ids_resolved": "523/529",
+  "claims_checked": 231,
+  "auto_unsupported_claim_rate": 0.03,
+  "runs_with_model_evidence_problems": 6,
+  "confidence_counts": {
+    "high": 24,
+    "medium": 6
+  },
+  "accuracy_when_high_confidence": 0.917,
+  "mean_seconds": 53.1,
+  "mean_tool_calls": 4.77,
+  "mean_llm_calls": 6.77,
+  "mean_total_tokens": 39575,
+  "by_slice": {
+    "benign": {
+      "n": 9,
+      "agent_acc": 0.889,
+      "detector_acc": 1.0
+    },
+    "bruteforce": {
+      "n": 3,
+      "agent_acc": 1.0,
+      "detector_acc": 1.0
+    },
+    "dos": {
+      "n": 12,
+      "agent_acc": 0.667,
+      "detector_acc": 0.75
+    },
+    "probe": {
+      "n": 6,
+      "agent_acc": 0.5,
+      "detector_acc": 0.5
+    }
+  }
+}

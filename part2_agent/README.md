@@ -98,12 +98,12 @@ The harness adds `case_id`, `investigation_id`, `investigation_status`, `missing
 
 | Component | Model | Licence | Details |
 |---|---|---|---|
-| Agent LLM | **Qwen3-14B** via Ollama tag `qwen3:14b` (digest `bdbd181c33f2`) | Apache 2.0 | 14.8 B parameters, Q4_K_M quantisation, 9.3 GB; thinking mode off |
+| Agent LLM | **[Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B)** via Ollama tag [`qwen3:14b`](https://ollama.com/library/qwen3:14b) (digest `bdbd181c33f2`) | Apache 2.0 | 14.8 B parameters, Q4_K_M quantisation, 9.3 GB; thinking mode off |
 | Detector | Decision tree `dt-packets-time-v2` ([Part 1](../part1_intrusion_detection/README.md)), fitted on training data only | own work | 7 KB |
 | Explanations | SHAP `TreeExplainer` | MIT | exact, tree-path-dependent, probability scale |
 | Retrieval | BM25 Okapi (`rank-bm25`) | Apache 2.0 | keyword retrieval, no embedding model needed |
 
-Generation settings: temperature 0, seed 42, context 12,288 tokens (investigations use about 7,000; reduced from 16,384 after a GPU out-of-memory error with other applications open), max 2,048 output tokens per call. Ollama server 0.40.16, Python client 0.6.5.
+Generation settings: temperature 0, seed 42, context 12,288 tokens (single calls reached 12,311 tokens in one case and stayed below in all others; reduced from 16,384 after a GPU out-of-memory error with other applications open), max 2,048 output tokens per call. Ollama server 0.40.16, Python client 0.6.5.
 
 **Hardware:** AMD 8-core CPU (Family 25 Model 97), 16 GB RAM, NVIDIA GeForce RTX 5060 Ti 16 GB (driver 610.88), Windows 11. The model runs entirely on the local GPU.
 

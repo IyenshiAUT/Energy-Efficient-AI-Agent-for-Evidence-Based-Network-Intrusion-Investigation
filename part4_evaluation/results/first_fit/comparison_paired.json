@@ -1,0 +1,126 @@
+{
+ "planned": {
+  "time_vs_notime": {
+   "agent_correct": {
+    "test_notime": 24,
+    "test_time": 25,
+    "only_first": 1,
+    "only_second": 2,
+    "p_exact": 1.0
+   },
+   "valid": {
+    "test_notime": 27,
+    "test_time": 27,
+    "only_first": 3,
+    "only_second": 3,
+    "p_exact": 1.0
+   },
+   "total_wh": {
+    "change_percent": 3.9,
+    "ci95": [
+     -3.7,
+     11.4
+    ]
+   },
+   "wall_s": {
+    "change_percent": 3.7,
+    "ci95": [
+     -4.2,
+     11.3
+    ]
+   }
+  },
+  "lean_vs_time": {
+   "agent_correct": {
+    "test_time": 25,
+    "test_time_lean": 27,
+    "only_first": 0,
+    "only_second": 2,
+    "p_exact": 0.5
+   },
+   "valid": {
+    "test_time": 27,
+    "test_time_lean": 17,
+    "only_first": 12,
+    "only_second": 2,
+    "p_exact": 0.0129
+   },
+   "total_wh": {
+    "change_percent": -17.0,
+    "ci95": [
+     -21.5,
+     -12.3
+    ]
+   },
+   "wall_s": {
+    "change_percent": -15.8,
+    "ci95": [
+     -20.8,
+     -10.9
+    ]
+   }
+  }
+ },
+ "corrected": {
+  "time_vs_notime": {
+   "agent_correct": {
+    "test_notime": 23,
+    "test_time": 25,
+    "only_first": 0,
+    "only_second": 2,
+    "p_exact": 0.5
+   },
+   "valid": {
+    "test_notime": 26,
+    "test_time": 26,
+    "only_first": 3,
+    "only_second": 3,
+    "p_exact": 1.0
+   },
+   "total_wh": {
+    "change_percent": 3.7,
+    "ci95": [
+     -4.0,
+     11.3
+    ]
+   },
+   "wall_s": {
+    "change_percent": 3.6,
+    "ci95": [
+     -4.5,
+     11.5
+    ]
+   }
+  },
+  "lean_vs_time": {
+   "agent_correct": {
+    "test_time": 25,
+    "test_time_lean": 26,
+    "only_first": 0,
+    "only_second": 1,
+    "p_exact": 1.0
+   },
+   "valid": {
+    "test_time": 26,
+    "test_time_lean": 17,
+    "only_first": 11,
+    "only_second": 2,
+    "p_exact": 0.0225
+   },
+   "total_wh": {
+    "change_percent": -17.4,
+    "ci95": [
+     -22.0,
+     -12.6
+    ]
+   },
+   "wall_s": {
+    "change_percent": -16.3,
+    "ci95": [
+     -21.2,
+     -11.2
+    ]
+   }
+  }
+ }
+}

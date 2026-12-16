@@ -1,0 +1,57 @@
+record_id,group,claim_no,verdict,reason,evidence_ids,claim
+rec-bb328b,"benign, correct",KF1,S,,OBS1.ip_proto,"The flow uses UDP (ip_proto = 17), which is typical of benign traffic."
+rec-bb328b,"benign, correct",KF2,S,,OBS1.duration,"The duration is very short (0.0029 seconds), which is low for benign traffic."
+rec-bb328b,"benign, correct",KF3,S,,OBS1.src_pkts OBS1.dst_pkts OBS1.src_ip_bytes OBS1.dst_ip_bytes,"The number of packets and bytes sent by both the client and server is low, which is typical of benign traffic."
+rec-bb328b,"benign, correct",KF4,P,"the value is right, but the tool says 'high for benign traffic', not 'typical'",OBS1.payload_share,"The payload share is high (0.7627), which is typical of benign traffic."
+rec-bb328b,"benign, correct",KF5,S,,OBS1.dst_port,"The destination port is 53, which is low for benign traffic (between the 5th and 25th percentile)."
+rec-bb328b,"benign, correct",KF6,P,"the values are right, but the tool says 'high for benign traffic', not 'typical'",OBS1.attempts_1s OBS1.attempts_10s OBS1.attempts_60s,"The number of attempts in the last 1 second, 10 seconds, and 60 seconds is high, which is typical of benign traffic."
+rec-bb328b,"benign, correct",SI1,U,"the passages describe TCP flag scans; this flow is UDP, and they do not show that scanning is absent",KB5.1 KB5.2 KB5.3,"The flow is not a probe attack, as there is no evidence of scanning or reconnaissance behavior."
+rec-1b10bc,"benign, correct",KF1,P,"none of the three cited values is in the typical range: one is low, two are high for benign traffic",OBS1.src_bytes OBS1.pkts_per_sec OBS1.ports_60s,Observed features align with benign traffic.
+rec-1b10bc,"benign, correct",KF2,S,,DET2,The intrusion detector predicted 'benign' with a high score.
+rec-1b10bc,"benign, correct",KF3,S,,SHAP3.pkts_per_sec SHAP3.refused_share_60s SHAP3.dst_port SHAP3.ports_60s,SHAP contributions support the 'benign' prediction based on several features.
+rec-1b10bc,"benign, correct",KF4,U,the passages explain how to build a custom Nmap scan; they say nothing about benign traffic,KB4.1 KB4.2,Retrieved knowledge supports the interpretation that the observed behavior is typical of benign traffic.
+rec-1b10bc,"benign, correct",SI1,U,same off-topic Nmap passages,KB4.1 KB4.2,The observed behavior is typical of benign traffic.
+rec-cc4e38,"attack, correct",KF1,S,,OBS1.ip_proto,"The flow used TCP (ip_proto = 6), which is typical for SSH and FTP."
+rec-cc4e38,"attack, correct",KF2,S,,OBS1.duration,"The duration of the flow was 26.085 seconds, which is higher than 75% of benign flows."
+rec-cc4e38,"attack, correct",KF3,S,,OBS1.src_pkts OBS1.dst_pkts,The number of packets sent by the client (src_pkts = 31) and the server (dst_pkts = 35) were both higher than 95% of benign flows.
+rec-cc4e38,"attack, correct",KF4,S,,OBS1.src_bytes OBS1.dst_bytes,The number of bytes sent by the client (src_bytes = 1819) and the server (dst_bytes = 2298) were both higher than 75% of benign flows.
+rec-cc4e38,"attack, correct",KF5,S,,OBS1.dst_port,The destination port (dst_port = 22) is typical for SSH.
+rec-cc4e38,"attack, correct",KF6,S,,OBS1.accepted OBS1.closed_normally,"The flow was accepted by the server (accepted = 1), and it was closed normally (closed_normally = 1)."
+rec-cc4e38,"attack, correct",SI1,P,the passage is about logging in over SSH with valid accounts; it does not describe password guessing,KB4.1,Bruteforce attacks often involve attempting to log in to remote machines using SSH or FTP with valid credentials.
+rec-cc4e38,"attack, correct",SI2,P,the passage is about SSH but does not mention port 22,KB4.1,"The destination port 22 is commonly used for SSH, which aligns with the observed behavior."
+rec-7906dc,"attack, correct",KF1,S,,DET2,The intrusion detector predicted the class 'dos' with a score of 1.0.
+rec-7906dc,"attack, correct",KF2,S,,SHAP3.attempts_60s,"The feature 'attempts_60s' had a high contribution to the prediction of 'dos', indicating a large number of attempts to the same server within the last 60 seconds."
+rec-7906dc,"attack, correct",KF3,S,,SHAP3.ports_60s,"The feature 'ports_60s' had a high contribution to the prediction of 'dos', indicating a low number of different destination ports among those attempts."
+rec-7906dc,"attack, correct",KF4,S,,SHAP3.src_bytes_per_pkt,"The feature 'src_bytes_per_pkt' had a moderate contribution to the prediction of 'dos', indicating a low number of bytes per packet sent by the client."
+rec-7906dc,"attack, correct",KF5,P,"the value and SHAP sign are right, but UDP has no connection to close, so the explanation means nothing here",SHAP3.closed_normally,"The feature 'closed_normally' had a moderate contribution to the prediction of 'dos', indicating that the server did not close the connection normally."
+rec-7906dc,"attack, correct",KF6,S,,SHAP3.no_reply,"The feature 'no_reply' had a moderate contribution to the prediction of 'dos', indicating that the server did not reply to the client."
+rec-7906dc,"attack, correct",SI1,S,,KB4.2,"The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack."
+rec-27aff6,"attack, correct",KF1,S,,OBS1.dst_port,The destination port (30736) is higher than 95% of benign flows.
+rec-27aff6,"attack, correct",KF2,S,,SHAP3.ports_60s,The number of different destination ports in the last 60 seconds (51916) strongly supports the 'probe' class.
+rec-27aff6,"attack, correct",KF3,S,,SHAP3.closed_normally,"The flow did not close normally (value 0), which supports the 'probe' class."
+rec-27aff6,"attack, correct",KF4,S,,OBS1.pkts_per_sec SHAP3.pkts_per_sec,The packets per second (2000) is higher than 95% of benign flows and supports the 'probe' class.
+rec-27aff6,"attack, correct",KF5,S,,DET2,The intrusion detector predicted the class as 'probe' with a score of 1.0.
+rec-27aff6,"attack, correct",KF6,S,,KB4.1 KB4.2,Probe attacks are characterized by scanning techniques that send packets with specific flags to determine the state of ports on a target system.
+rec-27aff6,"attack, correct",SI1,P,"the passages describe Null, FIN and Xmas scans; this flow has a SYN, so it is another scan type",KB4.1 KB4.2,"The flow is consistent with a probe attack, which involves scanning techniques to determine the state of ports on a target system."
+rec-7ead25,difficult: missed attack,KF1,S,,OBS1.duration,"The flow has a duration of 0 seconds, which is LOWER than 95% of benign flows (below the 5th percentile)."
+rec-7ead25,difficult: missed attack,KF2,S,,OBS1.dst_port,"The destination port is 11336, which is HIGHER than 95% of benign flows (above the 95th percentile)."
+rec-7ead25,difficult: missed attack,KF3,S,,OBS1.attempts_60s,The number of attempts in the last 60 seconds is HIGHER than 95% of benign flows (above the 95th percentile).
+rec-7ead25,difficult: missed attack,KF4,S,,DET2,The trained intrusion detector predicted the class as 'benign' with a score of 1.0.
+rec-7ead25,difficult: missed attack,KF5,S,,SHAP3.refused_share_60s SHAP3.ports_60s SHAP3.attempts_60s,"The SHAP explanation indicates that the 'refused_share_60s' and 'ports_60s' features support the 'benign' class, while 'attempts_60s' opposes it."
+rec-7ead25,difficult: missed attack,KF6,S,,OBS1.no_reply,"The 'no_reply' feature is set to 1, indicating that the server sent nothing back."
+rec-7ead25,difficult: missed attack,SI1,S,,KB4.1,The 'no_reply' feature indicates that the server sent nothing back.
+rec-7ead25,difficult: missed attack,SI2,P,"correct as a definition, but this flow is one unanswered UDP packet; no tool reported the state SF",KB4.1,The 'conn_state' SF indicates normal establishment and termination of the connection.
+rec-b36a3d,"difficult: undecided, detector right",KF1,S,,DET2,The intrusion detector predicted the class as 'dos' with a score of 1.0.
+rec-b36a3d,"difficult: undecided, detector right",KF2,S,,SHAP3.attempts_60s SHAP3.ports_60s,The SHAP explanation highlights that the feature 'attempts_60s' (value: 54191) and 'ports_60s' (value: 1) significantly support the prediction of a DoS attack.
+rec-b36a3d,"difficult: undecided, detector right",KF3,P,"packet counts are typical, but 'accepted' is not: only 43.5% of benign flows have it",OBS1.src_pkts OBS1.dst_pkts OBS1.accepted,"The observed features from the inspect_traffic function show that the flow has a low number of packets and bytes, and the connection was accepted by the server, which is more typical of benign traffic."
+rec-b36a3d,"difficult: undecided, detector right",KF4,S,,OBS1.src_rst,"The feature 'src_rst' is higher than 95% of benign flows, which might indicate an anomaly, but it is not sufficient to confirm a DoS attack on its own."
+rec-b36a3d,"difficult: undecided, detector right",KF5,P,"the mechanism is right, but 54,191 attempts on one port in 60 s do fit a flood, so the conclusion does not follow",KB4.1 KB4.2 KB4.3,"Retrieved knowledge about TCP SYN flood attacks supports the mechanism of overwhelming a server with connection requests, but the observed behavior does not clearly align with this mechanism."
+rec-b36a3d,"difficult: undecided, detector right",SI1,S,,KB4.1 KB4.2 KB4.3,"TCP SYN flood attacks involve overwhelming a server with connection requests, leading to resource exhaustion."
+rec-785002,"difficult: undecided, detector wrong",KF1,S,,OBS1.pkts_per_sec,"The flow has a high packet rate (pkts_per_sec = 929.63), which is high for benign traffic (between the 75th and 95th percentile)."
+rec-785002,"difficult: undecided, detector wrong",KF2,S,,OBS1.dst_rst,The number of RST packets sent by the server (dst_rst = 12606) is significantly higher than 95% of benign flows.
+rec-785002,"difficult: undecided, detector wrong",KF3,S,,DET2,"The intrusion detector predicted the class as 'benign' with a score of 0.7925, and 'dos' as the runner-up class with a score of 0.2075."
+rec-785002,"difficult: undecided, detector wrong",KF4,S,,SHAP3.pkts_per_sec SHAP3.closed_normally,The SHAP explanation for the 'benign' class indicates that the packet rate (pkts_per_sec) and the closed_normally flag support the prediction.
+rec-785002,"difficult: undecided, detector wrong",KF5,P,"true for dst_rst, but attempts_60s opposes the class dos (-0.0849)",SHAP4.dst_rst SHAP4.attempts_60s,The SHAP explanation for the 'dos' class indicates that the number of RST packets (dst_rst) and the number of attempts in the last 60 seconds (attempts_60s) support the prediction.
+rec-785002,"difficult: undecided, detector wrong",KF6,U,the passage describes SYN and ACK floods; it does not mention RST packets,KB5.2,Information retrieved about TCP RST packets in denial-of-service attacks indicates that RST packets can be used to overwhelm a target system by exhausting its resources.
+rec-785002,"difficult: undecided, detector wrong",SI1,U,"same passage, no RST packets in it",KB5.2,TCP RST packets can be used to overwhelm a target system by exhausting its resources.
+rec-785002,"difficult: undecided, detector wrong",SI2,S,,KB6.2,High packet rates can be used to saturate a target system's network resources.
