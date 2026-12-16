@@ -1,7 +1,7 @@
 """Prompts and the structured final-assessment schema."""
 
 # Known detector weaknesses, measured on validation recordings only (Part 1, results/validation_by_recording.csv)
-PORT = """   - It uses dst_port. In its training data SYN and TCP-ACK floods target ports 80 and 123 and brute force targets \
+PORT = """   - It uses dst_port. In its training data SYN and TCP-ACK floods target port 123 and brute force targets \
 ports 21 and 22. If the prediction rests mainly on dst_port, check the behaviour features (accepted, refused, \
 closed_normally, packets and bytes in each direction, duration) before accepting it.
 """

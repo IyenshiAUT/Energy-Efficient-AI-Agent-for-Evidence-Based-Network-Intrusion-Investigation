@@ -2,7 +2,7 @@
 
 Every tool reads only label-free inputs:
     part2_agent/records.csv                         record IDs and flow features
-    part1_intrusion_detection/models/first_fit/*    detectors, and cards with feature names and the benign reference
+    part1_intrusion_detection/models/*              detectors, and cards with feature names and the benign reference
     part2_agent/knowledge/passages.jsonl            local security-knowledge corpus
 The files with the true labels (part4_evaluation/*_with_labels.csv) are never opened here.
 
@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-MODELS = os.path.join(REPO, "part1_intrusion_detection/models/first_fit")       # the detectors of the current agent runs
+MODELS = os.path.join(REPO, "part1_intrusion_detection/models")
 
 
 class ToolError(Exception):
@@ -31,14 +31,16 @@ class InvalidInput(Exception):
 
 
 class Resources:
-    """Loads everything the tools need once per process. detector: "time", or "notime_tree" for the comparison."""
+    """Loads everything the tools need once per process. detector: "time", or "notime_tree" for the comparison.
+    version "v1" loads the first fit, so that older runs can be replayed."""
 
-    def __init__(self, detector="time"):
+    def __init__(self, detector="time", version="v2"):
         self.detector = detector
+        folder = os.path.join(MODELS, "first_fit") if version == "v1" else MODELS
         self.records = pd.read_csv(os.path.join(REPO, "part2_agent/records.csv")).set_index("record_id")
-        card = json.load(open(os.path.join(MODELS, f"card_{detector}.json")))
+        card = json.load(open(os.path.join(folder, f"card_{detector}.json")))
         self.features, self.descriptions, self.reference = card["features"], card["descriptions"], card["reference"]
-        self.model = joblib.load(os.path.join(MODELS, f"{detector}.joblib"))["model"]
+        self.model = joblib.load(os.path.join(folder, f"{detector}.joblib"))["model"]
         self.model_id, self.algorithm = card["model_id"], card["algorithm"]
         self.classes = list(self.model.classes_)
         self._explainer = None
@@ -268,8 +270,8 @@ for _schema in TOOL_SCHEMAS:
 
 
 def detector_of(model_id):
-    """Detector name from a model ID, e.g. dt-packets-time-v1 -> time."""
-    return re.fullmatch(r"dt-packets-(.+)-v\d+", model_id).group(1)
+    """Detector name and version from a model ID, e.g. dt-packets-time-v2 -> ("time", "v2")."""
+    return re.fullmatch(r"dt-packets-(.+)-(v\d+)", model_id).groups()
 
 
 def tool_schemas(res):

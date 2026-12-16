@@ -59,7 +59,7 @@ All tools read only label-free inputs: [records.csv](records.csv), the Part 1 de
 | Tool | Input | Returns (each item has an evidence ID) |
 |---|---|---|
 | `inspect_traffic` | `record_id`, optional `features` list | `OBS<n>.<feature>`: observed value and comparison with the benign reference (percentiles of benign flows; share of benign flows for 0/1 flags) |
-| `run_detector` | `record_id` | `DET<n>`: predicted class, four class scores, runner-up class, model ID `dt-packets-time-v1` |
+| `run_detector` | `record_id` | `DET<n>`: predicted class, four class scores, runner-up class, model ID `dt-packets-time-v2` |
 | `explain_prediction` | `record_id`, optional `target_class`, `top_k` | `SHAP<n>`: target class, output scale (probability), base value, score, sum check, share of support from `dst_port` with a shortcut warning above 50%; `SHAP<n>.<feature>`: value, contribution, supports/opposes |
 | `retrieve_knowledge` | `query`, optional `top_k` (1–5) | `KB<n>.<rank>`: passage ID, source title, publisher, URL, section, BM25 score, passage text |
 
@@ -99,7 +99,7 @@ The harness adds `case_id`, `investigation_id`, `investigation_status`, `missing
 | Component | Model | Licence | Details |
 |---|---|---|---|
 | Agent LLM | **Qwen3-14B** via Ollama tag `qwen3:14b` (digest `bdbd181c33f2`) | Apache 2.0 | 14.8 B parameters, Q4_K_M quantisation, 9.3 GB; thinking mode off |
-| Detector | Decision tree `dt-packets-time-v1` ([Part 1](../part1_intrusion_detection/README.md)) | own work | about 10 KB |
+| Detector | Decision tree `dt-packets-time-v2` ([Part 1](../part1_intrusion_detection/README.md)), fitted on training data only | own work | 7 KB |
 | Explanations | SHAP `TreeExplainer` | MIT | exact, tree-path-dependent, probability scale |
 | Retrieval | BM25 Okapi (`rank-bm25`) | Apache 2.0 | keyword retrieval, no embedding model needed |
 
@@ -120,7 +120,7 @@ Generation settings: temperature 0, seed 42, context 12,288 tokens (investigatio
 The system prompt names the detector's **known weaknesses**: reliance on the port, floods that are one long connection, Slowloris, and normal clients that retry a refused connection. They were measured on validation recordings only ([validation_by_recording.csv](../part1_intrusion_detection/results/validation_by_recording.csv)), so the agent checks them instead of trusting the detector score.
 
 ## Agent inputs
-The agent runs so far used the first version of the detector (`models/first_fit/`, fitted on training + validation). The next runs will use the current one.
+The agent uses the current detector, fitted on training data only. The detector of the first runs (`dt-packets-time-v1`, `models/first_fit/`) is kept so that those runs can be replayed.
 
 [prepare_inputs.py](prepare_inputs.py) writes everything the agent needs from Part 1: a card per detector (feature names, descriptions, benign reference), the flow records without labels, and the case lists of Part 4.
 
@@ -143,7 +143,7 @@ The agent runs so far used the first version of the detector (`models/first_fit/
 
 ## Development notes
 
-The harness was developed in [Version 1](../archive/version1_csv/part2_agent/README.md). For this data only the prompt sentences about the data and the detector's weaknesses changed. They were checked on 21 training and validation cases (21 of 21 correct and valid) and then frozen.
+The harness was developed in [Version 1](../archive/version1_csv/part2_agent/README.md). For this data only the prompt sentences about the data and the detector's weaknesses changed. They were checked on 21 training and validation cases (21 of 21 correct and valid) and then frozen. One sentence was corrected later, before the final runs: SYN and ACK floods in the training part target port 123 only.
 
 Issues found during development in Version 1 and how they were fixed:
 
@@ -157,7 +157,7 @@ Issues found during development in Version 1 and how they were fixed:
 | The same search repeated up to 10 times | Identical calls return the cached result (marked with its origin) and count against the budget |
 | GPU out of memory during the final call (other applications using the GPU) | LLM calls retried once; context window reduced to 12,288 tokens |
 
-**When the evidence conflicts:** in test case `rec-305c27` (a benign ping) the detector predicted `dos` with a score of 0.989. In the lean run the agent also explained the class `probe`, found that duration, packets and bytes were normal, and decided `benign`, which is correct. In the normal run it accepted `dos` for the same case, so this behaviour is not reliable.
+**When the evidence conflicts:** in test case `rec-785002` (an ACK flood) the detector predicted `benign` with a score of 0.79. The agent noticed the 12,606 reset packets, also asked for an explanation of the class `dos`, searched for two attack mechanisms, and decided `insufficient_evidence` with human review. In other cases it repeats the detector's mistake, such as two UDP scans called benign, so this behaviour is not reliable.
 
 ## Checklist
 - [x] Investigation objective, tool descriptions, architecture, input/output schemas, structured final assessment

@@ -12,6 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "part1_intrusion_detection"))
+import scoring  # noqa: E402
 from features import load  # noqa: E402
 
 MODELS, P4 = ROOT / "part1_intrusion_detection/models", ROOT / "part4_evaluation"
@@ -57,8 +58,8 @@ for folder, version, data in FITS:
                    "features": [RENAME[c] for c in cols], "descriptions": {RENAME[c]: DESCRIBE[c][1] for c in cols},
                    "reference": {"flows": len(ben), "numeric": ref, "text": {}}},
                   open(folder / f"card_{arm}.json", "w"), indent=1)
-for arm in ARMS:                                                  # predictions of the detector the agent runs used
-    saved = joblib.load(MODELS / f"first_fit/{arm}.joblib")
+for arm in ARMS:
+    saved = joblib.load(MODELS / f"{arm}.joblib")
     test[f"pred_{arm}"], seen[f"pred_{arm}"] = (saved["model"].predict(d[saved["columns"]]) for d in (test, seen))
 
 
@@ -75,6 +76,11 @@ def pick(d, n_attack, n_benign, prefix, seed):
 
 
 cases = pick(test, 3, 1, "rec", SEED)
+for i in cases.index[scoring.pings(cases)]:                       # a ping is not an attack: draw another flow of that recording
+    g = test[(test.recording == cases.recording[i]) & (test.label == "dos") & ~scoring.pings(test)]
+    new = g[~g.index.isin(cases.index)].sample(1, random_state=SEED).assign(record_id="rec-0a7e51")
+    print("replaced", cases.record_id[i], "by", new.record_id.iloc[0])
+    cases = pd.concat([new if k == i else cases.loc[[k]] for k in cases.index])
 dev = pd.concat([pick(seen, 1, 0, "val", SEED), pick(seen[seen.recording.isin(["benign_1", "benign_6", "ftp_hydra"])], 0, 1, "val", SEED + 1)])
 dev = dev.iloc[np.random.default_rng(SEED).permutation(len(dev))]
 assert not set(cases.record_id) & set(dev.record_id) and dev.record_id.is_unique
