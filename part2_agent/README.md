@@ -2,6 +2,8 @@
 
 A locally run, open-weight LLM agent that investigates one network-flow alert by choosing and calling four tools, then returns a structured assessment that cites the evidence it obtained.
 
+**Walkthrough:** [03_agent_walkthrough.ipynb](03_agent_walkthrough.ipynb) follows one alert through the four tools and the final assessment. It runs without a GPU.
+
 ## Quick start
 
 ```bash

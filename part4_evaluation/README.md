@@ -13,6 +13,7 @@ The agent on 30 fixed test cases in three settings. The normal and lean settings
 | [measure.py](measure.py) | Runs the agent and records time, tokens, memory and energy per case |
 | [score.py](score.py) | Compares decisions with the labels after the run |
 | [compare.py](compare.py) | Paired comparison of the settings |
+| [05_results.ipynb](05_results.ipynb) | Shows the results and calculates them again from the scores per case |
 | [diagnostic.py](diagnostic.py) | Summary of the tool-failure runs |
 | [measure_training.py](measure_training.py) | Energy of training the detector |
 | [audit_view.py](audit_view.py), [audit/](audit/) | Manual audit of claims |
@@ -48,7 +49,7 @@ Decisions and validity are from the first run of each setting, energy and time a
 
 **Valid** means that all required tools succeeded, every cited evidence ID exists, every key finding cites evidence and at least one retrieved passage is cited. It does not mean that the decision is right.
 
-1. **Lean saves energy but weakens the evidence.** It uses 14% less energy (95% interval 7.5% to 19.9%), but valid investigations fall from 28 to 17 (p = 0.003). All 13 invalid lean investigations cite evidence IDs that do not exist. It saves energy although it makes more tool calls (6.3 against 4.8), because the model writes less text.
+1. **Lean saves energy but weakens the evidence.** It uses 14% less energy (95% interval 7.5% to 19.9%), but valid investigations fall from 28 to 17 (p = 0.003). All 13 invalid lean investigations cite evidence IDs that do not exist. It saves energy although it makes more tool calls (6.3 against 4.8), because the model writes less text. Across the first runs, energy follows the tokens written (Spearman correlation 0.94) much more than the tokens read (0.28); this was looked at after the runs ([notebook 05](05_results.ipynb)).
 2. **The agent is not more accurate than its detector.** In the lean setting it makes exactly as many correct decisions. In the normal setting it makes two fewer, because it counts as wrong when undecided.
 3. **The normal agent is more careful.** It left 6 cases undecided and asked for human review. The detector was wrong in 4 of them, all missed attacks. So the normal agent calls 2 attacks benign, against 6 in the lean setting. This pattern was noticed after the runs and rests on few cases, so it needs a new test.
 4. **Differences in correct decisions are not significant:** lean against normal p = 0.50, with against without history p = 0.75. History costs 11% more energy (4% to 19%).

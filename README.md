@@ -25,6 +25,17 @@ The detector is trained on flows rebuilt from the original packet captures of [N
 | [archive/](archive/) | Earlier work: Version 1 (ready-made CSV) and the pilot | Finished |
 | [References/](References/) | Background papers | |
 
+## Notebooks
+The notebooks show the work step by step, with their results saved. The scripts do the long calculations. Notebooks 02 to 05 need only files that are in git.
+
+| Notebook | Shows |
+|---|---|
+| [01](part1_intrusion_detection/01_data_and_features.ipynb) | Data and feature engineering (needs the flows built from the captures) |
+| [02](part1_intrusion_detection/02_model_selection_and_test.ipynb) | Model selection and test |
+| [03](part2_agent/03_agent_walkthrough.ipynb) | One alert through the agent and its tools |
+| [04](part3_justifications/04_evidence_checks.ipynb) | Whether the evidence of a report can be checked |
+| [05](part4_evaluation/05_results.ipynb) | Quality and energy of the agent |
+
 ## Open steps
 - [ ] Human review of the claim audit ([review sheet](part4_evaluation/audit/audit_review.xlsx))
 - [ ] Demo video and report

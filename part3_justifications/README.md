@@ -4,6 +4,8 @@ Every investigation leaves a record from which each claim in the final assessmen
 
 The recording is done by the harness in [part2_agent/agent/](../part2_agent/agent/) while the investigation runs; this folder holds the rerun command, the documentation and the sample incident.
 
+**Checks in action:** [04_evidence_checks.ipynb](04_evidence_checks.ipynb) follows the claims of the sample to their evidence, runs the validator, the fact check and the replay, and shows what these checks notice and what they miss.
+
 ## 1. Evidence of tool execution
 
 ### What is recorded, and when
