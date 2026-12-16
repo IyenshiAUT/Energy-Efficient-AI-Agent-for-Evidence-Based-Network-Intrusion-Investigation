@@ -1,6 +1,6 @@
 {
   "record_id": "rec-7906dc",
-  "reference_source": "benign flows of the training split (53022 flows)",
+  "reference_source": "benign flows of the training split (31838 flows)",
   "evidence": [
     {
       "evidence_id": "OBS1.ip_proto",
@@ -9,7 +9,7 @@
       "description": "IP protocol number (1 ICMP, 6 TCP, 17 UDP)",
       "value": 17,
       "benign_reference": {
-        "5%": 6,
+        "5%": 1,
         "25%": 6,
         "50%": 6,
         "75%": 17,
@@ -24,11 +24,11 @@
       "description": "seconds from first to last packet; flows are cut after 60 s",
       "value": 36.2324,
       "benign_reference": {
-        "5%": 0,
-        "25%": 0.0216,
-        "50%": 4.01,
-        "75%": 16.3419,
-        "95%": 57.2143
+        "5%": 0.0001,
+        "25%": 0.1177,
+        "50%": 13.4857,
+        "75%": 16.4046,
+        "95%": 54.1539
       },
       "comparison": "high for benign traffic (between the 75th and 95th percentile)"
     },
@@ -42,8 +42,8 @@
         "5%": 1,
         "25%": 1,
         "50%": 2,
-        "75%": 5,
-        "95%": 132.95
+        "75%": 3,
+        "95%": 19
       },
       "comparison": "high for benign traffic (between the 75th and 95th percentile)"
     },
@@ -56,9 +56,9 @@
       "benign_reference": {
         "5%": 0,
         "25%": 1,
-        "50%": 2,
+        "50%": 3,
         "75%": 6,
-        "95%": 128
+        "95%": 21
       },
       "comparison": "low for benign traffic (between the 5th and 25th percentile)"
     },
@@ -72,8 +72,8 @@
         "5%": 41,
         "25%": 68,
         "50%": 104,
-        "75%": 264,
-        "95%": 56995.3
+        "75%": 182,
+        "95%": 5315.9
       },
       "comparison": "high for benign traffic (between the 75th and 95th percentile)"
     },
@@ -86,9 +86,9 @@
       "benign_reference": {
         "5%": 0,
         "25%": 60,
-        "50%": 180,
-        "75%": 338,
-        "95%": 14504
+        "50%": 208,
+        "75%": 312,
+        "95%": 5166.9
       },
       "comparison": "low for benign traffic (between the 5th and 25th percentile)"
     },
@@ -101,9 +101,9 @@
       "benign_reference": {
         "5%": 0,
         "25%": 0,
-        "50%": 40,
-        "75%": 88,
-        "95%": 46636.8
+        "50%": 2,
+        "75%": 64.75,
+        "95%": 3836.1
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
     },
@@ -116,9 +116,9 @@
       "benign_reference": {
         "5%": 0,
         "25%": 0,
-        "50%": 24,
-        "75%": 128,
-        "95%": 6126
+        "50%": 0,
+        "75%": 70,
+        "95%": 3890
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
     },
@@ -132,7 +132,7 @@
         "5%": 0,
         "25%": 0,
         "50%": 0,
-        "75%": 1,
+        "75%": 2,
         "95%": 3
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
@@ -148,7 +148,7 @@
         "25%": 0,
         "50%": 0,
         "75%": 0,
-        "95%": 1
+        "95%": 0
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
     },
@@ -174,10 +174,10 @@
       "description": "packets per second, both directions",
       "value": 0.3864,
       "benign_reference": {
-        "5%": 0.2209,
-        "25%": 0.4912,
-        "50%": 6.1875,
-        "75%": 124.8388,
+        "5%": 0.1847,
+        "25%": 0.4676,
+        "50%": 1.0,
+        "75%": 26.1926,
         "95%": 1000
       },
       "comparison": "low for benign traffic (between the 5th and 25th percentile)"
@@ -189,11 +189,11 @@
       "description": "mean size of a client packet",
       "value": 28,
       "benign_reference": {
-        "5%": 40,
+        "5%": 31,
         "25%": 52,
-        "50%": 62,
-        "75%": 71,
-        "95%": 837.9078
+        "50%": 52,
+        "75%": 68,
+        "95%": 295.8406
       },
       "comparison": "LOWER than 95% of benign flows (below the 5th percentile)"
     },
@@ -207,8 +207,8 @@
         "5%": 0,
         "25%": 52,
         "50%": 52,
-        "75%": 74.1845,
-        "95%": 423
+        "75%": 60,
+        "95%": 402.6077
       },
       "comparison": "low for benign traffic (between the 5th and 25th percentile)"
     },
@@ -220,9 +220,9 @@
       "value": 1,
       "benign_reference": {
         "5%": 0.1667,
-        "25%": 0.375,
+        "25%": 0.25,
         "50%": 0.5,
-        "75%": 0.5028,
+        "75%": 0.5,
         "95%": 1
       },
       "comparison": "high for benign traffic (between the 75th and 95th percentile)"
@@ -234,10 +234,10 @@
       "description": "share of the bytes sent by the client (0 to 1)",
       "value": 1,
       "benign_reference": {
-        "5%": 0.1504,
+        "5%": 0.1542,
         "25%": 0.25,
-        "50%": 0.5,
-        "75%": 0.6,
+        "50%": 0.3846,
+        "75%": 0.5312,
         "95%": 1
       },
       "comparison": "high for benign traffic (between the 75th and 95th percentile)"
@@ -251,9 +251,9 @@
       "benign_reference": {
         "5%": 0,
         "25%": 0,
-        "50%": 0.3985,
-        "75%": 0.7228,
-        "95%": 0.9365
+        "50%": 0.0667,
+        "75%": 0.5625,
+        "95%": 0.9048
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
     },
@@ -264,9 +264,9 @@
       "description": "1 if the server sent nothing back",
       "value": 1,
       "benign_reference": {
-        "share_of_benign_flows_with_value_1": 0.119
+        "share_of_benign_flows_with_value_1": 0.1018
       },
-      "comparison": "11.9% of benign training flows have the value 1"
+      "comparison": "10.2% of benign training flows have the value 1"
     },
     {
       "evidence_id": "OBS1.accepted",
@@ -275,9 +275,9 @@
       "description": "1 if the server accepted the TCP connection (SYN-ACK seen)",
       "value": 0,
       "benign_reference": {
-        "share_of_benign_flows_with_value_1": 0.339
+        "share_of_benign_flows_with_value_1": 0.4347
       },
-      "comparison": "66.1% of benign training flows have the value 0"
+      "comparison": "56.5% of benign training flows have the value 0"
     },
     {
       "evidence_id": "OBS1.refused",
@@ -286,9 +286,9 @@
       "description": "1 if the server refused the TCP connection (RST, no SYN-ACK)",
       "value": 0,
       "benign_reference": {
-        "share_of_benign_flows_with_value_1": 0.0292
+        "share_of_benign_flows_with_value_1": 0.0379
       },
-      "comparison": "97.1% of benign training flows have the value 0"
+      "comparison": "96.2% of benign training flows have the value 0"
     },
     {
       "evidence_id": "OBS1.closed_normally",
@@ -297,9 +297,9 @@
       "description": "1 if both sides ended the TCP connection with FIN",
       "value": 0,
       "benign_reference": {
-        "share_of_benign_flows_with_value_1": 0.0556
+        "share_of_benign_flows_with_value_1": 0.0345
       },
-      "comparison": "94.4% of benign training flows have the value 0"
+      "comparison": "96.6% of benign training flows have the value 0"
     },
     {
       "evidence_id": "OBS1.dst_port",
@@ -308,11 +308,11 @@
       "description": "destination port (0 for ICMP)",
       "value": 80,
       "benign_reference": {
-        "5%": 53,
+        "5%": 0,
         "25%": 443,
         "50%": 443,
         "75%": 3478,
-        "95%": 30201
+        "95%": 8241
       },
       "comparison": "low for benign traffic (between the 5th and 25th percentile)"
     },
@@ -326,7 +326,7 @@
         "5%": 0,
         "25%": 0,
         "50%": 0,
-        "75%": 1,
+        "75%": 0,
         "95%": 11
       },
       "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
@@ -341,10 +341,10 @@
         "5%": 0,
         "25%": 0,
         "50%": 0,
-        "75%": 1,
+        "75%": 0,
         "95%": 1
       },
-      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+      "comparison": "high for benign traffic (between the 75th and 95th percentile)"
     },
     {
       "evidence_id": "OBS1.same_port_share_1s",
@@ -372,7 +372,7 @@
         "25%": 0,
         "50%": 0,
         "75%": 2,
-        "95%": 26
+        "95%": 28
       },
       "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
     },
@@ -401,10 +401,10 @@
         "5%": 0,
         "25%": 0,
         "50%": 0,
-        "75%": 1,
+        "75%": 0.9969,
         "95%": 1
       },
-      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+      "comparison": "high for benign traffic (between the 75th and 95th percentile)"
     },
     {
       "evidence_id": "OBS1.refused_share_10s",
@@ -417,7 +417,7 @@
         "25%": 0,
         "50%": 0,
         "75%": 0,
-        "95%": 0.08
+        "95%": 0
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
     },
@@ -430,9 +430,9 @@
       "benign_reference": {
         "5%": 0,
         "25%": 2,
-        "50%": 5,
-        "75%": 11,
-        "95%": 116
+        "50%": 6,
+        "75%": 9,
+        "95%": 102
       },
       "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
     },
@@ -445,7 +445,7 @@
       "benign_reference": {
         "5%": 0,
         "25%": 1,
-        "50%": 1,
+        "50%": 2,
         "75%": 2,
         "95%": 3
       },
@@ -459,8 +459,8 @@
       "value": 1,
       "benign_reference": {
         "5%": 0,
-        "25%": 0.1667,
-        "50%": 0.8,
+        "25%": 0.2,
+        "50%": 0.6667,
         "75%": 1,
         "95%": 1
       },
@@ -477,7 +477,7 @@
         "25%": 0,
         "50%": 0,
         "75%": 0,
-        "95%": 0.0714
+        "95%": 0.0708
       },
       "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
     },
@@ -488,10 +488,10 @@
       "description": "seconds since the previous flow to this server (60 = none in the last 60 s)",
       "value": 0.0006,
       "benign_reference": {
-        "5%": 0.0006,
-        "25%": 0.8826,
-        "50%": 10.2351,
-        "75%": 24.9218,
+        "5%": 0.0007,
+        "25%": 2.1358,
+        "50%": 10.6994,
+        "75%": 17.0656,
         "95%": 60
       },
       "comparison": "LOWER than 95% of benign flows (below the 5th percentile)"
@@ -506,8 +506,8 @@
         "5%": 0,
         "25%": 0,
         "50%": 0,
-        "75%": 0.0103,
-        "95%": 0.625
+        "75%": 0,
+        "95%": 0.926
       },
       "comparison": "high for benign traffic (between the 75th and 95th percentile)"
     }

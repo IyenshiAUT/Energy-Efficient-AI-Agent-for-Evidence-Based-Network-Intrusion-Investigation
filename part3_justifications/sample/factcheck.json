@@ -1,6 +1,6 @@
 {
-  "run_dir": "inv-rec-7906dc-20261216T005735-20a0",
-  "claims_checked": 9,
+  "run_dir": "inv-rec-7906dc-20261216T063829-7a70",
+  "claims_checked": 8,
   "claims_unsupported": 0,
   "auto_unsupported_claim_rate": 0.0,
   "claims_with_citation_mismatch": 0,
@@ -18,47 +18,7 @@
   "claims": [
     {
       "kind": "key_finding",
-      "claim": "The IP protocol is UDP (value 17), which is typical for UDP flood attacks.",
-      "evidence_ids": [
-        "OBS1.ip_proto"
-      ],
-      "flagged": false,
-      "problems": [],
-      "unsupported": false
-    },
-    {
-      "kind": "key_finding",
-      "claim": "The number of attempts in the last 60 seconds is extremely high (9796), which is above the 95th percentile for benign traffic.",
-      "evidence_ids": [
-        "OBS1.attempts_60s"
-      ],
-      "flagged": false,
-      "problems": [],
-      "unsupported": false
-    },
-    {
-      "kind": "key_finding",
-      "claim": "The server sent 0 packets, which is low for benign traffic (between the 5th and 25th percentile).",
-      "evidence_ids": [
-        "OBS1.dst_pkts"
-      ],
-      "flagged": false,
-      "problems": [],
-      "unsupported": false
-    },
-    {
-      "kind": "key_finding",
-      "claim": "The server did not reply, which is 11.9% of benign flows.",
-      "evidence_ids": [
-        "OBS1.no_reply"
-      ],
-      "flagged": false,
-      "problems": [],
-      "unsupported": false
-    },
-    {
-      "kind": "key_finding",
-      "claim": "The predicted class is 'dos' with a score of 0.8482, and the runner-up class is 'probe' with a score of 0.0771.",
+      "claim": "The intrusion detector predicted the class 'dos' with a score of 1.0.",
       "evidence_ids": [
         "DET2"
       ],
@@ -68,9 +28,8 @@
     },
     {
       "kind": "key_finding",
-      "claim": "The feature 'payload_share' (value 0) supports the 'dos' class, and the feature 'attempts_60s' (value 9796) supports the 'dos' class.",
+      "claim": "The feature 'attempts_60s' had a high contribution to the prediction of 'dos', indicating a large number of attempts to the same server within the last 60 seconds.",
       "evidence_ids": [
-        "SHAP3.payload_share",
         "SHAP3.attempts_60s"
       ],
       "flagged": false,
@@ -78,10 +37,40 @@
       "unsupported": false
     },
     {
-      "kind": "security_interpretation",
-      "claim": "UDP flood attacks are characterized by sending a high volume of network traffic to a target, often using stateless protocols like UDP or ICMP.",
+      "kind": "key_finding",
+      "claim": "The feature 'ports_60s' had a high contribution to the prediction of 'dos', indicating a low number of different destination ports among those attempts.",
       "evidence_ids": [
-        "KB4.2"
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'src_bytes_per_pkt' had a moderate contribution to the prediction of 'dos', indicating a low number of bytes per packet sent by the client.",
+      "evidence_ids": [
+        "SHAP3.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'closed_normally' had a moderate contribution to the prediction of 'dos', indicating that the server did not close the connection normally.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'no_reply' had a moderate contribution to the prediction of 'dos', indicating that the server did not reply to the client.",
+      "evidence_ids": [
+        "SHAP3.no_reply"
       ],
       "flagged": false,
       "problems": [],
@@ -89,7 +78,7 @@
     },
     {
       "kind": "security_interpretation",
-      "claim": "Direct Network Floods can use any network protocol, but stateless protocols like UDP or ICMP are commonly used.",
+      "claim": "The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack.",
       "evidence_ids": [
         "KB4.2"
       ],
@@ -99,13 +88,13 @@
     },
     {
       "kind": "model_evidence",
-      "claim": "The SHAP explanation supports the 'dos' class with features such as payload_share, attempts_60s, refused_share_60s, dst_port, and closed_normally.",
+      "claim": "The model's prediction of 'dos' is supported by the high number of attempts to the same server within the last 60 seconds, the low number of different destination ports among those attempts, and the low number of bytes per packet sent by the client. The low number of packets per second is an opposing feature.",
       "evidence_ids": [
-        "SHAP3.payload_share",
         "SHAP3.attempts_60s",
-        "SHAP3.refused_share_60s",
-        "SHAP3.dst_port",
-        "SHAP3.dst_ip_bytes"
+        "SHAP3.ports_60s",
+        "SHAP3.src_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec"
       ],
       "flagged": false,
       "problems": [],

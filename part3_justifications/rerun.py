@@ -31,7 +31,7 @@ def replay(run_dir):
     start = next(t for t in trace if t["event"] == "investigation_start")
     cfg = start["config"]
     record_id = start["record_id"]
-    res = T.Resources(T.detector_of(start["model_id"]))
+    res = T.Resources(*T.detector_of(start["model_id"]))
     out_dir = os.path.join(run_dir, "rerun_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S"))
     os.makedirs(os.path.join(out_dir, "results"), exist_ok=True)
     log = open(os.path.join(out_dir, "replay_trace.jsonl"), "w", encoding="utf-8")
@@ -96,7 +96,7 @@ def replay(run_dir):
 def full(run_dir):
     start = next(json.loads(l) for l in open(os.path.join(run_dir, "trace.jsonl"), encoding="utf-8")
                  if json.loads(l)["event"] == "investigation_start")
-    cfg = {**start["config"], "detector": T.detector_of(start["model_id"]),
+    cfg = {**start["config"], "detector": T.detector_of(start["model_id"])[0],
            "output_dir": "part2_agent/runs"}           # older traces store an absolute folder
     out = Investigation(start["record_id"], cfg, label="reruns").run()
     a, v, f = out["assessment"], out["validation"], out["factcheck"]

@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Investigation | `inv-rec-7906dc-20261216T005735-20a0` |
-| Started | 2026-12-16T00:57:35.655+00:00 |
+| Investigation | `inv-rec-7906dc-20261216T063829-7a70` |
+| Started | 2026-12-16T06:38:29.321+00:00 |
 | Agent model | qwen3:14b (local, Ollama) |
-| Detector | dt-packets-time-v1 |
+| Detector | dt-packets-time-v2 |
 | Status | complete (agent_finished) |
 
 ## Decision
@@ -14,42 +14,41 @@
 |---|---|---|---|---|
 | **attack** | dos | high | high | no |
 
-The network flow record rec-7906dc is classified as a denial-of-service (DoS) attack. The observed features, including a high number of attempts, lack of server response, and use of UDP protocol, align with the characteristics of a UDP flood attack. The trained detector predicted 'dos' with a high score, and the SHAP explanation supports this prediction with features such as payload_share, attempts_60s, refused_share_60s, dst_port, and closed_normally.
+The network flow record rec-7906dc is classified as a denial of service (DoS) attack based on the intrusion detector's prediction and the observed features of the flow. The high number of attempts to the same server within the last 60 seconds, the low number of different destination ports among those attempts, and the low number of bytes per packet sent by the client are consistent with a UDP flood attack.
 
 ## Key findings
 
-- The IP protocol is UDP (value 17), which is typical for UDP flood attacks.
-  - `OBS1.ip_proto` ip_proto = 17 (typical of benign traffic (between the 25th and 75th percentile))
-- The number of attempts in the last 60 seconds is extremely high (9796), which is above the 95th percentile for benign traffic.
-  - `OBS1.attempts_60s` attempts_60s = 9796 (HIGHER than 95% of benign flows (above the 95th percentile))
-- The server sent 0 packets, which is low for benign traffic (between the 5th and 25th percentile).
-  - `OBS1.dst_pkts` dst_pkts = 0 (low for benign traffic (between the 5th and 25th percentile))
-- The server did not reply, which is 11.9% of benign flows.
-  - `OBS1.no_reply` no_reply = 1 (11.9% of benign training flows have the value 1)
-- The predicted class is 'dos' with a score of 0.8482, and the runner-up class is 'probe' with a score of 0.0771.
-  - `DET2` predicted dos, scores {'benign': 0.0748, 'bruteforce': 0.0, 'dos': 0.8482, 'probe': 0.0771}
-- The feature 'payload_share' (value 0) supports the 'dos' class, and the feature 'attempts_60s' (value 9796) supports the 'dos' class.
-  - `SHAP3.payload_share` payload_share = 0: +0.2988 to P(dos) (supports)
-  - `SHAP3.attempts_60s` attempts_60s = 9796: +0.1210 to P(dos) (supports)
+- The intrusion detector predicted the class 'dos' with a score of 1.0.
+  - `DET2` predicted dos, scores {'benign': 0.0, 'bruteforce': 0.0, 'dos': 1.0, 'probe': 0.0}
+- The feature 'attempts_60s' had a high contribution to the prediction of 'dos', indicating a large number of attempts to the same server within the last 60 seconds.
+  - `SHAP3.attempts_60s` attempts_60s = 9796: +0.3017 to P(dos) (supports)
+- The feature 'ports_60s' had a high contribution to the prediction of 'dos', indicating a low number of different destination ports among those attempts.
+  - `SHAP3.ports_60s` ports_60s = 1: +0.2247 to P(dos) (supports)
+- The feature 'src_bytes_per_pkt' had a moderate contribution to the prediction of 'dos', indicating a low number of bytes per packet sent by the client.
+  - `SHAP3.src_bytes_per_pkt` src_bytes_per_pkt = 28: +0.0886 to P(dos) (supports)
+- The feature 'closed_normally' had a moderate contribution to the prediction of 'dos', indicating that the server did not close the connection normally.
+  - `SHAP3.closed_normally` closed_normally = 0: +0.0835 to P(dos) (supports)
+- The feature 'no_reply' had a moderate contribution to the prediction of 'dos', indicating that the server did not reply to the client.
+  - `SHAP3.no_reply` no_reply = 1: +0.0530 to P(dos) (supports)
 
 ## Observed behaviour
 
-The network flow record shows a high number of attempts, lack of server response, and use of UDP protocol, which are typical of a UDP flood attack.
+The observed features of the network flow record indicate a high number of attempts to the same server within the last 60 seconds, a low number of different destination ports among those attempts, and a low number of bytes per packet sent by the client. These features are consistent with a UDP flood attack.
 
 ## Model evidence
 
 Explained class: **dos**; output scale: probability of the target class.
 
-The SHAP explanation supports the 'dos' class with features such as payload_share, attempts_60s, refused_share_60s, dst_port, and closed_normally.
+The model's prediction of 'dos' is supported by the high number of attempts to the same server within the last 60 seconds, the low number of different destination ports among those attempts, and the low number of bytes per packet sent by the client. The low number of packets per second is an opposing feature.
 
 Supporting features:
-- `SHAP3.payload_share` payload_share = 0: +0.2988 to P(dos) (supports)
-- `SHAP3.attempts_60s` attempts_60s = 9796: +0.1210 to P(dos) (supports)
-- `SHAP3.refused_share_60s` refused_share_60s = 0: +0.1168 to P(dos) (supports)
-- `SHAP3.dst_port` dst_port = 80: +0.0840 to P(dos) (supports)
+- `SHAP3.attempts_60s` attempts_60s = 9796: +0.3017 to P(dos) (supports)
+- `SHAP3.ports_60s` ports_60s = 1: +0.2247 to P(dos) (supports)
+- `SHAP3.src_bytes_per_pkt` src_bytes_per_pkt = 28: +0.0886 to P(dos) (supports)
+- `SHAP3.closed_normally` closed_normally = 0: +0.0835 to P(dos) (supports)
 
 Opposing features:
-- `SHAP3.dst_ip_bytes` dst_ip_bytes = 0: -0.2192 to P(dos) (opposes)
+- `SHAP3.pkts_per_sec` pkts_per_sec = 0.3864: -0.0734 to P(dos) (opposes)
 
 *Feature attributions describe the detector's behaviour, not the real-world cause of the traffic.*
 
@@ -59,22 +58,20 @@ Opposing features:
 
 ## Security interpretation
 
-- UDP flood attacks are characterized by sending a high volume of network traffic to a target, often using stateless protocols like UDP or ICMP.
-  - `KB4.2` [mitre-attack#p012] MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)
-- Direct Network Floods can use any network protocol, but stateless protocols like UDP or ICMP are commonly used.
+- The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack.
   - `KB4.2` [mitre-attack#p012] MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)
 
 ## Alternative explanations
 
-- The observed behavior could be a benign UDP traffic if the high number of attempts is due to legitimate traffic, but the lack of server response and the use of UDP protocol align more with a UDP flood attack.
+- The observed behavior could be due to a legitimate UDP traffic pattern, but the high number of attempts to the same server within a short period of time and the low number of different destination ports among those attempts are more consistent with a UDP flood attack.
 
 ## Limitations
 
-- The detector uses dst_port, which may not be reliable if the attack targets a common port like 80. However, the high number of attempts and lack of server response strongly support the 'dos' class.
+- The intrusion detector's prediction is based on the observed features of the network flow record and may not account for all possible factors that could influence the behavior of the network traffic.
 
 ## Recommended response
 
-The network flow record should be blocked or mitigated as it is classified as a denial-of-service (DoS) attack. Further investigation may be required to determine the source of the attack and implement appropriate countermeasures to prevent future attacks of this nature.
+The network flow record rec-7906dc is classified as a denial of service (DoS) attack and should be blocked or mitigated to prevent further damage to the network and its services. The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack that involves sending a high volume of network traffic to a target. The high number of attempts to the same服务器
 
 ## Sources cited
 
@@ -84,12 +81,12 @@ The network flow record should be blocked or mitigated as it is classified as a 
 
 | Call | Tool | Purpose | Arguments | Status | ms | Evidence IDs |
 |---|---|---|---|---|---|---|
-| C1 | inspect_traffic | Understand the observed features of the network flow record to determine if it aligns with benign or malicious behavior. | `{"record_id": "rec-7906dc"}` | ok | 1 | 35 |
+| C1 | inspect_traffic | Understand the observed features of the network flow record and compare them with benign reference percentiles to identify any anomalies. | `{"record_id": "rec-7906dc"}` | ok | 1 | 35 |
 | C2 | run_detector | Determine the predicted class of the network flow record using the trained intrusion detector. | `{"record_id": "rec-7906dc"}` | ok | 3 | 1 |
-| C3 | explain_prediction | Understand which features contributed to the detector's prediction of 'dos' for the network flow record. | `{"record_id": "rec-7906dc", "target_class": "dos", "top_k": 6}` | ok | 3 | 7 |
-| C4 | retrieve_knowledge | Find information about UDP flood attacks and whether the observed behavior aligns with such an attack. | `{"query": "UDP flood attack characteristics"}` | ok | 20 | 3 |
+| C3 | explain_prediction | Understand which features contributed to the detector's prediction of 'dos' for the network flow record. | `{"record_id": "rec-7906dc", "target_class": "dos"}` | ok | 2 | 7 |
+| C4 | retrieve_knowledge | Find information about the behavior of a UDP flood attack and how it relates to the observed network flow record. | `{"query": "UDP flood attack characteristics"}` | ok | 0 | 3 |
 
-LLM calls: 6, tool calls: 4, tokens in/out: 31517/1932, wall-clock: 59.41 s
+LLM calls: 6, tool calls: 4, tokens in/out: 30887/1403, wall-clock: 44.85 s
 
 ## Validation
 
@@ -101,5 +98,5 @@ LLM calls: 6, tool calls: 4, tokens in/out: 31517/1932, wall-clock: 59.41 s
 
 ## Automatic fact check
 
-- Claims checked: 9; flagged as unsupported: **0**; citation mismatches (true value, imprecise citation): 0
+- Claims checked: 8; flagged as unsupported: **0**; citation mismatches (true value, imprecise citation): 0
 - Whether each cited passage supports its claim is checked in the manual audit.

@@ -1,5 +1,5 @@
 {
-  "run_dir": "full_pipeline/part3_justifications/sample",
+  "run_dir": "part3_justifications/sample",
   "record_id": "rec-7906dc",
   "replayed_calls": 4,
   "identical_results": 4,
@@ -21,8 +21,8 @@
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 1.2,
-      "original_ms": 0.7
+      "replay_ms": 0.8,
+      "original_ms": 0.6
     },
     {
       "call_id": "C2",
@@ -34,23 +34,22 @@
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 10.5,
-      "original_ms": 2.8
+      "replay_ms": 10.9,
+      "original_ms": 2.6
     },
     {
       "call_id": "C3",
       "tool": "explain_prediction",
       "arguments": {
         "record_id": "rec-7906dc",
-        "target_class": "dos",
-        "top_k": 6
+        "target_class": "dos"
       },
       "original_status": "ok",
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 1329.7,
-      "original_ms": 2.6
+      "replay_ms": 612.8,
+      "original_ms": 2.5
     },
     {
       "call_id": "C4",
@@ -62,8 +61,8 @@
       "replay_status": "ok",
       "identical_result": true,
       "note": "",
-      "replay_ms": 21.5,
-      "original_ms": 19.6
+      "replay_ms": 20.2,
+      "original_ms": 0.5
     }
   ]
 }

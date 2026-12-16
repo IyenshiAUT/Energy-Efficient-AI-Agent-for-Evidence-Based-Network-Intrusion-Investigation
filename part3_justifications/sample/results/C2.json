@@ -3,16 +3,16 @@
     {
       "evidence_id": "DET2",
       "record_id": "rec-7906dc",
-      "model_id": "dt-packets-time-v1",
+      "model_id": "dt-packets-time-v2",
       "algorithm": "DecisionTreeClassifier",
       "predicted_class": "dos",
       "class_scores": {
-        "benign": 0.0748,
+        "benign": 0.0,
         "bruteforce": 0.0,
-        "dos": 0.8482,
-        "probe": 0.0771
+        "dos": 1.0,
+        "probe": 0.0
       },
-      "runner_up_class": "probe",
+      "runner_up_class": "benign",
       "note": "class scores are leaf-node class fractions of the decision tree, not calibrated probabilities"
     }
   ]

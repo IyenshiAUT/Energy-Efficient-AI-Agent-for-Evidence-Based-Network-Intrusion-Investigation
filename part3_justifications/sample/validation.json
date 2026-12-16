@@ -1,5 +1,5 @@
 {
-  "run_dir": "inv-rec-7906dc-20261216T005735-20a0",
+  "run_dir": "inv-rec-7906dc-20261216T063829-7a70",
   "required_tools_completed": {
     "inspect_traffic": true,
     "run_detector": true,
@@ -11,7 +11,7 @@
   "failed_tool_calls": 0,
   "cached_tool_calls": [],
   "result_file_problems": [],
-  "cited_evidence_ids": 14,
+  "cited_evidence_ids": 12,
   "unresolved_evidence_ids": [],
   "cited_passages": [
     "mitre-attack#p012"

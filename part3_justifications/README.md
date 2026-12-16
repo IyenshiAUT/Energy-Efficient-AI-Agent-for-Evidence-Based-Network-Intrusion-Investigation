@@ -64,7 +64,7 @@ Required tools executed in replay: all True
 Identical results: 6/6
 ```
 
-All 90 test investigations of Part 4 were replayed: 479 of 479 tool calls gave identical results.
+All 166 investigations of Part 4 were replayed, including the tool-failure runs: 907 of 907 recorded calls gave identical results.
 
 ### Validation ([validate.py](../part2_agent/agent/validate.py))
 
@@ -120,13 +120,15 @@ Each run produces:
 [sample/](sample/) holds one complete investigation of the test case `rec-7906dc` (a UDP flood; the label was not visible to the agent): `report.md`, `assessment.json`, `trace.jsonl`, `results/`, `validation.json`, `factcheck.json`, `messages.json` and the replay output.
 
 - **Outcome:** attack / dos, which is correct, after four tool calls.
-- **Checks:** all cited IDs resolve, the fact check flagged 0 of 9 claims, and the replay reproduced 4 of 4 tool results.
+- **Checks:** all cited IDs resolve, the fact check flagged 0 of 8 claims, and the replay reproduced 4 of 4 tool results.
 - **Why this case:** it is the first case of the list, so it was not picked for its result.
 
 Flaws in this report, found by reading it:
-- It reports no conflicting evidence, although `dst_ip_bytes` clearly opposed the prediction (-0.2192).
-- It does not consider a UDP port scan as an alternative, which would also give many unanswered UDP flows.
-- It recommends blocking and no human review, based on a single flow record.
+- It lists no conflicting evidence, although its own model evidence names one opposing feature: the low packet rate (`pkts_per_sec`, -0.0734).
+- It says the connection was "not closed normally". The value is right, but UDP has no connection to close.
+- It does not consider a UDP port scan, which also gives many unanswered UDP flows. The single target port speaks against it, but the report does not say so.
+- It recommends blocking without human review, based on one flow record.
+- The recommended response reaches its length limit and stops in the middle of a sentence, with a Chinese word at the end.
 
 Replay the sample:
 

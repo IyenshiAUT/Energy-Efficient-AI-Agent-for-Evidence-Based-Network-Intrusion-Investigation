@@ -9,29 +9,11 @@
       "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
       "output_scale": "probability of the target class",
       "base_value": 0.25,
-      "target_score": 0.8482,
-      "sum_check": 0.8482,
-      "other_features_total": 0.1281,
-      "dst_port_share_of_support": 0.103,
+      "target_score": 1.0,
+      "sum_check": 1.0,
+      "other_features_total": 0.0719,
+      "dst_port_share_of_support": 0.047,
       "shortcut_warning": null
-    },
-    {
-      "evidence_id": "SHAP3.payload_share",
-      "record_id": "rec-7906dc",
-      "target_class": "dos",
-      "feature": "payload_share",
-      "value": 0,
-      "contribution": 0.2988,
-      "direction": "supports"
-    },
-    {
-      "evidence_id": "SHAP3.dst_ip_bytes",
-      "record_id": "rec-7906dc",
-      "target_class": "dos",
-      "feature": "dst_ip_bytes",
-      "value": 0,
-      "contribution": -0.2192,
-      "direction": "opposes"
     },
     {
       "evidence_id": "SHAP3.attempts_60s",
@@ -39,25 +21,25 @@
       "target_class": "dos",
       "feature": "attempts_60s",
       "value": 9796,
-      "contribution": 0.121,
+      "contribution": 0.3017,
       "direction": "supports"
     },
     {
-      "evidence_id": "SHAP3.refused_share_60s",
+      "evidence_id": "SHAP3.ports_60s",
       "record_id": "rec-7906dc",
       "target_class": "dos",
-      "feature": "refused_share_60s",
-      "value": 0,
-      "contribution": 0.1168,
+      "feature": "ports_60s",
+      "value": 1,
+      "contribution": 0.2247,
       "direction": "supports"
     },
     {
-      "evidence_id": "SHAP3.dst_port",
+      "evidence_id": "SHAP3.src_bytes_per_pkt",
       "record_id": "rec-7906dc",
       "target_class": "dos",
-      "feature": "dst_port",
-      "value": 80,
-      "contribution": 0.084,
+      "feature": "src_bytes_per_pkt",
+      "value": 28,
+      "contribution": 0.0886,
       "direction": "supports"
     },
     {
@@ -66,7 +48,25 @@
       "target_class": "dos",
       "feature": "closed_normally",
       "value": 0,
-      "contribution": 0.0687,
+      "contribution": 0.0835,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.pkts_per_sec",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "pkts_per_sec",
+      "value": 0.3864,
+      "contribution": -0.0734,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.no_reply",
+      "record_id": "rec-7906dc",
+      "target_class": "dos",
+      "feature": "no_reply",
+      "value": 1,
+      "contribution": 0.053,
       "direction": "supports"
     }
   ]
