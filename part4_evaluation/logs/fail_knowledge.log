@@ -1,9 +1,0 @@
-1/8 rec-7906dc insufficient_evidence/dos valid=False 45.46s
-2/8 rec-8a415a insufficient_evidence/dos valid=False 41.4s
-3/8 rec-cc4e38 insufficient_evidence/bruteforce valid=False 39.07s
-4/8 rec-bb328b insufficient_evidence/none valid=False 54.24s
-5/8 rec-7ead25 insufficient_evidence/none valid=False 53.22s
-6/8 rec-1b10bc insufficient_evidence/none valid=False 52.1s
-7/8 rec-42f51c insufficient_evidence/none valid=False 59.64s
-8/8 rec-f8ff00 insufficient_evidence/bruteforce valid=False 42.93s
-summary: C:\Users\BLACKBOX\Desktop\Research Data\Iyenshi\New\Energy-Efficient-AI-Agent-for-Evidence-Based-Network-Intrusion-Investigation\part2_agent/runs\fail_knowledge\summary.csv
