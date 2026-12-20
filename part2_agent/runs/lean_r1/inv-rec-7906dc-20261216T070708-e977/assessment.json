@@ -1,0 +1,89 @@
+{
+  "case_id": "rec-7906dc",
+  "investigation_id": "inv-rec-7906dc-20261216T070708-e977",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-7906dc is flagged as a denial-of-service (DoS) attack based on the evidence from the inspection of traffic features, the detector's prediction, and the SHAP explanation. The traffic features indicate a high number of attempts to the same server within a short time frame, and the server did not respond to the client's packets, which is consistent with a DoS attack. The detector predicted the class as 'dos' with a score of 1.0, and the SHAP explanation highlights features such as 'attempts_60s' and 'ports_60s' as significant contributors to the prediction. The traffic",
+  "key_findings": [
+    {
+      "finding": "The number of attempts to the same server within the last 60 seconds is higher than 95% of benign flows (OBS1.attempts_60s).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports among those flows in the last 60 seconds is typical of benign traffic (OBS1.ports_60s).",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The server did not respond to the client's packets (OBS1.no_reply).",
+      "evidence_ids": [
+        "OBS1.no_reply"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'dos' with a score of 1.0 (DET2).",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation highlights features such as 'attempts_60s' and 'ports_60s' as significant contributors to the prediction of 'dos' (SHAP3.attempts_60s, SHAP3.ports_60s).",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The traffic is consistent with a TCP SYN flood attack, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup (KB4.1).",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-7906dc shows a high number of attempts to the same server within a short time frame, and the server did not respond to the client's packets. The traffic is consistent with a denial-of-service (DoS) attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.src_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.no_reply"
+    ],
+    "summary": "The SHAP explanation highlights features such as 'attempts_60s' and 'ports_60s' as significant contributors to the prediction of 'dos'."
+  },
+  "conflicting_evidence": [
+    "The traffic is consistent with a normal establishment and termination of a connection (KB5.1)."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The traffic is consistent with a TCP SYN flood attack, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be consistent with a normal establishment and termination of a connection (KB5.1)."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the features of the network flow record, and it may not account for all possible scenarios."
+  ],
+  "recommended_response": "The network flow record rec-7906dc is flagged as a denial-of-service (DoS) attack, and it is recommended to investigate further to confirm the attack and take appropriate measures to mitigate it. The traffic is consistent with a TCP SYN flood attack, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup. The",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

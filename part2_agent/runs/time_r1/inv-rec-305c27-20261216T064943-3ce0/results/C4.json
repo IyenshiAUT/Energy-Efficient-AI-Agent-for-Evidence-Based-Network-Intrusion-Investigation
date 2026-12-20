@@ -1,0 +1,36 @@
+{
+  "query": "Benign traffic characteristics in network flows",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "rfc4732#p102",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "4.4.2.2.  Establish a Monitoring Framework",
+      "bm25_score": 9.94,
+      "text": "4.4.2.2. Establish a Monitoring Framework Network operators are strongly encouraged to establish a monitoring framework to detect and log abnormal network activity. One cannot defend against an attack that one doesn't detect or understand. Such monitoring tools can be used to set a baseline of \"normal\" traffic, and can be used to detect aberrant flows and determine the type and source of the aberrant flows. This is extremely helpful when responding to distributed DoS attacks or a flash crowd, and should be in place prior to the event."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "cisa-dos#p006",
+      "source_title": "Understanding Denial-of-Service Attacks",
+      "publisher": "CISA (US Cybersecurity and Infrastructure Security Agency)",
+      "url": "https://www.cisa.gov/news-events/news/understanding-denial-service-attacks",
+      "section": "",
+      "bm25_score": 9.3,
+      "text": "Enroll in a DoS protection service that detects abnormal traffic flows and redirects traffic away from your network. The DoS traffic is filtered out, and clean traffic is passed on to your network. Create a disaster recovery plan to ensure successful and efficient communication, mitigation, and recovery in the event of an attack. It is also important to take steps to strengthen the security posture of all of your internet-connected devices in order to prevent them from being compromised. Install and maintain antivirus software. Install a firewall and configure it to restrict traffic coming into and leaving your computer (see Understanding Firewalls for Home and Small Office Use ). Evaluate security settings and follow good security practices in order to minimalize the access other people have to your information, as well as manage unwanted traffic (see Good Security Habits ). How do you know if an attack is happening?."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "rfc4732#p101",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "4.4.2.1.  Eliminate Bad Traffic Early",
+      "bm25_score": 8.09,
+      "text": "4.4.2.1. Eliminate Bad Traffic Early Many DoS attacks are generic bandwidth consumption attacks that operate by clogging the link that connects the victim server to the Internet. Filtering these attacks at the server does no good because the traffic has already traversed the link that is the scarce resource. Such flows need to be filtered at some point closer to the attacker. Where possible, operators should filter out obviously bad traffic. In particular, they should perform ingress filtering [7]."
+    }
+  ]
+}

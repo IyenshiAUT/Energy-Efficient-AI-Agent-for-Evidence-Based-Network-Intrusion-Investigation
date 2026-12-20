@@ -1,0 +1,99 @@
+{
+  "case_id": "rec-42f51c",
+  "investigation_id": "inv-rec-42f51c-20261216T074309-02df",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-42f51c was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP contributions, it was determined to be benign. The observed behavior aligns with typical benign traffic patterns, and there is no evidence of a denial-of-service, probe, or brute force attack.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are mostly typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_bytes",
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the flow as 'benign' with a class score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class indicates that features such as 'refused_share_60s', 'ports_60s', and 'closed_normally' supported the prediction, while 'attempts_60s' opposed it.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'bruteforce' class indicates that features such as 'dst_port' and 'closed_normally' opposed the prediction, while 'pkts_per_sec' also opposed it.",
+      "evidence_ids": [
+        "SHAP4.dst_port",
+        "SHAP4.closed_normally",
+        "SHAP4.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about brute force attacks does not align with the observed behavior, as the flow does not exhibit patterns typical of brute force attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about denial-of-service attacks does not align with the observed behavior, as the flow does not exhibit patterns typical of denial-of-service attacks.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record has a duration of 0 seconds, which is lower than 95% of benign flows. The client sent 1 packet, and the server sent 0 packets. The flow used UDP (port 19405), which is higher than 95% of benign flows. The flow had a high number of attempts (36137) and different ports (17405) in the 60 seconds before this flow, which is higher than 95% of benign flows.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class indicates that features such as 'refused_share_60s', 'ports_60s', and 'closed_normally' supported the prediction, while 'attempts_60s' opposed it."
+  },
+  "conflicting_evidence": [
+    "The high number of attempts and different ports in the 60 seconds before this flow could be indicative of a denial-of-service attack, but the flow does not exhibit patterns typical of denial-of-service attacks."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is typical of benign traffic.",
+      "evidence_ids": [
+        "KB8.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts and different ports in the 60 seconds before this flow could be indicative of a denial-of-service attack, but the flow does not exhibit patterns typical of denial-of-service attacks."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible attack patterns."
+  ],
+  "recommended_response": "No action is required as the network flow record is determined to be benign. Continue monitoring for any unusual activity and ensure that the network is protected against potential threats.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

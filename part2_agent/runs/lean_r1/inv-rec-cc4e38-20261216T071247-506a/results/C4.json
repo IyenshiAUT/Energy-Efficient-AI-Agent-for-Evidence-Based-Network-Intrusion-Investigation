@@ -1,0 +1,36 @@
+{
+  "query": "brute force attack behavior and network flow characteristics",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "owasp-bruteforce#p001",
+      "source_title": "OWASP: Brute Force Attack",
+      "publisher": "OWASP Foundation",
+      "url": "https://owasp.org/www-community/attacks/Brute_force_attack",
+      "section": "",
+      "bm25_score": 15.63,
+      "text": "Brute Force Attack. Related Security Activities. How to Test for Brute Force Vulnerabilities. See the OWASP Testing Guide article on how to Test for Brute Force Vulnerabilities. Description. A brute force attack can manifest itself in many different ways, but primarily consists in an attacker configuring predetermined values, making requests to a server using those values, and then analyzing the response. For the sake of efficiency, an attacker may use a dictionary attack (with or without mutations) or a traditional brute-force attack (with given classes of characters e.g.: alphanumeric, special, case (in)sensitive). Considering a given method, number of tries, efficiency of the system which conducts the attack, and estimated efficiency of the system which is attacked the attacker is able to calculate approximately how long it will take to submit all chosen predetermined values. Risk Factors. Examples."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "owasp-bruteforce#p005",
+      "source_title": "OWASP: Brute Force Attack",
+      "publisher": "OWASP Foundation",
+      "url": "https://owasp.org/www-community/attacks/Brute_force_attack",
+      "section": "",
+      "bm25_score": 12.67,
+      "text": "One of the main issues with tools like dirb/dirbuster consist in the analysis of server responses. With more advanced server configuration (e.g. with mod_rewrite) automatic tools are sometimes unable to determine “File not found” errors due to the server response being an HTTP response code 200 but the page itself indicates “File not found”. This can lead to false positives if the brute force tool is only relying on HTTP response codes. Burp Suite , can be used to parse specific parts of the page returned, looking for certain strings in an effort to reduce false positives. Example 2. In regards to authentication, when no password policy is in place an attacker can use lists of common username and passwords to brute force a username or password field until successful authentication. Defensive Tools. Php-Brute-Force-Attack Detector"
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "mitre-attack#p003",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1110",
+      "section": "T1110 Brute Force",
+      "bm25_score": 12.54,
+      "text": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained. Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism. Brute forcing passwords can take place via interaction with a service that will check the validity of those credentials or offline against previously acquired credential data, such as password hashes. Brute forcing credentials may take place at various points during a breach. For example, adversaries may attempt to brute force access to Valid Accounts within a victim environment leveraging knowledge gathered from other post-compromise behaviors such as OS Credential Dumping, Account Discovery, or Password Policy Discovery. Adversaries may also combine brute forcing activity with behaviors such as External Remote Services as part of Initial Access."
+    }
+  ]
+}

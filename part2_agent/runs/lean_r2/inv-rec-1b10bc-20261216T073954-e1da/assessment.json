@@ -1,0 +1,104 @@
+{
+  "case_id": "rec-1b10bc",
+  "investigation_id": "inv-rec-1b10bc-20261216T073954-e1da",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-1b10bc was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP explanations, it is determined to be benign. The observed features align with typical benign traffic, and the detector's prediction of 'benign' is strongly supported by the SHAP contributions. There is no evidence of an attack.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'benign' with a high score of 0.9999.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class shows that features like 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'ports_60s', 'attempts_60s', and 'closed_normally' supported the prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'probe' class shows that features like 'ports_60s', 'refused_share_60s', and 'burst' opposed the prediction, while 'closed_normally' and 'src_pkts' supported it.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.closed_normally",
+        "SHAP4.src_pkts"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about 'probe' class does not indicate that the network flow record is a port scan or reconnaissance activity.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about 'benign' class indicates that the network flow record is consistent with normal establishment and termination of a connection.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record has typical values for all observed features, including 'ip_proto', 'duration', 'src_pkts', 'dst_pkts', 'src_bytes', 'dst_bytes', 'pkts_per_sec', 'src_bytes_per_pkt', 'dst_bytes_per_pkt', 'src_pkt_share', 'src_byte_share', 'payload_share', 'no_reply', 'accepted', 'refused', 'closed_normally', 'dst_port', 'attempts_1s', 'ports_1s', 'same_port_share_1s', 'attempts_10s', 'ports_10s', 'same_port_share_10s', 'refused_share_10s', 'attempts_60s', 'ports_60s', 'same_port_share_60s', 'refused_share_60s', 'since_prev', and 'burst'.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.closed_normally"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class shows that features like 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'ports_60s', 'attempts_60s', and 'closed_normally' supported the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The network flow record is consistent with normal establishment and termination of a connection.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    },
+    {
+      "claim": "The retrieved knowledge about 'probe' class does not indicate that the network flow record is a port scan or reconnaissance activity.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The network flow record could be a normal connection establishment and termination, as indicated by the observed features and the retrieved knowledge about 'benign' class."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible attack scenarios."
+  ],
+  "recommended_response": "No action is required as the network flow record is determined to be benign based on the observed features, the detector's prediction, and the SHAP explanations. The retrieved knowledge about 'benign' class also supports this conclusion. The network flow record is consistent with normal establishment and termination of a connection, and there is no evidence of an attack.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

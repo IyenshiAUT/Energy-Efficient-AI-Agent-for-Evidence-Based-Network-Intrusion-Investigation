@@ -1,6 +1,6 @@
-# Part 2: Tool-Using Agent
+# Investigation agent
 
-A locally run, open-weight LLM agent that investigates one network-flow alert by choosing and calling four tools, then returns a structured assessment that cites the evidence it obtained.
+The agent receives one alert, a flow record ID, and investigates it the way an analyst would: it looks at the traffic, asks the detector, asks why the detector decided as it did, and looks up how the suspected attack works. An open language model running locally decides which of four tools to call and when to stop; a small harness executes the calls, records them and enforces limits. The result is a structured assessment in which every finding cites the evidence it rests on.
 
 **Walkthrough:** [03_agent_walkthrough.ipynb](03_agent_walkthrough.ipynb) follows one alert through the four tools and the final assessment. It runs without a GPU.
 
@@ -17,7 +17,8 @@ python part2_agent/run_batch.py val-a9ccb6 val-d48e72 --label demo       # sever
 
 Record IDs starting with `rec-` are **test** records (held out for the Part 4 evaluation). IDs starting with `val-` come from training and validation recordings and are used only for development.
 
-Each run writes a folder `part2_agent/runs/<label>/<investigation_id>/`:
+Each run writes a folder `part2_agent/runs/<label>/<investigation_id>/`. The runs behind the reported results are kept in [runs/](runs/README.md).
+
 
 | File | Contents |
 |---|---|
@@ -29,7 +30,7 @@ Each run writes a folder `part2_agent/runs/<label>/<investigation_id>/`:
 | `factcheck.json` | Automatic factual-support check of every claim (see Part 3) |
 | `messages.json` | The full conversation with the model, for audit |
 
-## Investigation objective
+## What the agent is asked to do
 
 Given one alert (a flow record ID), decide **attack**, **benign** or **insufficient_evidence**, name the suspected class (dos, probe, bruteforce) when supported, and justify the decision with observations, model explanations and security knowledge that were actually returned by tools in this investigation.
 
@@ -143,7 +144,7 @@ The agent uses the current detector, fitted on training data only. The detector 
 | `nist-800-61r3` | SP 800-61r3: Incident Response Recommendations (2025) | NIST | 94 |
 | `shap-2017` | Lundberg & Lee (2017), A Unified Approach to Interpreting Model Predictions | NeurIPS | 33 |
 
-## Development notes
+## How the agent was developed
 
 The harness was developed in [Version 1](../archive/version1_csv/part2_agent/README.md). For this data only the prompt sentences about the data and the detector's weaknesses changed. They were checked on 21 training and validation cases (21 of 21 correct and valid) and then frozen. One sentence was corrected later, before the final runs: SYN and ACK floods in the training part target port 123 only.
 
@@ -159,13 +160,4 @@ Issues found during development in Version 1 and how they were fixed:
 | The same search repeated up to 10 times | Identical calls return the cached result (marked with its origin) and count against the budget |
 | GPU out of memory during the final call (other applications using the GPU) | LLM calls retried once; context window reduced to 12,288 tokens |
 
-**When the evidence conflicts:** in test case `rec-785002` (an ACK flood) the detector predicted `benign` with a score of 0.79. The agent noticed the 12,606 reset packets, also asked for an explanation of the class `dos`, searched for two attack mechanisms, and decided `insufficient_evidence` with human review. In other cases it repeats the detector's mistake, such as two UDP scans called benign, so this behaviour is not reliable.
-
-## Checklist
-- [x] Investigation objective, tool descriptions, architecture, input/output schemas, structured final assessment
-- [x] Agent chooses tool order, arguments and follow-up calls
-- [x] A case where conflicting evidence leads to an additional call or an insufficient-evidence decision
-- [x] Limits on tool calls, tokens and duration; behaviour for tool failures, invalid inputs and exhausted budgets
-- [x] Four working tools with evidence IDs
-- [x] Open-weight local models with documented licences, versions, parameters, quantisation, prompts, settings and hardware
-- [x] Local knowledge collection with documented sources and retrieval method
+**When the evidence conflicts.** in test case `rec-785002` (an ACK flood) the detector predicted `benign` with a score of 0.79. The agent noticed the 12,606 reset packets, also asked for an explanation of the class `dos`, searched for two attack mechanisms, and decided `insufficient_evidence` with human review. In other cases it repeats the detector's mistake, such as two UDP scans called benign, so this behaviour is not reliable.

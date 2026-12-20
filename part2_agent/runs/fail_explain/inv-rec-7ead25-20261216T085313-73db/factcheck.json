@@ -1,0 +1,113 @@
+{
+  "run_dir": "inv-rec-7ead25-20261216T085313-73db",
+  "claims_checked": 9,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1111,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 1
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The duration of the flow is 0 seconds, which is LOWER than 95% of benign flows (below the 5th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port is 11336, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts from the same client to the same server in the 1 second before this flow is 494, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts from the same client to the same server in the 10 seconds before this flow is 8717, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_10s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts from the same client to the same server in the 60 seconds before this flow is 48587, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "UDP flood attacks can be used to cause a denial of service (DoS) by sending a high-volume of network traffic to a target.",
+      "evidence_ids": [
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "ACK floods can be used to exhaust the resources of a server by sending a flood of ACK packets that do not correspond to any existing TCP connections.",
+      "evidence_ids": [
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Service exhaustion floods can be used to overwhelm a web server by sending a large number of HTTP requests.",
+      "evidence_ids": [
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model predicted 'benign' with a class score of 1.0, but the explanation tool was unavailable, so the features that contributed to this prediction could not be identified.",
+      "evidence_ids": [],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "uncited",
+          "detail": "no evidence ID"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

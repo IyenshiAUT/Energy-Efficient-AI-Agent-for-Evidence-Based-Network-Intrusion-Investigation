@@ -1,0 +1,85 @@
+{
+  "case_id": "rec-db1466",
+  "investigation_id": "inv-rec-db1466-20261216T065958-36d3",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-db1466 is classified as a probe attack based on the high number of packets per second, the high number of different destination ports scanned in the last 60 seconds, and the detector's prediction of 'probe'. These features are consistent with a port scan, which is a common probe behavior.",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high number of packets per second (2000), which is significantly higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port (28483) is much higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports in the last 60 seconds (65447) is extremely high.",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP values indicate that the feature 'ports_60s' (65447) and 'closed_normally' (0) significantly support the prediction of a probe attack.",
+      "evidence_ids": [
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that a probe attack involves scanning multiple ports and receiving responses such as RST packets or no response.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of packets per second (2000), which is significantly higher than 95% of benign flows. The destination port (28483) is much higher than 95% of benign flows. The number of different destination ports in the last 60 seconds (65447) is extremely high.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.src_pkts",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port",
+      "SHAP3.burst"
+    ],
+    "summary": "The SHAP values indicate that the feature 'ports_60s' (65447) and 'closed_normally' (0) significantly support the prediction of a probe attack."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "A probe attack involves scanning multiple ports and receiving responses such as RST packets or no response.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Investigate further to confirm the nature of the probe attack and take appropriate measures to mitigate potential threats, such as blocking the source IP or implementing additional network monitoring and filtering rules to prevent further scanning activities.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

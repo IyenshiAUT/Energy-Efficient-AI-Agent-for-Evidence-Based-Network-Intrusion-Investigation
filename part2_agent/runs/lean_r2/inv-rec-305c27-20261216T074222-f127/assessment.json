@@ -1,0 +1,107 @@
+{
+  "case_id": "rec-305c27",
+  "investigation_id": "inv-rec-305c27-20261216T074222-f127",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-305c27 was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP explanations, it is determined to be benign. The traffic does not exhibit any signs of scanning, brute force, or denial-of-service attacks.",
+  "key_findings": [
+    {
+      "finding": "The IP protocol used is ICMP (value 1), which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration of the flow is typical of benign traffic (between the 25th and 75th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by both the client and the server is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'benign' with a high score of 0.9999, and the runner-up class was 'probe' with a score of 0.0001.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class shows that features like 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', 'ports_60s', and 'ip_proto' supported the prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'probe' class shows that features like 'ports_60s', 'refused_share_60s', and 'pkts_per_sec' opposed the prediction, while 'closed_normally' and 'src_pkts' supported it.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.pkts_per_sec",
+        "SHAP4.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The traffic is characterized by a low IP protocol number (ICMP), a typical duration, and a high number of packets sent by both the client and the server. The flow does not exhibit any signs of scanning or brute force attacks.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.refused_share_60s",
+      "SHAP3.attempts_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.ports_60s",
+      "SHAP3.ip_proto",
+      "SHAP3.same_port_share_60s",
+      "SHAP3.since_prev"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class shows that features like 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', 'ports_60s', and 'ip_proto' supported the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The traffic is not a probe attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "claim": "The traffic is not a brute force attack.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be a normal ICMP-based communication, such as a ping or a network diagnostic tool.",
+    "The traffic could be a legitimate network management or monitoring activity."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible attack vectors.",
+    "The SHAP explanation provides feature attribution but does not directly indicate the real-world cause of the traffic."
+  ],
+  "recommended_response": "No action is required as the traffic is determined to be benign. Continue monitoring the network for any unusual activity and ensure that all security tools are up to date and configured correctly to detect potential threats.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

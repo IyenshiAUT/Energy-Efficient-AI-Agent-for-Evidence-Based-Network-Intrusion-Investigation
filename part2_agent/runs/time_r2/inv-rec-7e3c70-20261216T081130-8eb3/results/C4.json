@@ -1,0 +1,36 @@
+{
+  "query": "UDP flood attack behavior and benign traffic characteristics",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "mitre-attack#p012",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1498/001",
+      "section": "T1498.001 Direct Network Flood",
+      "bm25_score": 11.07,
+      "text": "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. Direct Network Floods are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "mitre-attack#p013",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1498/001",
+      "section": "T1498.001 Direct Network Flood",
+      "bm25_score": 9.66,
+      "text": "Botnets are commonly used to conduct network flooding attacks against networks and services. Large botnets can generate a significant amount of traffic from systems spread across the global Internet. Adversaries may have the resources to build out and control their own botnet infrastructure or may rent time on an existing botnet to conduct an attack. In some of the worst cases for distributed DoS (DDoS), so many systems are used to generate the flood that each one only needs to send out a small amount of traffic to produce enough volume to saturate the target network. In such circumstances, distinguishing DDoS traffic from legitimate clients becomes exceedingly difficult. Botnets have been used in some of the most high-profile DDoS flooding attacks, such as the 2012 series of incidents that targeted major US banks."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nmap-scan#p020",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 9.02,
+      "text": "SCTP is a relatively new alternative to the TCP and UDP protocols, combining most characteristics of TCP and UDP, and also adding new features like multi-homing and multi-streaming. It is mostly being used for SS7/SIGTRAN related services but has the potential to be used for other applications as well. SCTP INIT scan is the SCTP equivalent of a TCP SYN scan. It can be performed quickly, scanning thousands of ports per second on a fast network not hampered by restrictive firewalls. Like SYN scan, INIT scan is relatively unobtrusive and stealthy, since it never completes SCTP associations. It also allows clear, reliable differentiation between the open , closed , and filtered states."
+    }
+  ]
+}

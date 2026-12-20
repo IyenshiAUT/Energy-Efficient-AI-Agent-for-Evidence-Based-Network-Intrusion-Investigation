@@ -1,0 +1,78 @@
+{
+  "case_id": "rec-947cb3",
+  "investigation_id": "inv-rec-947cb3-20261216T082914-fa67",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-947cb3 is classified as a probe attack, specifically a UDP port scan. The observed behavior aligns with the characteristics of a probe attack, as supported by the intrusion detector and the retrieved knowledge.",
+  "key_findings": [
+    {
+      "finding": "The flow uses UDP (ip_proto = 17), has a high duration (35.92 seconds), and the client sent 14 packets with 392 bytes, while the server sent no packets or bytes.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.src_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a score of 0.7607, with 'benign' as the runner-up class with a score of 0.2393.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP analysis showed that features such as low packet rate (pkts_per_sec), low bytes per packet (src_bytes_per_pkt), and no reply from the server (no_reply) supported the 'probe' class.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.src_bytes_per_pkt",
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that UDP traffic with no reply from the server is consistent with a UDP port scan, which is a form of probing behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow uses UDP (ip_proto = 17), has a high duration (35.92 seconds), and the client sent 14 packets with 392 bytes, while the server sent no packets or bytes. The flow has no reply from the server (no_reply = 1), and the destination port is 80, which is below the 25th percentile of benign traffic.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.src_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.src_byte_share"
+    ],
+    "summary": "The SHAP analysis showed that features such as low packet rate (pkts_per_sec), low bytes per packet (src_bytes_per_pkt), and no reply from the server (no_reply) supported the 'probe' class. However, features like high src_ip_bytes and high src_byte_share opposed the 'probe' class."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "UDP traffic with no reply from the server is consistent with a UDP port scan, which is a form of probing behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign UDP connection that was cut short, but the lack of server response and the high duration make this less likely."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may not be reliable for UDP traffic. However, the SHAP analysis and retrieved knowledge support the 'probe' class."
+  ],
+  "recommended_response": "Monitor the source IP for further suspicious activity and consider blocking the source if it is determined to be malicious. Further investigation may be required to confirm the nature of the traffic and ensure that it is not a false positive.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

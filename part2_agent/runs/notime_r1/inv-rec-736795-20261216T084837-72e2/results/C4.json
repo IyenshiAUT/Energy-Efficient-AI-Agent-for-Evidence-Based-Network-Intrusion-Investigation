@@ -1,0 +1,36 @@
+{
+  "query": "TCP SYN port scan RST closed port",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "nmap-scan#p022",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 20.13,
+      "text": "These three scan types (even more are possible with the --scanflags option described in the next section) exploit a subtle loophole in the TCP RFC to differentiate between open and closed ports. Page 65 of RFC 793 says that “ if the [destination] port state is CLOSED .... an incoming segment not containing a RST causes a RST to be sent in response. ” Then the next page discusses packets sent to open ports without the SYN, RST, or ACK bits set, stating that: “ you are unlikely to get here, but if you do, drop the segment, and return. ” When scanning systems compliant with this RFC text, any packet not containing SYN, RST, or ACK bits will result in a returned RST if the port is closed and no response at all if the port is open. As long as none of those three bits are included, any"
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "nmap-scan#p032",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 19.98,
+      "text": "Window scan is exactly the same as ACK scan except that it exploits an implementation detail of certain systems to differentiate open ports from closed ones, rather than always printing unfiltered when a RST is returned. It does this by examining the TCP Window field of the RST packets returned. On some systems, open ports use a positive window size (even for RST packets) while closed ones have a zero window. So instead of always listing a port as unfiltered when it receives a RST back, Window scan lists the port as open or closed if the TCP Window value in that reset is positive or zero, respectively."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nmap-scan#p031",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 18.56,
+      "text": "Window scan is exactly the same as ACK scan except that it exploits an implementation detail of certain systems to differentiate open ports from closed ones, rather than always printing unfiltered when a RST is returned. It does this by examining the TCP Window field of the RST packets returned. On some systems, open ports use a positive window size (even for RST packets) while closed ones have a zero window. So instead of always listing a port as unfiltered when it receives a RST back, Window scan lists the port as open or closed if the TCP Window value in that reset is positive or zero, respectively. This scan relies on an implementation detail of a minority of systems out on the Internet, so you can't always trust it. Systems that don't support it will usually return all ports closed . Of course, it is possible that the machine really has no open ports. If most scanned ports are closed but a few common port numbers (such as 22, 25, 53) are filtered , the system is most likely susceptible. Occasionally, systems will even show the exact opposite behavior. If your scan shows 1,000 open ports and three closed or filtered ports, then those three may very well be the truly open ones."
+    }
+  ]
+}

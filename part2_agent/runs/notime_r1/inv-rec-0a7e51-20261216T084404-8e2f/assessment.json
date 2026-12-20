@@ -1,0 +1,89 @@
+{
+  "case_id": "rec-0a7e51",
+  "investigation_id": "inv-rec-0a7e51-20261216T084404-8e2f",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-0a7e51 is classified as a DoS attack based on the high number of packets and bytes sent by both the client and the server, the high packet rate, and the large number of RST packets sent by the server. These features are highly anomalous and suggest potential malicious activity. The trained intrusion detector predicted the class as 'dos' with a high score of 0.9991, and the SHAP analysis showed that features such as dst_rst, src_ip_bytes, closed_normally, and pkts_per_sec strongly support the 'dos' class.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high number of packets and bytes sent by both the client and the server, with a high packet rate (956.338 packets per second).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The server sent a large number of RST packets (16033), which is above the 95th percentile for benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'dos' with a high score of 0.9991.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP analysis showed that features such as dst_rst, src_ip_bytes, closed_normally, and pkts_per_sec strongly support the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.dst_rst",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation of the 'dos' class. It explains that high packet rates, RST floods, and TCP SYN floods are common in DoS attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of packets and bytes sent by both the client and the server, with a high packet rate (956.338 packets per second). The server sent a large number of RST packets (16033), which is above the 95th percentile for benign traffic. The destination port is 22, which is below the 25th percentile for benign traffic.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_rst",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.closed_normally",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port"
+    ],
+    "summary": "The SHAP analysis showed that features such as dst_rst, src_ip_bytes, closed_normally, and pkts_per_sec strongly support the 'dos' class. The dst_port feature slightly opposes the 'dos' class, but its contribution is minimal compared to the others."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "High packet rates, RST floods, and TCP SYN floods are common in DoS attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic with high packet rate, but the high number of RST packets and the high number of packets and bytes sent by both the client and the server suggest potential malicious activity."
+  ],
+  "limitations": [
+    "The detector uses dst_port. In its training data, SYN and TCP-ACK floods target port 123 and brute force targets ports 21 and 22. If the prediction rests mainly on dst_port, check the behaviour features (accepted, refused, closed_normally, packets and bytes in each direction, duration) before making"
+  ],
+  "recommended_response": "The network flow record rec-0a7e51 is classified as a DoS attack. The high number of packets and bytes sent by both the client and the server, the high packet rate, and the large number of RST packets sent by the server are consistent with a DoS attack. The trained intrusion detector predicted the class as 'dos' with a high score of 0.9991, and the SHAP analysis showed that features such as dst_r.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

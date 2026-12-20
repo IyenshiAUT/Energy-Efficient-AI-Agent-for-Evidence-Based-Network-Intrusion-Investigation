@@ -1,0 +1,95 @@
+{
+  "case_id": "rec-f8ff00",
+  "investigation_id": "inv-rec-f8ff00-20261216T072248-cbc5",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-f8ff00 was flagged as a potential brute force attack based on the detector's prediction and the observed features. The evidence supports this classification, although some features are typical of benign traffic.",
+  "key_findings": [
+    {
+      "finding": "The detector predicted 'bruteforce' with a class score of 1.0, indicating a strong confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' contributed positively to the 'bruteforce' prediction, suggesting that the connection was closed normally, which is consistent with a successful login attempt.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The destination port (22) is a common target for brute force attacks, as it is the default port for SSH.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The feature 'pkts_per_sec' contributed positively to the 'bruteforce' prediction, indicating a moderate packet rate that is typical of legitimate SSH traffic.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The 'closed_normally' feature is also relevant to the behavior of brute force attacks, as successful login attempts often result in a normal closure of the connection.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-f8ff00 involved a connection to port 22, which is commonly used for SSH. The connection was closed normally, and the packet rate was moderate. The number of packets and bytes sent by both the client and server were higher than typical for benign traffic, which could indicate an attempt to establish a connection or transfer data.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The model's prediction of 'bruteforce' was supported by the 'closed_normally' feature and the destination port (22). However, the 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' features did not contribute to the prediction."
+  },
+  "conflicting_evidence": [
+    "The 'ip_proto' feature was neutral in its contribution to the 'bruteforce' prediction, indicating that the protocol used (TCP) is not a strong indicator of a brute force attack.",
+    "The 'src_ip_bytes' and 'dst_ip_bytes' features did not contribute to the prediction, suggesting that the volume of data transferred is not a strong indicator of a brute force attack."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Port 22 is a common target for brute force attacks, as it is the default port for SSH.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "claim": "A connection that is closed normally may indicate a successful login attempt, which is consistent with a brute force attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed behavior could be attributed to a legitimate SSH connection, as the packet rate and connection closure are typical of normal traffic.",
+    "The high number of packets and bytes sent by both the client and server could be due to normal data transfer rather than an attack."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a decision tree model, which may not capture all nuances of network traffic.",
+    "The observed behavior could be consistent with both benign and malicious traffic, making it difficult to distinguish between the two without additional context."
+  ],
+  "recommended_response": "Further investigation is recommended to confirm whether the network flow record rec-f8ff00 is indeed a brute force attack or a legitimate SSH connection. This could involve analyzing the traffic in more detail, such as examining the payload of the packets or checking for signs of repeated login attempts with different credentials.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

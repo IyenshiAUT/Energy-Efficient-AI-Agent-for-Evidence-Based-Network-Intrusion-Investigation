@@ -1,0 +1,98 @@
+{
+  "case_id": "rec-5f44d6",
+  "investigation_id": "inv-rec-5f44d6-20261216T081622-3c2e",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-5f44d6 is benign. The observed behavior is consistent with normal UDP traffic, and the detector's prediction is supported by the SHAP explanation and the retrieved knowledge. The high destination port is not sufficient to classify the flow as an attack, as the overall behavior is not consistent with scanning or reconnaissance.",
+  "key_findings": [
+    {
+      "finding": "The flow used UDP (ip_proto = 17), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration was 16 seconds, which is within the 25th to 75th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The client sent 6 packets and 84 payload bytes, which are high for benign traffic but not extreme.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.src_bytes"
+      ]
+    },
+    {
+      "finding": "The server sent 0 packets and 0 payload bytes, which is low for benign traffic but not unusual for UDP.",
+      "evidence_ids": [
+        "OBS1.dst_pkts",
+        "OBS1.dst_bytes"
+      ]
+    },
+    {
+      "finding": "The destination port (21116) is higher than 95% of benign flows, but the overall behavior is not consistent with an attack.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as benign with a high score (0.9999), and the runner-up class was probe with a very low score (0.0001).",
+      "evidence_ids": [
+        "DET2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow used UDP, had a duration of 16 seconds, and the server sent no packets or bytes. The client sent 6 packets and 84 payload bytes. The destination port was 21116, which is higher than 95% of benign flows.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP4.ports_60s",
+      "SHAP4.refused_share_60s",
+      "SHAP4.pkts_per_sec",
+      "SHAP4.burst"
+    ],
+    "summary": "The SHAP explanation for the benign class indicates that features such as low packet rate, no normal closure, no refused connections in the last 60 seconds, and unique port usage in the last 60 seconds supported the prediction. Features such as unique port usage, no refused connections, low packet rate, and no burst of traffic opposed the probe class."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with normal UDP traffic.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    },
+    {
+      "claim": "The high destination port is not sufficient to classify the flow as an attack, as the overall behavior is not consistent with scanning or reconnaissance.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high destination port could be a red flag, but the overall behavior is not consistent with an attack."
+  ],
+  "limitations": [
+    "The high destination port is not sufficient to classify the flow as an attack, as the overall behavior is not consistent with scanning or reconnaissance."
+  ],
+  "recommended_response": "No action is required as the network flow record is benign and consistent with normal UDP traffic. Monitor for any unusual behavior in the future, but no immediate action is necessary at this time.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

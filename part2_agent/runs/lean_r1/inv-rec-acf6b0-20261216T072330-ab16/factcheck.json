@@ -1,0 +1,118 @@
+{
+  "run_dir": "inv-rec-acf6b0-20261216T072330-ab16",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP3.closed_normally listed as opposing but supports",
+    "SHAP3.src_bytes_per_pkt listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts to the same server in the last 60 seconds (attempts_60s) is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server sent no reply (no_reply = 1), which is 10.2% of benign flows but is a common behavior in DoS attacks where the server does not respond to the flood of requests.",
+      "evidence_ids": [
+        "OBS1.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'dos' with a score of 1.0, and the SHAP explanation indicates that features like attempts_60s, ports_60s, and no_reply strongly support the 'dos' class.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packet rate (pkts_per_sec) is low for benign traffic (between the 5th and 25th percentile), which is consistent with a DoS attack where the packets are sent in a burst rather than continuously.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (dst_port = 80) is low for benign traffic (between the 5th and 25th percentile), which may indicate an attack targeting a specific service.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior aligns with a TCP SYN flood attack, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but does not complete the connection setup.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The lack of server response (no_reply = 1) is consistent with a DoS attack where the server does not respond to the flood of requests.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "1 is in the run's evidence but not in the cited items"
+        }
+      ],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is supported by features like attempts_60s, ports_60s, and no_reply, which are indicative of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.no_reply",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.src_bytes_per_pkt",
+        "SHAP3.dst_port_share_of_support"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

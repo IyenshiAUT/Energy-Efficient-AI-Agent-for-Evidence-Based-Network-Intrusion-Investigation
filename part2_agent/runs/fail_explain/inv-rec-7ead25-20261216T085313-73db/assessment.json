@@ -1,0 +1,88 @@
+{
+  "case_id": "rec-7ead25",
+  "investigation_id": "inv-rec-7ead25-20261216T085313-73db",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "low",
+  "summary": "The network flow record rec-7ead25 has several features that are highly anomalous compared to benign traffic, such as a duration of 0 seconds (lower than 95% of benign flows), zero packets and bytes sent by the server, and a destination port of 11336 (higher than 95% of benign flows). Additionally, the number of attempts from the same client to the same server in the 1 second, 10 seconds, and 60 seconds before this flow are all higher than 95% of benign flows, suggesting a potential for a denial-of-service (DoS) attack. However, the intrusion detector predicted the class as 'benign,' and the '",
+  "key_findings": [
+    {
+      "finding": "The duration of the flow is 0 seconds, which is LOWER than 95% of benign flows (below the 5th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The destination port is 11336, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of attempts from the same client to the same server in the 1 second before this flow is 494, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ]
+    },
+    {
+      "finding": "The number of attempts from the same client to the same server in the 10 seconds before this flow is 8717, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_10s"
+      ]
+    },
+    {
+      "finding": "The number of attempts from the same client to the same server in the 60 seconds before this flow is 48587, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a duration of 0 seconds, zero packets and bytes sent by the server, and a destination port of 11336. The number of attempts from the same client to the same server in the 1 second, 10 seconds, and 60 seconds before this flow are all higher than 95% of benign flows.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The model predicted 'benign' with a class score of 1.0, but the explanation tool was unavailable, so the features that contributed to this prediction could not be identified."
+  },
+  "conflicting_evidence": [
+    "The observed features suggest a potential for a denial-of-service (DoS) attack, but the intrusion detector predicted the class as 'benign'."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "UDP flood attacks can be used to cause a denial of service (DoS) by sending a high-volume of network traffic to a target.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    },
+    {
+      "claim": "ACK floods can be used to exhaust the resources of a server by sending a flood of ACK packets that do not correspond to any existing TCP connections.",
+      "evidence_ids": [
+        "KB5.2"
+      ]
+    },
+    {
+      "claim": "Service exhaustion floods can be used to overwhelm a web server by sending a large number of HTTP requests.",
+      "evidence_ids": [
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate UDP-based service that is not commonly used in the training data, but the high number of attempts and the unusual destination port suggest otherwise."
+  ],
+  "limitations": [
+    "The explanation tool for the intrusion detector was unavailable, so the features that contributed to the prediction could not be identified."
+  ],
+  "recommended_response": "Further investigation is recommended to determine the nature of the traffic. This could include analyzing the packets in more detail, checking for any signs of a UDP flood or other types of denial-of-service attacks, and reviewing the network logs for any other suspicious activity around the same time as this flow.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

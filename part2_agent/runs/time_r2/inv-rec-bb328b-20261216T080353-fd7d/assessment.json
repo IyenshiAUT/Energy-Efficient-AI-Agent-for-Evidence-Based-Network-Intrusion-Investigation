@@ -1,0 +1,92 @@
+{
+  "case_id": "rec-bb328b",
+  "investigation_id": "inv-rec-bb328b-20261216T080353-fd7d",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-bb328b is classified as benign. The observed features are consistent with typical benign traffic, and the trained intrusion detector predicted the class as 'benign' with a high score. The 'probe' class was the runner-up, but the evidence does not support it as a plausible alternative.",
+  "key_findings": [
+    {
+      "finding": "The flow uses UDP (ip_proto = 17), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration is very short (0.0029 seconds), which is low for benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets and bytes sent by both the client and server is low, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The payload share is high (0.7627), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.payload_share"
+      ]
+    },
+    {
+      "finding": "The destination port is 53, which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 1 second, 10 seconds, and 60 seconds is high, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s",
+        "OBS1.attempts_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow is consistent with typical benign traffic, as indicated by the observed features and the trained intrusion detector's prediction.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.closed_normally"
+    ],
+    "summary": "The features that supported the 'benign' class included high pkts_per_sec, refused_share_60s, and dst_port, which are typical of benign traffic."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The flow is not a probe attack, as there is no evidence of scanning or reconnaissance behavior.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate UDP-based service, such as DNS (port 53), which is consistent with the observed behavior."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features, and the evidence does not support any alternative class as a plausible explanation."
+  ],
+  "recommended_response": "No action is required, as the flow is consistent with typical benign traffic and does not indicate any malicious activity.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

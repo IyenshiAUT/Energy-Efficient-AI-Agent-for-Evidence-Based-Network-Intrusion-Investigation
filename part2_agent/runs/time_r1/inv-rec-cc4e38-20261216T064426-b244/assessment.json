@@ -1,0 +1,95 @@
+{
+  "case_id": "rec-cc4e38",
+  "investigation_id": "inv-rec-cc4e38-20261216T064426-b244",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-cc4e38 is likely a brute force attack. The observed behavior aligns with the characteristics of such attacks, including the use of port 22 (common for SSH), the high number of packets and bytes, and the flow being accepted and closed normally. The detector's prediction of 'bruteforce' is supported by the feature contributions and the knowledge retrieved about brute force attacks.",
+  "key_findings": [
+    {
+      "finding": "The flow used TCP (ip_proto = 6), which is typical for SSH and FTP.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration of the flow was 26.085 seconds, which is higher than 75% of benign flows.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by the client (src_pkts = 31) and the server (dst_pkts = 35) were both higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The number of bytes sent by the client (src_bytes = 1819) and the server (dst_bytes = 2298) were both higher than 75% of benign flows.",
+      "evidence_ids": [
+        "OBS1.src_bytes",
+        "OBS1.dst_bytes"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port = 22) is typical for SSH.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The flow was accepted by the server (accepted = 1), and it was closed normally (closed_normally = 1).",
+      "evidence_ids": [
+        "OBS1.accepted",
+        "OBS1.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow used TCP on port 22, which is typical for SSH. The flow was accepted and closed normally, and the number of packets and bytes sent by both the client and the server were higher than 75% of benign flows.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The feature 'closed_normally' had the highest contribution (0.7006) to the prediction of 'bruteforce'. The destination port (dst_port = 22) also contributed positively (0.0307) to the prediction. Other features such as pkts_per_sec (2.5302) also contributed positively (0.0187) to the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Bruteforce attacks often involve attempting to log in to remote machines using SSH or FTP with valid credentials.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    },
+    {
+      "claim": "The destination port 22 is commonly used for SSH, which aligns with the observed behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed behavior could be a legitimate SSH session, but the high number of packets and bytes could indicate an attempt to guess passwords."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible scenarios."
+  ],
+  "recommended_response": "Investigate further to confirm the nature of the traffic and ensure that the server is protected against brute force attacks. Consider implementing additional security measures such as rate limiting and multi-factor authentication for SSH and FTP services.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

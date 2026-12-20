@@ -1,0 +1,92 @@
+{
+  "case_id": "rec-a06bdb",
+  "investigation_id": "inv-rec-a06bdb-20261216T075301-9649",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-a06bdb was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP explanations, the evidence supports a benign classification. The traffic does not exhibit characteristics of a denial-of-service (DoS), probe, or brute-force attack.",
+  "key_findings": [
+    {
+      "finding": "The observed traffic features align with benign behavior for most metrics.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The detector predicted 'benign' with a score of 0.7189, and the SHAP explanation supports this prediction.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.duration",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for 'dos' has lower support compared to 'benign', and the traffic does not match the behavior of a DoS attack.",
+      "evidence_ids": [
+        "SHAP4.duration",
+        "SHAP4.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The traffic does not match the behavior of a probe or brute-force attack.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB7.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The traffic is TCP-based, targeting port 80, with a duration of 58.9 seconds, and a moderate number of packets and bytes exchanged. The traffic does not exhibit signs of a port scan, brute-force login attempts, or a DoS attack.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.duration",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The SHAP explanation indicates that the duration, packets per second, and refused share in the last 60 seconds support the 'benign' class, while the number of attempts in the last 60 seconds opposes it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The traffic does not match the behavior of a DoS attack.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    },
+    {
+      "claim": "The traffic does not match the behavior of a probe attack.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    },
+    {
+      "claim": "The traffic does not match the behavior of a brute-force attack.",
+      "evidence_ids": [
+        "KB7.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be part of a legitimate web interaction, such as a long-running HTTP session or a large file transfer."
+  ],
+  "limitations": [
+    "The detector's prediction is not calibrated, and the SHAP explanation is based on the decision tree's leaf-node class fractions."
+  ],
+  "recommended_response": "No action is required as the traffic is benign and does not indicate any malicious activity. Monitor the traffic for any changes in behavior, but no immediate mitigation is necessary at this time.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,0 +1,85 @@
+{
+  "run_dir": "inv-rec-7906dc-20261216T084936-a83b",
+  "claims_checked": 6,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1667,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 1
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The number of flows from the same client to the same server in the 1 second before this flow (attempts_1s = 4825) is extremely high and is above the 95th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of flows from the same client to the same server in the 10 seconds before this flow (attempts_10s = 9796) is extremely high and is above the 95th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_10s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of flows from the same client to the same server in the 60 seconds before this flow (attempts_60s = 9796) is extremely high and is above the 95th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server did not accept the TCP connection (accepted = 0), which is typical of benign traffic but could also be indicative of a potential attack.",
+      "evidence_ids": [
+        "OBS1.accepted"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "TCP SYN flood attacks are characterized by sending a flood of TCP SYN packets to the victim, requesting connection setup, but then not completing the connection setup.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The intrusion detector predicted the flow as a 'dos' attack with a score of 1.0. However, the explain_prediction tool is unavailable, so we cannot determine the specific features that contributed to this prediction.",
+      "evidence_ids": [],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "uncited",
+          "detail": "no evidence ID"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

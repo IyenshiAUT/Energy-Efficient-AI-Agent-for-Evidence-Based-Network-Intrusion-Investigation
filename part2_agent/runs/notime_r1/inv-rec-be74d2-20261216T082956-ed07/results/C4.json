@@ -1,0 +1,36 @@
+{
+  "query": "TCP SYN flood half-open connections, UDP flood, high packet rate, RST packets in DoS attacks",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "rfc4732#p013",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "2.1.3.  Operating System Resource Exhaustion",
+      "bm25_score": 25.26,
+      "text": "Perhaps the best-known DoS attack on an operating system is the TCP SYN-flood [19], which is essentially a memory-exhaustion attack. The attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup. The victim instantiates state to handle the incoming connections. If the attacker can instantiate state faster than the victim times it out, then the victim will run out of memory that it can use to hold TCP state, and so it cannot service legitimate TCP connection setup attempts. This issue was exacerbated in some implementations by the use of a small dedicated storage space for half-open connections, which made the attack easier than it might otherwise have been. In the case of a poorly coded operating system, running out of resources may also cause a system crash."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "mitre-attack#p020",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1499/001",
+      "section": "T1499.001 OS Exhaustion Flood",
+      "bm25_score": 20.71,
+      "text": "ACK floods leverage the stateful nature of the TCP protocol. A flood of ACK packets are sent to the target. This forces the OS to search its state table for a related TCP connection that has already been established. Because the ACK packets are for connections that do not exist, the OS will have to search the entire state table to confirm that no match exists. When it is necessary to do this for a large flood of packets, the computational requirements can cause the server to become sluggish and/or unresponsive, due to the work it must do to eliminate the rogue ACK packets. This greatly reduces the resources available for providing the targeted service."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "rfc4987#p023",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "3.4.  Recycling the Oldest Half-Open TCB",
+      "bm25_score": 20.45,
+      "text": "3.4. Recycling the Oldest Half-Open TCB Once the entire backlog is exhausted, some implementations allow incoming SYNs to overwrite the oldest half-open TCB entry. This works under the assumption that legitimate connections can be fully established in less time than the backlog can be filled by incoming attack SYNs. This can fail when the attacking packet rate is high and/or the backlog size is small, and is not a robust defense."
+    }
+  ]
+}

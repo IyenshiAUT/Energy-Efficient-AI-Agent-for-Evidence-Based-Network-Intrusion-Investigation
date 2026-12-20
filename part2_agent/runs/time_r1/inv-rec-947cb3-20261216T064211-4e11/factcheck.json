@@ -1,0 +1,87 @@
+{
+  "run_dir": "inv-rec-947cb3-20261216T064211-4e11",
+  "claims_checked": 6,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts to the same server within 60 seconds is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation supports the prediction of 'dos' by highlighting features such as attempts_60s, ports_60s, and no_reply.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior aligns with the characteristics of a TCP SYN flood attack, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but does not complete the connection setup, leading to resource exhaustion on the victim's side.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is supported by features such as attempts_60s, ports_60s, and no_reply, and opposed by pkts_per_sec.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.no_reply",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

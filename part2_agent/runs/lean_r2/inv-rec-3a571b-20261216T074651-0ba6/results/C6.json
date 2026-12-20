@@ -1,0 +1,36 @@
+{
+  "query": "high pkts_per_sec value in network flows",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "zeek-conn#p012",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: resp_pkts",
+      "bm25_score": 9.54,
+      "text": "Field resp_pkts. Number of packets that the responder sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "zeek-conn#p010",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: orig_pkts",
+      "bm25_score": 9.54,
+      "text": "Field orig_pkts. Number of packets that the originator sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "rfc4732#p098",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "4.4.1.  State Lookup Complexity",
+      "bm25_score": 8.57,
+      "text": "4.4.1. State Lookup Complexity Any system that instantiates per-connection state should take great care to implement state-lookup mechanisms in such a way that performance cannot be controlled by the attacker. One way to achieve this is to use hash tables where the hash mechanism is keyed in such a way that the attacker cannot instantiate a large number of flows in the same hash bucket."
+    }
+  ]
+}

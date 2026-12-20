@@ -1,0 +1,111 @@
+{
+  "run_dir": "inv-rec-a06bdb-20261216T072801-cf08",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed traffic features align with benign behavior for most metrics.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted 'benign' with a score of 0.7189, and the SHAP explanation supports this prediction.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.duration",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for 'dos' has lower support compared to 'benign', and the traffic does not match the behavior of a DoS attack.",
+      "evidence_ids": [
+        "SHAP4.duration",
+        "SHAP4.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The traffic does not match the behavior of a probe or brute-force attack.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB7.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic does not match the behavior of a DoS attack.",
+      "evidence_ids": [
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic does not match the behavior of a probe attack.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic does not match the behavior of a brute-force attack.",
+      "evidence_ids": [
+        "KB7.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation indicates that the duration, packets per second, and refused share in the last 60 seconds support the 'benign' class, while the number of attempts in the last 60 seconds opposes it.",
+      "evidence_ids": [
+        "SHAP3.duration",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

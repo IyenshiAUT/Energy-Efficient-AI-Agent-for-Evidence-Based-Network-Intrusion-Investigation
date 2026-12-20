@@ -1,0 +1,107 @@
+{
+  "run_dir": "inv-rec-736795-20261216T084837-72e2",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very high packet rate (2000 packets per second), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection was refused (refused = 1), which is less common in benign traffic (only 3.8% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.refused"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (58339) is higher than 95% of benign flows, suggesting it may be targeting a non-standard port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as probe with a high score of 0.9097.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation supports the probe class, with several features contributing positively to the prediction.",
+      "evidence_ids": [
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge supports the interpretation that a TCP SYN port scan can result in a RST response from a closed port, which aligns with the observed behavior of the flow.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow exhibits behavior consistent with a TCP SYN port scan, including a high packet rate, a refused connection, and a non-standard destination port.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation supports the probe class, with several features contributing positively to the prediction.",
+      "evidence_ids": [
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "run_dir": "inv-rec-b36a3d-20261216T071152-17e6",
+  "claims_checked": 10,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high number of attempts in the last 60 seconds (54191), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow targets a single port (80), which is lower than the 25th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high number of attempts in the last 1 second (7692), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high share of packets sent by the client (66.67%), which is higher than 75% of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkt_share"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high share of bytes sent by the client (64.52%), which is higher than 75% of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_byte_share"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high number of packets per second (2.98), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A high number of attempts in the last 60 seconds is a known behavior of DoS attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB5.1"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "60 is in the run's evidence but not in the cited items"
+        }
+      ],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A low number of different ports targeted is a known behavior of DoS attacks.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A high number of attempts in the last 1 second is a known behavior of DoS attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is supported by features such as 'attempts_60s' and 'ports_60s', which indicate a high number of attempts and a low number of different ports targeted. The feature 'pkts_per_sec' slightly opposes the prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_1s",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

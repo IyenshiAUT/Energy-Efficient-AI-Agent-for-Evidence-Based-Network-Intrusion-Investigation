@@ -1,0 +1,19 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "DET2",
+      "record_id": "rec-a06bdb",
+      "model_id": "dt-packets-time-v2",
+      "algorithm": "DecisionTreeClassifier",
+      "predicted_class": "benign",
+      "class_scores": {
+        "benign": 0.7189,
+        "bruteforce": 0.0,
+        "dos": 0.2811,
+        "probe": 0.0
+      },
+      "runner_up_class": "dos",
+      "note": "class scores are leaf-node class fractions of the decision tree, not calibrated probabilities"
+    }
+  ]
+}

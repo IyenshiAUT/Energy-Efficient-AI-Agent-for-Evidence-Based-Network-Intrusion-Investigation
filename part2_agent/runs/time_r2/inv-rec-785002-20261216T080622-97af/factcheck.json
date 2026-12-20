@@ -1,0 +1,121 @@
+{
+  "run_dir": "inv-rec-785002-20261216T080622-97af",
+  "claims_checked": 9,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1111,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 1,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high packet rate (pkts_per_sec = 929.63), which is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of RST packets sent by the server (dst_rst = 12606) is significantly higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'benign' with a score of 0.7925, and 'dos' as the runner-up class with a score of 0.2075.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'benign' class indicates that the packet rate (pkts_per_sec) and the closed_normally flag support the prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'dos' class indicates that the number of RST packets (dst_rst) and the number of attempts in the last 60 seconds (attempts_60s) support the prediction.",
+      "evidence_ids": [
+        "SHAP4.dst_rst",
+        "SHAP4.attempts_60s"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP4.attempts_60s opposes, claim says supports"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "Information retrieved about TCP RST packets in denial-of-service attacks indicates that RST packets can be used to overwhelm a target system by exhausting its resources.",
+      "evidence_ids": [
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "TCP RST packets can be used to overwhelm a target system by exhausting its resources.",
+      "evidence_ids": [
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High packet rates can be used to saturate a target system's network resources.",
+      "evidence_ids": [
+        "KB6.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for the 'benign' class indicates that the packet rate (pkts_per_sec), the closed_normally flag, the refused_share_60s, and the number of attempts in the last 60 seconds (attempts_60s) support the prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s",
+        "SHAP3.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

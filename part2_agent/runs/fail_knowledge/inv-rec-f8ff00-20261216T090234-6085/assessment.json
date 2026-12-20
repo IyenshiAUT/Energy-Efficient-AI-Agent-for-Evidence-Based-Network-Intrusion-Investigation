@@ -1,0 +1,72 @@
+{
+  "case_id": "rec-f8ff00",
+  "investigation_id": "inv-rec-f8ff00-20261216T090234-6085",
+  "decision": "insufficient_evidence",
+  "suspected_class": "bruteforce",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-f8ff00 was flagged as a potential brute force attack based on the detector's prediction and SHAP contributions. However, the investigation is incomplete due to the failure of the retrieve_knowledge tool, which would have provided critical context on the behavior of brute force attacks and the implications of a connection being closed normally.",
+  "key_findings": [
+    {
+      "finding": "The flow uses TCP (port 22), which is commonly associated with SSH and can be a target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The connection was accepted and closed normally, which is typical of legitimate SSH sessions but can also be part of a brute force attack.",
+      "evidence_ids": [
+        "OBS1.accepted",
+        "OBS1.closed_normally"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'bruteforce' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP analysis showed that the feature 'closed_normally' had the highest contribution to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow involved a significant number of packets and bytes in both directions, with a duration of 24.04 seconds. The connection was accepted and closed normally.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The model's prediction of 'bruteforce' was primarily supported by the 'closed_normally' feature, followed by 'dst_port' and 'pkts_per_sec'."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [],
+  "alternative_explanations": [
+    "The flow could be a legitimate SSH session, as the connection was accepted and closed normally.",
+    "The high number of packets and bytes could be due to normal SSH traffic rather than a brute force attack."
+  ],
+  "limitations": [
+    "The retrieve_knowledge tool failed, preventing the retrieval of critical information about brute force attacks and the implications of a connection being closed normally."
+  ],
+  "recommended_response": "Further investigation is required to determine whether the flow is a legitimate SSH session or a brute force attack. The failure of the retrieve_knowledge tool limits the ability to fully interpret the behavior of the flow and the implications of the 'closed_normally' feature. It is recommended to re-run the retrieve_knowledge tool with the appropriate query to obtain the necessary information for",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "retrieve_knowledge"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

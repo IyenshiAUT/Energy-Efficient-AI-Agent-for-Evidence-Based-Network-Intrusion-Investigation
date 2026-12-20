@@ -1,0 +1,25 @@
+{
+  "run_dir": "inv-rec-bb328b-20261216T085218-ec5b",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": false,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": false,
+  "tool_calls": 6,
+  "failed_tool_calls": 3,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 11,
+  "unresolved_evidence_ids": [],
+  "cited_passages": [
+    "nmap-scan#p019",
+    "rfc4732#p004"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 1.0,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": false
+}

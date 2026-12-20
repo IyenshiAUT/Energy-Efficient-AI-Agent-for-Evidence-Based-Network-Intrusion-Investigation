@@ -1,0 +1,36 @@
+{
+  "query": "high src_byte_share value in network flows",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB8.1",
+      "passage_id": "nist-800-61r3#p078",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 8.12,
+      "text": "all. There is a cost to threat actors to develop or purchase exploits and to deploy them. The effective identification and dissemination of detection techniques lowers the attackers’ return on investment and increases their costs. N3: Incident handlers might coordinate their efforts with colleagues at partner organizations to share tactical, technical information on mitigating an attack that spans those organizations. The organizations participating in this type of relationship are usually peers without authority over each other. In addition to choosing to share information, they may also pool resources to solve common problems. R1: Securely share information with stakeholders consistent with the organization’s response plans and information sharing agreements, including contracts with suppliers. R2: Regularly update senior leadership on the status of major incidents. R3: Notify human resources when malicious insider activity has occurred. R4: Establish and follow media communications procedures for incident response that comply with the"
+    },
+    {
+      "evidence_id": "KB8.2",
+      "passage_id": "nist-800-61r3#p063",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 7.61,
+      "text": "NIST SP 800-61r3 Incident Response Recommendations and April 2025 Considerations for Cyber Risk Management 24 CSF Element CSF Element Description Priority Recommendations, Considerations, Notes R2: Tune the continuous monitoring technologies to reduce false positives and false negatives to acceptable levels. DE.CM-01 Networks and network services are monitored to find potentially adverse events High R1: Monitoring should include wired and wireless networks, network communications and flows, network services (e.g., DNS and BGP), and the presence of unauthorized or rogue networks within facilities. DE.CM-02 The physical environment is monitored to find potentially adverse events High R1: Monitoring the physical environment should include all successful and failed access attempts into all controlled areas, the movement of people and equipment into and out of secure areas of facilities, and signs of tampering with physical access controls. DE.CM-03 Personnel activity and technology usage are monitored to find potentially adverse events High R1: Monitoring personnel activity"
+    },
+    {
+      "evidence_id": "KB8.3",
+      "passage_id": "rfc4732#p102",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "4.4.2.2.  Establish a Monitoring Framework",
+      "bm25_score": 7.58,
+      "text": "4.4.2.2. Establish a Monitoring Framework Network operators are strongly encouraged to establish a monitoring framework to detect and log abnormal network activity. One cannot defend against an attack that one doesn't detect or understand. Such monitoring tools can be used to set a baseline of \"normal\" traffic, and can be used to detect aberrant flows and determine the type and source of the aberrant flows. This is extremely helpful when responding to distributed DoS attacks or a flash crowd, and should be in place prior to the event."
+    }
+  ]
+}

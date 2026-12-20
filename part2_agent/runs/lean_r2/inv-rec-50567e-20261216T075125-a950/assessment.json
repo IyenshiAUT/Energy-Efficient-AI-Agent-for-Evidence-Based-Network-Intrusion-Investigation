@@ -1,0 +1,103 @@
+{
+  "case_id": "rec-50567e",
+  "investigation_id": "inv-rec-50567e-20261216T075125-a950",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-50567e was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP explanations, it is determined to be benign. The observed behavior aligns with typical benign traffic patterns, and there is no evidence of an attack.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'benign' with a high score of 0.9999.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'probe' class indicates that features such as 'ports_60s', 'refused_share_60s', and 'closed_normally' opposed the prediction, while 'src_pkts' and 'pkts_per_sec' supported it.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.closed_normally"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about the 'probe' class does not align with the observed behavior, as the flow does not exhibit characteristics of a port scan or reconnaissance activity.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about the 'benign' class aligns with the observed behavior, as the flow exhibits characteristics of normal establishment and termination of a connection.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-50567e has a duration of 51.2576 seconds, which is high for benign traffic (between the 75th and 95th percentile). The client and server sent 12 packets each, which is high for benign traffic (between the 75th and 95th percentile). The client and server sent 624 bytes each, which is high for benign traffic (between the 75th and 95th percentile). The flow does not exhibit any signs of a port scan or reconnaissance activity, and the observed behavior aligns with typical benign traffic patterns.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.attempts_60s"
+    ],
+    "opposing_features": [
+      "SHAP4.ports_60s",
+      "SHAP4.refused_share_60s",
+      "SHAP4.closed_normally"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior aligns with typical benign traffic patterns.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    },
+    {
+      "claim": "The retrieved knowledge about the 'probe' class does not align with the observed behavior, as the flow does not exhibit characteristics of a port scan or reconnaissance activity.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be part of a normal client-server interaction, such as a web browsing session, which is typical of benign traffic.",
+    "The flow could be part of a legitimate service, such as a web server responding to a client request, which is typical of benign traffic."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible attack vectors.",
+    "The SHAP explanation provides feature attribution for the model's prediction but does not account for real-world causes."
+  ],
+  "recommended_response": "No action is required as the network flow record rec-50567e is determined to be benign. The observed behavior aligns with typical benign traffic patterns, and there is no evidence of an attack. The flow does not exhibit characteristics of a port scan or reconnaissance activity, and the observed behavior is consistent with normal client-server interactions.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

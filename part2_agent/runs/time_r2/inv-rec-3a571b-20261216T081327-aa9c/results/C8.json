@@ -1,0 +1,36 @@
+{
+  "query": "high src_bytes_per_pkt in intrusion detection",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB8.1",
+      "passage_id": "rfc4732#p069",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "3.1.  Methods of Attack Amplification",
+      "bm25_score": 9.75,
+      "text": "To launch this attack, an attacker sends a protocol message, and sets the IP address within the payload to point to the attack target. The recipient of the message will generate subsequent traffic to that IP address. Depending on the protocol, this attack can provide substantial amplification properties. In the specific case of SIP, if a caller makes calls to high-bandwidth media sources (such as a video server or streaming audio server), a single SIP INVITE packet, typically a few hundred bytes, can result in a nearly continuous stream of media packets at rates anywhere from a few kbits per second up to megabits per second. This particular attack is called the \"voice hammer\". Unlike the other techniques described above, this technique does not require the attacker to modify packets or even spoof their source IP address. This makes it easier to launch."
+    },
+    {
+      "evidence_id": "KB8.2",
+      "passage_id": "rfc4732#p055",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "2.9.  DoS Attacks on IDS Systems",
+      "bm25_score": 8.08,
+      "text": "2.9. DoS Attacks on IDS Systems Intrusion detection systems (IDSs) suffer from similar problems to firewalls. It may be possible for an attacker to cause the IDS to exhaust its available processing power, to run out of memory, or to instantiate state with pathological structure. Unlike a firewall, an IDS will normally fail open, which will not deny service to the systems protected by the IDS. However, it may mean that subsequent attacks that the IDS would have detected will be missed."
+    },
+    {
+      "evidence_id": "KB8.3",
+      "passage_id": "cisa-dos#p007",
+      "source_title": "Understanding Denial-of-Service Attacks",
+      "publisher": "CISA (US Cybersecurity and Infrastructure Security Agency)",
+      "url": "https://www.cisa.gov/news-events/news/understanding-denial-service-attacks",
+      "section": "",
+      "bm25_score": 7.79,
+      "text": "Symptoms of a DoS attack can resemble non-malicious availability issues, such as technical problems with a particular network or a system administrator performing maintenance. However, the following symptoms could indicate a DoS or DDoS attack: Unusually slow network performance (opening files or accessing websites), Unavailability of a particular website, or An inability to access any website. The best way to detect and identify a DoS attack would be via network traffic monitoring and analysis. Network traffic can be monitored via a firewall or intrusion detection system. An administrator may even set up rules that create an alert upon the detection of an anomalous traffic load and identify the source of the traffic or drops network packets that meet certain criteria. What do you do if you think you are experiencing an attack?."
+    }
+  ]
+}

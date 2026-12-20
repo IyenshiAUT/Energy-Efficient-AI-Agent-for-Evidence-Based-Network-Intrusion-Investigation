@@ -1,0 +1,82 @@
+{
+  "case_id": "val-a9ccb6",
+  "investigation_id": "inv-val-a9ccb6-20261216T073035-dd3d",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record val-a9ccb6 is classified as a brute force attack based on the destination port (21), which is commonly used for FTP, and the fact that the connection was closed normally after a series of packets were exchanged. The detector's prediction of 'bruteforce' is supported by the SHAP explanation, which highlights the contribution of the 'closed_normally' feature and the destination port.",
+  "key_findings": [
+    {
+      "finding": "The destination port (21) is commonly used for FTP, which aligns with brute force attacks targeting such services.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB4.2"
+      ]
+    },
+    {
+      "finding": "The connection was closed normally, which is a behavior often observed in brute force attacks where the attacker successfully gains access and terminates the connection.",
+      "evidence_ids": [
+        "OBS1.closed_normally",
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The detector predicted 'bruteforce' with a class score of 1.0, indicating a high confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that the 'closed_normally' feature and the destination port (21) contributed positively to the 'bruteforce' prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow record shows a connection to port 21, which is commonly used for FTP. The connection was closed normally, and there were a high number of packets and bytes exchanged in both directions.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The SHAP explanation indicates that the 'closed_normally' feature and the destination port (21) contributed positively to the 'bruteforce' prediction, while other features had a neutral or opposing effect."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Brute force attacks often target common ports such as 21 (FTP), which is consistent with the observed behavior in this flow record.",
+      "evidence_ids": [
+        "KB4.2"
+      ]
+    },
+    {
+      "claim": "The 'closed_normally' feature is often observed in brute force attacks where the attacker successfully gains access and terminates the connection.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be part of a legitimate FTP session, but the high number of packets and bytes exchanged, combined with the destination port (21), makes this less likely."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a decision tree model, which may not capture all nuances of network traffic behavior."
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity and consider implementing additional security measures such as rate limiting and multi-factor authentication to prevent brute force attacks on FTP services.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,68 +1,83 @@
-# Part 1: Intrusion Detection Model
+# Intrusion detector
 
-A small detector that labels a network flow as benign, dos, probe or bruteforce. It is trained on flows rebuilt from the packet captures of [NetsLab-5GORAN-IDD](https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd) v4.
+The agent's central tool is a small classifier that labels one network flow as **benign**, **dos**, **probe** or **bruteforce**. This folder builds it from the raw packet captures of [NetsLab-5GORAN-IDD](https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd) v4, chooses its design on training and validation data, and tests it once on recordings it has never seen.
 
-## Files, in order
-| File | What it does |
-|---|---|
-| [recordings.csv](recordings.csv) | The 33 recordings with their part, label and tool |
-| [download.py](download.py) | Downloads the captures and records their checksums |
-| [make_flows.py](make_flows.py) | Keeps one copy of each packet and groups packets into flows |
-| [features.py](features.py) | Labels, flow features and history features |
-| [scoring.py](scoring.py) | Label rules, weights, metric and confidence intervals |
-| [01_data_and_features.ipynb](01_data_and_features.ipynb) | Data exploration and feature engineering, training part only |
-| [select_model.py](select_model.py) | Compares 128 combinations on validation |
-| [validation_errors.py](validation_errors.py) | Class table, and errors of the chosen setups on validation |
-| [final_test.py](final_test.py) | Fits on the training part and scores the test part |
-| [02_model_selection_and_test.ipynb](02_model_selection_and_test.ipynb) | Shows the selection and the test result |
+## Why the flows are rebuilt from packets
 
-`models/` holds the detectors, with a card that lists features and the benign reference. `results/` holds all tables and figures. The prediction and class scores of every test flow go to `data/predictions/` (not in git).
+The dataset also ships a ready-made flow table, and a first version of this project used it ([archive](../archive/README.md)). That table has no timestamps, and the same connection can appear several times under different addresses, so copies of one connection end up in both training and test. Rebuilding the flows from the captures avoids this and makes it possible to keep time order.
+
+[make_flows.py](make_flows.py) keeps one copy of each packet (the captures contain duplicates) and groups packets into flows. [features.py](features.py) labels each flow from its recording and computes its features.
 
 ## Data and split
-Whole recordings stay in one part. No connection is in two parts, and no two recordings overlap in time. The split is by recording, not by date.
+
+The 33 recordings (6 benign, 15 DoS, 7 probe, 5 brute force) are listed in [recordings.csv](recordings.csv). Each recording is assigned as a whole to training, validation or test, so no connection is shared between parts and no two recordings in different parts overlap in time.
 
 | Part | Recordings used | Benign | DoS | Probe | Brute force |
 |---|---|---|---|---|---|
-| Train | 11 | 31,838 | 112,027 | 63,469 | 863 |
+| Training | 11 | 31,838 | 112,027 | 63,469 | 863 |
 | Validation | 11 | 21,184 | 2,669,324 | 205,817 | 2,072 |
 | Test | 9 | 15,671 | 215,121 | 1,009,237 | 74 |
 
-Two of the 33 recordings, `benign_3` and `benign_2`, have too few usable flows and add nothing.
+Two benign recordings had too few usable flows. The classes are very unbalanced, so recordings are weighted equally within each class when scoring; otherwise one large flood would decide the result.
 
-| Question | Handling |
-|---|---|
-| Missing values | None found |
-| Categorical fields | Protocol and port are used as numbers; trees need no encoding or scaling |
-| Class imbalance | Class weights and equal class sizes were compared on validation |
-| Sampling | At most 20,000 flows per class and recording when fitting with weights and when scoring validation. The test uses all flows |
-| Benign reference | Benign training flows only (31,838) |
+## Features
 
-## Result
-The smallest model within 0.02 of the best validation score was chosen. The agent uses `time`.
+Each flow has 35 features:
 
-| Setup | Model | Validation macro F1 | Test macro F1 (95% interval) | Accuracy | Precision | Recall | False-positive rate |
-|---|---|---|---|---|---|---|---|
-| **`time`**, with history | Decision Tree, depth 6, 7 KB | 0.875 | **0.807** (0.773 to 0.836) | 0.806 | 0.857 | 0.806 | 0.082 |
-| `notime`, best without history | Gradient boosting, 346 KB | 0.760 | 0.850 (0.787 to 0.861) | 0.856 | 0.889 | 0.856 | 0.087 |
-| `notime_tree`, same tree without history | Decision Tree, depth 6, 7 KB | not selected on | 0.758 (0.744 to 0.805) | 0.790 | 0.842 | 0.790 | 0.089 |
+- **21 flow features:** duration, packets and bytes in each direction, packet rate, bytes per packet, flags such as no reply, refused or closed normally.
+- **The destination port.**
+- **13 history features:** for the same client, the time since its previous flow, how bursty its traffic is, and the number of attempts, distinct ports, share of repeated ports and share of refused attempts in the previous 1, 10 and 60 seconds. They use only earlier flows.
 
-Recordings count equally within a class, and classes count equally, so accuracy equals recall. Counts per flow are in [test_scores.csv](results/test_scores.csv). `time` takes about 0.6 ms per flow.
+The idea behind the history features: one flow of a port scan and one flow of a SYN flood can look the same, but a scan touches many ports and a flood hits one port again and again. Protocol and port are used as plain numbers, which tree models handle without encoding or scaling. No values were missing. Addresses, source port, recording name and absolute time are excluded, since they could identify a recording.
+
+## Choosing the model
+
+[select_model.py](select_model.py) compared 128 combinations of feature set, model type (decision tree, random forest, gradient boosting), settings and class balancing (class weights or undersampling). Each combination was fitted on the training part and scored on validation, and also the other way round; the selection score is the mean macro F1 of both directions. Fitting used at most 20,000 flows per class and recording.
+
+The smallest model within 0.02 of the best score was chosen: a **decision tree of depth 6 with history features and class weights** (`time`, 7 KB). Two models are kept for comparison: the best model without history (`notime`, gradient boosting) and the same tree without history (`notime_tree`). The final models were fitted on the training part only, which is also the source of the benign reference used by the agent.
+
+## Test results
+
+[final_test.py](final_test.py) scores every test flow, without sampling.
+
+| Model | Selection macro F1 | Test macro F1 (95% interval) | Accuracy | Precision | False-positive rate | Size |
+|---|---|---|---|---|---|---|
+| **`time`**: tree with history (used by the agent) | 0.875 | **0.807** (0.773 to 0.836) | 0.806 | 0.857 | 0.082 | 7 KB |
+| `notime`: boosting without history | 0.760 | 0.850 (0.787 to 0.861) | 0.856 | 0.889 | 0.087 | 346 KB |
+| `notime_tree`: same tree without history | not part of the selection | 0.758 (0.744 to 0.805) | 0.790 | 0.842 | 0.089 | 7 KB |
+
+Because recordings and classes are weighted equally, accuracy equals recall. Per-class scores are in [test_per_class.csv](results/test_per_class.csv) and per-recording scores in [test_by_recording.csv](results/test_by_recording.csv).
 
 ![Confusion matrices](results/figures/11_confusion_matrix.png)
 
-1. **The gain from history is not confirmed on the test:** +0.049 against the same tree (interval -0.018 to 0.076) and -0.042 against the best setup without history (-0.060 to 0.024).
-2. **History finds more floods:** 83% of DoS, against 54% and 28% without it.
-3. **The chosen detector misses the UDP port scan.** No UDP scan is in the training part, and 99.8% of it is called benign. The setups without history recognise it.
+What the test shows:
 
-**Why not switch to `notime`?** It scores higher here, but choosing it now would mean choosing on the test part.
+1. **History features help a lot on floods.** The tree with history recognises 83% of DoS, against 54% for boosting and 28% for the same tree without history.
+2. **They fail on an attack type missing from training.** No UDP scan is in the training part, and the tree with history calls 99.8% of it benign. The models without history recognise it.
+3. **So the overall gain is not confirmed.** Against the same tree the gain is +0.049, but the interval includes zero; against boosting the tree is 0.042 lower.
+
+Switching to the boosting model now would mean choosing a model on the test data, so the original choice is kept.
 
 ## The test part was scored twice
-The first fit used training + validation (macro F1 0.828, 0.832 and 0.820, in the order of the table). The exercise asks for training data only, so the models were fitted and scored again, under rules written down first ([PROTOCOL.md](../PROTOCOL.md), change 9). The second scoring is the main result, although it is lower for `time`.
 
-In the first fit the UDP scan was called DoS by `time` and benign by the others, the opposite of now. So the result for an unseen attack depends strongly on the training recordings. The first result is in [results/first_test/](results/first_test/); `python part1_intrusion_detection/final_test.py --first` repeats it.
+The first fit used training and validation data together (test macro F1 0.828 for `time`). The models were then refitted on training data only, so that preprocessing and the benign reference come from training data alone, under rules written down before that run ([PROTOCOL.md](../PROTOCOL.md), change 9). The second, lower score is the one reported. The first result is kept in [results/first_test/](results/first_test/); in it the UDP scan was called DoS, which shows how much an unseen attack depends on the training recordings.
 
 ## Limits
-- The test part is no longer untouched.
-- One testbed. The test part has no ICMP flood, no FTP brute force and one brute-force recording (SSH, 74 flows).
-- `ddos_ack_nping` has 12 attack flows and `benign_5` has 6 flows, but each counts as much as a large recording. `benign_5` causes most of the false-positive rate; counted per flow it is 0.011.
-- Scan flows look alike in every recording, so the test on scans is easier than the split suggests.
+
+- The test part has been scored twice, so it is no longer untouched.
+- One testbed only; the test part contains no ICMP flood, no FTP brute force and only 74 brute-force flows.
+- Small recordings count as much as large ones. One benign recording with 6 flows causes most of the false-positive rate; counted per flow it is 0.011.
+- Scan flows look alike in every recording, so scans are easier to recognise than the split suggests.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| [download.py](download.py) | Downloads the captures and records their checksums |
+| [make_flows.py](make_flows.py), [features.py](features.py) | Packets to flows; labels and features |
+| [scoring.py](scoring.py) | Label rules, weighting, metrics and bootstrap intervals |
+| [select_model.py](select_model.py), [validation_errors.py](validation_errors.py) | Model selection; class table and validation errors |
+| [final_test.py](final_test.py) | Final fit on training data and the test |
+| [01_data_and_features.ipynb](01_data_and_features.ipynb), [02_model_selection_and_test.ipynb](02_model_selection_and_test.ipynb) | Data exploration, selection and test, with outputs |
+| `models/` | The three detectors, each with a card listing its features and the benign reference |
+| `results/` | All tables and figures; predictions and class scores of every test flow are written to `data/predictions/` (not in git) |

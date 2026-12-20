@@ -1,0 +1,36 @@
+{
+  "query": "DoS attack behavior with low dst_port",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "rfc4987#p001",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "1.  Introduction",
+      "bm25_score": 7.74,
+      "text": "1. Introduction The SYN flooding attack is a denial-of-service method affecting hosts that run TCP server processes. The attack takes advantage of the state retention TCP performs for some time after receiving a SYN segment to a port that has been put into the LISTEN state. The basic idea is to exploit this behavior by causing a host to retain enough state for bogus half-connections that there are no resources left to establish new legitimate connections."
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "rfc4732#p097",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "4.3.4.  Proper Handling of Router Resource Exhaustion",
+      "bm25_score": 7.51,
+      "text": "Another example is queue management. Many high-end routers are designed so that most packets can be handled purely in specialized processors (Application-Specific Integrated Circuit (ASICs), Field Programmable Gate-Arrays (FPGAs), etc.). However, exceptional packets must be routed to a supporting general purpose CPU for handling. On some such systems, it may be possible mount a low- effort DoS attack by saturating the queues between the specialized hardware and the supporting processor. So the attack vector on routers/network devices is a low packets- per-second (PPS) queue saturation attack on the ASIC's raw queue structure. The countermeasure here is to have multiple such queues designed in such a way that it's difficult for an attacker to arrange to fill multiple queues [45]."
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "rfc4987#p009",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "2.2.  Theory of Operation",
+      "bm25_score": 7.17,
+      "text": "Per RFC 793, when a SYN is received for a local TCP port where a connection is in the LISTEN state, then the state transitions to SYN- RECEIVED, and some of the TCB is initialized with information from the header fields of the received SYN segment. In practice, many operating systems do not alter the TCB in LISTEN, but instead make a copy of the TCB and perform the state transition and update on the copy. This is done so that the local TCP port may be shared amongst several distinct connections. This TCB-copying behavior is not actually essential for this purpose, but influences the way in which applications that wish to handle multiple simultaneous connections through a single TCP port are written. The crucial result of this behavior is that, instead of updating already-allocated memory, new (or unused) memory must be devoted to the copied TCB."
+    }
+  ]
+}

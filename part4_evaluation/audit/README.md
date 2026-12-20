@@ -1,21 +1,29 @@
 # Manual audit of claims
 
-**Status: the human review is pending.** The verdicts below are a draft made with an AI assistant (Claude), which read each claim next to the evidence it cites. Reviewer: please fill in [audit_review.xlsx](audit_review.xlsx) before reading further, because it hides the draft on purpose.
+The automatic checks show that a cited evidence ID exists and that a number agrees with the tool result. They cannot tell whether a retrieved passage really supports a claim, or whether the reasoning holds. For that, a sample of claims was read next to the evidence it cites.
 
-- **Scope:** 8 of the 30 investigations of the run `time_r1`, 56 claims (key findings and security interpretations).
-- **Case selection, by a fixed rule in the order of `cases.txt`:** the first 2 correct benign cases, the first correct case of each attack class, and the first case of each way of failing: a missed attack, undecided while the detector was right, and undecided while it was wrong. There were no false alarms and no wrong attack classes. Difficult cases are over-represented, so the rates are not estimates for all 30.
-- **Unsupported:** the cited evidence is off-topic or contradicts the claim. **Partial:** only part of the claim is backed.
+- **Scope:** 8 of the 30 investigations of the run `time_r1` (normal setting), 56 claims: key findings and security interpretations.
+- **Case selection, by a fixed rule in the order of `cases.txt`:** the first 2 correct benign cases, the first correct case of each attack class, and the first case of each way of failing: a missed attack, undecided while the detector was right, and undecided while it was wrong. There were no false alarms and no wrong attack classes. Difficult cases are over-represented on purpose, so the rates are not estimates for all 30 investigations.
+- **Verdicts:** *supported* when the cited evidence backs the whole claim, *partly supported* when it backs only part of it, *unsupported* when the evidence is off-topic or contradicts the claim. Each case was also judged on whether it handled alternatives and uncertainty well.
 
-## Draft result
-| Claims | n | Supported | Partial | Unsupported |
+## Result
+
+| Claims | Total | Supported | Partly supported | Unsupported |
 |---|---|---|---|---|
-| All | 56 | 40 | 11 | 5 (8.9%) |
-| Citing only tool measurements | 41 | 35 | 6 | 0 |
-| Citing a retrieved passage | 15 | 5 | 5 | 5 (33.3%) |
+| Citing tool measurements | 41 | 33 (80%) | 8 (20%) | 0 |
+| Citing a retrieved passage | 15 | 4 (27%) | 9 (60%) | 2 (13%) |
+| **All** | **56** | **37 (66%)** | **17 (30%)** | **2 (4%)** |
 
-Each verdict and its reason is in [claims.csv](claims.csv), written by [build_audit.py](build_audit.py).
-
-1. **Numbers are reliable.** Every value checked matches the tool result. The partial claims mostly misread the comparison, such as "typical" where the tool says "high".
-2. **Retrieved knowledge is the weak point.** For benign flows the search returns Nmap passages that cannot support a benign conclusion. The search matches words, not meaning.
-3. **An evidence ID that exists is not yet support.** All 5 unsupported claims cite real IDs.
+1. **Numbers are reliable.** Every cited value matches the tool result. The partly supported measurement claims misread the comparison with benign traffic (for example "typical" where the tool says "high"), add something the cited value does not show, or in one case reverse the direction of a SHAP contribution.
+2. **Retrieved knowledge is the weak point.** Passages usually address the right topic but do not establish the specific claim. For benign flows the keyword search returns Nmap passages, which cannot support a benign conclusion.
+3. **An evidence ID that exists is not yet support.** Both unsupported claims cite real IDs, so structural validation passes them.
 4. **Supported claims can still lead to a wrong decision.** In `rec-7ead25` the numbers are right and the UDP scan is still called benign.
+5. **Alternatives and uncertainty** were handled well in two investigations, partly in four and poorly in two.
+
+## Files
+
+| File | Contents |
+|---|---|
+| [audit_review.xlsx](audit_review.xlsx) | The final verdicts and reasons for all 56 claims, the case-level judgements and the totals above |
+| [claims.csv](claims.csv), [build_audit.py](build_audit.py) | The first draft of the verdicts, made with an AI assistant (Claude) and kept for comparison. It differs from the final verdicts (40 supported, 11 partly supported, 5 unsupported) |
+| [../audit_view.py](../audit_view.py) | Shows each claim next to the evidence it cites, for reviewing |

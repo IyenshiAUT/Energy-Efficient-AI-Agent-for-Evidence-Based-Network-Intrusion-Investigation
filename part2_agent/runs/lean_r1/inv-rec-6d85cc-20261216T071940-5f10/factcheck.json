@@ -1,0 +1,136 @@
+{
+  "run_dir": "inv-rec-6d85cc-20261216T071940-5f10",
+  "claims_checked": 10,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 1,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts to the same server within the last 60 seconds is higher than 95% of benign flows (OBS1.attempts_60s).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of different destination ports among those flows within the last 60 seconds is typical of benign traffic (OBS1.ports_60s).",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The share of flows to the same port as this flow within the last 60 seconds is high for benign traffic (OBS1.same_port_share_60s).",
+      "evidence_ids": [
+        "OBS1.same_port_share_60s"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "comparison",
+          "detail": "OBS1.same_port_share_60s is typical of benign traffic, claim calls it unusual/high/low"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of flows from the same client to the same server within the last 60 seconds is higher than 95% of benign flows (OBS1.attempts_60s).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'dos' with a class score of 1.0 (DET2).",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'attempts_60s' contributed positively to the prediction of 'dos' (SHAP3.attempts_60s).",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed traffic is consistent with a TCP SYN flood attack, which is a type of DoS attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed traffic is not consistent with a probe attack, as the traffic does not show signs of port scanning.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed traffic is not consistent with a brute force attack, as the traffic does not show signs of password guessing.",
+      "evidence_ids": [
+        "KB7.1",
+        "KB7.2",
+        "KB7.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The feature 'attempts_60s' contributed positively to the prediction of 'dos', while the feature 'pkts_per_sec' contributed negatively to the prediction of 'dos'.",
+      "evidence_ids": [
+        "attempts_60s",
+        "ports_60s",
+        "closed_normally",
+        "dst_rst",
+        "pkts_per_sec",
+        "ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

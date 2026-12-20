@@ -1,0 +1,128 @@
+{
+  "run_dir": "inv-rec-8a415a-20261216T070753-5092",
+  "claims_checked": 9,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP3.closed_normally listed as opposing but supports",
+    "SHAP3.burst listed as opposing but supports",
+    "SHAP3.attempts_1s listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very high number of attempts in the last 60 seconds (1339), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very high number of packets per second (2000), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very low duration (0.0001 seconds), which is lower than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'dos' with a high score (0.9999), and the SHAP explanation indicates that features like 'attempts_60s', 'pkts_per_sec', and 'ports_60s' strongly support the 'dos' class.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.attempts_60s",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow's destination port (80) is low for benign traffic, which is consistent with a flood attack targeting a specific port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The knowledge retrieved about TCP SYN flood attacks supports the interpretation of this flow as a DoS attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow is consistent with a TCP SYN flood attack, which is a type of DoS attack that exhausts the victim's resources by sending a large number of SYN packets.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow's high number of connection attempts and packets per second are consistent with a flood attack, which is a common DoS attack technique.",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is strongly supported by features like 'attempts_60s', 'pkts_per_sec', and 'ports_60s', which are all indicative of a flood attack.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.burst",
+        "SHAP3.attempts_1s",
+        "SHAP3.same_port_share_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

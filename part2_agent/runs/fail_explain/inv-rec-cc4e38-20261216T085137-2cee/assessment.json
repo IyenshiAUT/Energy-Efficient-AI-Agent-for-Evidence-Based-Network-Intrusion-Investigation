@@ -1,0 +1,72 @@
+{
+  "case_id": "rec-cc4e38",
+  "investigation_id": "inv-rec-cc4e38-20261216T085137-2cee",
+  "decision": "insufficient_evidence",
+  "suspected_class": "bruteforce",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record was flagged as a potential brute force attack by the intrusion detector. However, the inability to use the explain_prediction tool limits our ability to fully understand the specific features that contributed to the detector's prediction. Without this information, we cannot definitively confirm whether the observed traffic is indicative of a brute force attack or could be explained by benign traffic patterns.",
+  "key_findings": [
+    {
+      "finding": "The destination port was 22, which is commonly associated with SSH and is a typical target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB5.1",
+        "KB5.3"
+      ]
+    },
+    {
+      "finding": "The flow involved a significant number of packets and bytes sent by both the client and the server, with the client sending 31 packets and the server sending 35 packets.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The duration of the flow was notably long for a benign flow, lasting approximately 26 seconds.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow involved a significant number of packets and bytes sent by both the client and the server, with the client sending 31 packets and the server sending 35 packets. The duration of the flow was notably long for a benign flow, lasting approximately 26 seconds. The destination port was 22, which is commonly associated with SSH and is a typical target for brute force attacks.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The model predicted 'bruteforce' with a class score of 1.0, but the explanation tool was unavailable, so no specific features could be identified as supporting or opposing this prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Port 22 is commonly targeted in brute force attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.3"
+      ]
+    },
+    {
+      "claim": "Brute force attacks often involve repeated login attempts to guess passwords.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed traffic could be explained by benign traffic patterns, such as a legitimate user engaging in extended SSH sessions."
+  ],
+  "limitations": [
+    "The inability to use the explain_prediction tool limits our ability to fully understand the specific features that contributed to the detector's prediction."
+  ],
+  "recommended_response": "Further investigation is required to determine whether the observed traffic is indicative of a brute force attack or could be explained by benign traffic patterns. This may involve analyzing additional network flow records and using the explain_prediction tool to understand the specific features that contributed to the detector's prediction.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

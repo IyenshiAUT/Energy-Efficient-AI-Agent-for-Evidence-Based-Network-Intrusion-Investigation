@@ -1,0 +1,89 @@
+{
+  "case_id": "rec-7906dc",
+  "investigation_id": "inv-rec-7906dc-20261216T082541-e820",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence": "medium",
+  "summary": "The network flow record rec-7906dc is classified as a 'probe' attack, as it exhibits behavior consistent with a TCP SYN port scan, where the server does not respond with any packets and the client sends a high number of packets.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high number of packets sent by the client (14 packets), which is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts"
+      ]
+    },
+    {
+      "finding": "The server sent no packets, which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The packets per second is low (0.3864), which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The mean size of a client packet is 28 bytes, which is lower than 95% of benign flows (below the 5th percentile).",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The server did not close the connection normally, which is 96.6% of benign training flows.",
+      "evidence_ids": [
+        "OBS1.closed_normally"
+      ]
+    },
+    {
+      "finding": "The predicted class is 'probe' with a score of 0.7607, and the runner-up class is 'benign' with a score of 0.2393.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of packets sent by the client, the server sent no packets, and the packets per second is low. The server did not close the connection normally.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.src_bytes_per_pkt",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.src_byte_share"
+    ],
+    "summary": "The features that support the 'probe' class are low packets per second, low mean size of a client packet, low mean size of a server packet, and the server did not close the connection normally. The features that oppose the 'probe' class are high bytes sent by the client and high share of bytes sent by the client."
+  },
+  "conflicting_evidence": [
+    "The server sent no packets, which is low for benign traffic (between the 5th and 25th percentile).",
+    "The server did not close the connection normally, which is 96.6% of benign training flows."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The behavior is consistent with a TCP SYN port scan, where the server responds with RST packets if the port is closed.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign UDP flow with no response from the server, but the high number of packets sent by the client and the low packets per second suggest a probe behavior."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may not be reliable for UDP traffic. The prediction rests mainly on features like pkts_per_sec and src_bytes_per_pkt, which may not be specific to probe behavior."
+  ],
+  "recommended_response": "Monitor the source IP for further suspicious activity and consider blocking the IP if it continues to send high volumes of packets with no response from the server. Further investigation may be required to confirm the nature of the traffic and ensure it is not a false positive or a legitimate scan of the network infrastructure.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "rec-5bd70c",
+  "investigation_id": "inv-rec-5bd70c-20261216T084621-d1d2",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-5bd70c was flagged as a potential brute force attack. The intrusion detector predicted 'bruteforce' with a score of 1.0, and the SHAP explanation highlighted features such as 'closed_normally' and 'dst_port' as significant contributors to this prediction. The destination port 22 is commonly associated with SSH, which is a known target for brute force attacks.",
+  "key_findings": [
+    {
+      "finding": "The flow uses TCP (ip_proto=6) and targets port 22, which is commonly used for SSH and is a known target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.dst_port",
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'bruteforce' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that 'closed_normally' (value=1) and 'dst_port' (value=22) were the most significant features supporting the 'bruteforce' prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge confirms that port 22 is commonly targeted for brute force attacks, such as password guessing against SSH.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow involved a significant number of packets and bytes in both directions, lasted for 25.36 seconds, and was accepted by the server before closing normally. The destination port was 22, which is commonly used for SSH.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The model's prediction of 'bruteforce' was primarily supported by the 'closed_normally' feature and the destination port being 22. Other features had a neutral or minimal impact on the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Port 22 is commonly targeted for brute force attacks, such as password guessing against SSH.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be part of a legitimate SSH session, but the high number of packets and bytes, combined with the destination port being 22, makes a brute force attack more likely."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a single flow and does not consider the broader context of other flows.",
+    "The model may not distinguish between legitimate SSH traffic and brute force attacks with high accuracy in all cases."
+  ],
+  "recommended_response": "Monitor the source IP address for further suspicious activity and consider implementing rate limiting or multi-factor authentication for SSH to mitigate potential brute force attacks.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

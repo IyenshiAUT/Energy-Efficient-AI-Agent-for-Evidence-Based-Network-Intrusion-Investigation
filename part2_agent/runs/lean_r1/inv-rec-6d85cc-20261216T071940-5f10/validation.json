@@ -1,0 +1,39 @@
+{
+  "run_dir": "inv-rec-6d85cc-20261216T071940-5f10",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 21,
+  "unresolved_evidence_ids": [
+    "attempts_60s",
+    "closed_normally",
+    "dst_rst",
+    "ip_proto",
+    "pkts_per_sec",
+    "ports_60s"
+  ],
+  "cited_passages": [
+    "mitre-attack#p003",
+    "mitre-attack#p005",
+    "mitre-attack#p006",
+    "nmap-scan#p022",
+    "nmap-scan#p031",
+    "nmap-scan#p032",
+    "rfc4732#p013",
+    "rfc4987#p012",
+    "rfc4987#p041"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 0.7143,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": false
+}

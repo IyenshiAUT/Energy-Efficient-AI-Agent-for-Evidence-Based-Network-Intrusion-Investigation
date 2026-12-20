@@ -1,0 +1,85 @@
+{
+  "case_id": "rec-7906dc",
+  "investigation_id": "inv-rec-7906dc-20261216T075703-9277",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-7906dc is classified as a denial of service (DoS) attack based on the intrusion detector's prediction and the observed features of the flow. The high number of attempts to the same server within the last 60 seconds, the low number of different destination ports among those attempts, and the low number of bytes per packet sent by the client are consistent with a UDP flood attack.",
+  "key_findings": [
+    {
+      "finding": "The intrusion detector predicted the class 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'attempts_60s' had a high contribution to the prediction of 'dos', indicating a large number of attempts to the same server within the last 60 seconds.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'ports_60s' had a high contribution to the prediction of 'dos', indicating a low number of different destination ports among those attempts.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'src_bytes_per_pkt' had a moderate contribution to the prediction of 'dos', indicating a low number of bytes per packet sent by the client.",
+      "evidence_ids": [
+        "SHAP3.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' had a moderate contribution to the prediction of 'dos', indicating that the server did not close the connection normally.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The feature 'no_reply' had a moderate contribution to the prediction of 'dos', indicating that the server did not reply to the client.",
+      "evidence_ids": [
+        "SHAP3.no_reply"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features of the network flow record indicate a high number of attempts to the same server within the last 60 seconds, a low number of different destination ports among those attempts, and a low number of bytes per packet sent by the client. These features are consistent with a UDP flood attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.src_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by the high number of attempts to the same server within the last 60 seconds, the low number of different destination ports among those attempts, and the low number of bytes per packet sent by the client. The low number of packets per second is an opposing feature."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack.",
+      "evidence_ids": [
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed behavior could be due to a legitimate UDP traffic pattern, but the high number of attempts to the same server within a short period of time and the low number of different destination ports among those attempts are more consistent with a UDP flood attack."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on the observed features of the network flow record and may not account for all possible factors that could influence the behavior of the network traffic."
+  ],
+  "recommended_response": "The network flow record rec-7906dc is classified as a denial of service (DoS) attack and should be blocked or mitigated to prevent further damage to the network and its services. The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack that involves sending a high volume of network traffic to a target. The high number of attempts to the same\u670d\u52a1\u5668",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

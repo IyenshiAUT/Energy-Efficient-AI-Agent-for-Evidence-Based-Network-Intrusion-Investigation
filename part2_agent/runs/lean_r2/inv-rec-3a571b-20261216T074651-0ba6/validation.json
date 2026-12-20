@@ -1,0 +1,31 @@
+{
+  "run_dir": "inv-rec-3a571b-20261216T074651-0ba6",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 22,
+  "unresolved_evidence_ids": [],
+  "cited_passages": [
+    "nist-800-61r3#p046",
+    "nist-800-61r3#p063",
+    "rfc4732#p069",
+    "rfc4732#p098",
+    "rfc4732#p102",
+    "zeek-conn#p007",
+    "zeek-conn#p010",
+    "zeek-conn#p012"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 1.0,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": true
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "rec-08b367",
+  "investigation_id": "inv-rec-08b367-20261216T084759-fbff",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-08b367 was investigated and found to be consistent with benign traffic based on observed features, the intrusion detector's prediction, and the SHAP explanation of the prediction.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.pkts_per_sec",
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'benign' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation showed that features such as 'dst_bytes_per_pkt' and 'dst_port' supported the 'benign' class.",
+      "evidence_ids": [
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that benign traffic can have high packet rates and short durations.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record used UDP (ip_proto=17), had a very short duration (0.0259 seconds), and had a high packet rate (77.2289 packets per second). However, most of the other features were typical of benign traffic.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.dst_port",
+      "SHAP3.src_pkts",
+      "SHAP3.payload_share"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.closed_normally"
+    ],
+    "summary": "The SHAP explanation showed that features such as 'dst_bytes_per_pkt' and 'dst_port' supported the 'benign' class, while 'src_ip_bytes' and 'closed_normally' slightly opposed it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Benign traffic can have high packet rates and short durations.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high packet rate could be due to a legitimate UDP-based application, such as a voice or video streaming service.",
+    "The short duration could be due to a brief exchange of information between the client and server."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on a decision tree model, which may not capture all nuances of network traffic.",
+    "The SHAP explanation provides feature attribution for the model's prediction, but it does not explain the real-world cause of the traffic."
+  ],
+  "recommended_response": "No action is required as the network flow record is consistent with benign traffic. Monitor the network for any unusual activity and ensure that all security tools are up to date and configured correctly.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

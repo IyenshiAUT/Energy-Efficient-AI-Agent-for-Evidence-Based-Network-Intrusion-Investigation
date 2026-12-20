@@ -1,0 +1,109 @@
+{
+  "run_dir": "inv-rec-7e3c70-20261216T072031-bd54",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow used UDP (ip_proto = 17), which is typical of benign traffic (between the 25th and 75th percentile).",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow had no reply from the server (no_reply = 1), which is observed in 10.2% of benign flows.",
+      "evidence_ids": [
+        "OBS1.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow had a very high number of attempts in the last 1 second (attempts_1s = 4697), which is higher than 95% of benign flows. However, this was not enough to override the overall benign classification.",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the flow as 'benign' with a class score of 1.0, and the SHAP explanation showed that features like refused_share_60s, ports_60s, and dst_port supported the 'benign' class.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'bruteforce' class showed that features like dst_port, closed_normally, and pkts_per_sec opposed the 'bruteforce' class, which supports the benign classification.",
+      "evidence_ids": [
+        "SHAP4.dst_port",
+        "SHAP4.closed_normally",
+        "SHAP4.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge about UDP floods (KB5.2) describes how UDP is commonly used for flooding attacks, but the observed behavior of this flow does not align with the characteristics of a UDP flood.",
+      "evidence_ids": [
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow does not exhibit behavior typical of a UDP flood.",
+      "evidence_ids": [
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation showed that features like refused_share_60s, ports_60s, and dst_port supported the 'benign' class, while attempts_60s opposed it.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.dst_port",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

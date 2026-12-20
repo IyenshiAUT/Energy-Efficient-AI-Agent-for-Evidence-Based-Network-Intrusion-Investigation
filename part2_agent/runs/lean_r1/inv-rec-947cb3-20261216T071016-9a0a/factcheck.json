@@ -1,0 +1,106 @@
+{
+  "run_dir": "inv-rec-947cb3-20261216T071016-9a0a",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts from the same client to the same server in the 60 seconds before this flow is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'dos' with a score of 1.0, indicating a high confidence in the prediction.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'attempts_60s' contributed positively to the prediction of 'dos', indicating that the high number of attempts is a strong indicator of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'ports_60s' also contributed positively to the prediction of 'dos', indicating that the lack of variation in destination ports is a strong indicator of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'no_reply' contributed positively to the prediction of 'dos', indicating that the lack of server response is a strong indicator of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'src_bytes_per_pkt' contributed positively to the prediction of 'dos', indicating that the small packet size is a strong indicator of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed traffic is consistent with a TCP SYN flood, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is supported by the high number of attempts from the same client to the same server within a short time frame, the lack of variation in destination ports, the small packet size, and the lack of server response. The low packet rate is an opposing feature.",
+      "evidence_ids": [
+        "attempts_60s",
+        "ports_60s",
+        "src_bytes_per_pkt",
+        "closed_normally",
+        "pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

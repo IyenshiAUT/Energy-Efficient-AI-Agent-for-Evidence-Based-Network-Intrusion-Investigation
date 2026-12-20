@@ -1,0 +1,104 @@
+{
+  "case_id": "rec-bb328b",
+  "investigation_id": "inv-rec-bb328b-20261216T083210-8865",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-bb328b is likely benign. The observed features are consistent with benign traffic, and the detector's prediction supports this. The SHAP contributions indicate that the features supporting the prediction of the class as 'benign' are more significant than those opposing it. The knowledge retrieved also supports the interpretation that UDP traffic with high packet rate and payload share can be associated with benign activities.",
+  "key_findings": [
+    {
+      "finding": "The IP protocol is UDP (value 17), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration of the flow is very short (0.0029 seconds), which is low for benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by both the client and server is 1, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The payload share is high (0.7627), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.payload_share"
+      ]
+    },
+    {
+      "finding": "The destination port is 53, which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The packet rate (pkts_per_sec) is high (697.3654), which is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features are consistent with benign traffic, including UDP traffic with high packet rate and payload share.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.dst_port",
+      "SHAP3.src_pkts",
+      "SHAP3.payload_share"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes"
+    ],
+    "summary": "The SHAP contributions indicate that the features 'dst_bytes_per_pkt', 'dst_port', 'src_pkts', and 'payload_share' support the prediction of the class as 'benign', while the feature 'src_ip_bytes' opposes it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "UDP traffic is widely deployed and is used for services such as DNS, SNMP, and DHCP.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "claim": "UDP scanning is generally slower and more difficult than TCP, but attackers do not ignore the protocol.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "claim": "UDP traffic with high packet rate and payload share can be associated with benign activities such as DNS queries and responses.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high packet rate and payload share could be associated with benign activities such as DNS queries and responses."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may not be a reliable indicator of malicious activity in this case."
+  ],
+  "recommended_response": "No action is required as the network flow record is likely benign. Monitor the traffic for any unusual patterns or anomalies in the future.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

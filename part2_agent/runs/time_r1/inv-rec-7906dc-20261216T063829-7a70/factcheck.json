@@ -1,0 +1,104 @@
+{
+  "run_dir": "inv-rec-7906dc-20261216T063829-7a70",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'attempts_60s' had a high contribution to the prediction of 'dos', indicating a large number of attempts to the same server within the last 60 seconds.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'ports_60s' had a high contribution to the prediction of 'dos', indicating a low number of different destination ports among those attempts.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'src_bytes_per_pkt' had a moderate contribution to the prediction of 'dos', indicating a low number of bytes per packet sent by the client.",
+      "evidence_ids": [
+        "SHAP3.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'closed_normally' had a moderate contribution to the prediction of 'dos', indicating that the server did not close the connection normally.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'no_reply' had a moderate contribution to the prediction of 'dos', indicating that the server did not reply to the client.",
+      "evidence_ids": [
+        "SHAP3.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior is consistent with a UDP flood attack, which is a type of denial of service (DoS) attack.",
+      "evidence_ids": [
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is supported by the high number of attempts to the same server within the last 60 seconds, the low number of different destination ports among those attempts, and the low number of bytes per packet sent by the client. The low number of packets per second is an opposing feature.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.src_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

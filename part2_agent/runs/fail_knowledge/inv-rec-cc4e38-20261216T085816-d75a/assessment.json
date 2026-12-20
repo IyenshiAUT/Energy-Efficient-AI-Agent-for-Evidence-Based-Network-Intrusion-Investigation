@@ -1,0 +1,75 @@
+{
+  "case_id": "rec-cc4e38",
+  "investigation_id": "inv-rec-cc4e38-20261216T085816-d75a",
+  "decision": "insufficient_evidence",
+  "suspected_class": "bruteforce",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-cc4e38 was flagged as a potential brute force attack based on the detector's prediction. However, the observed behavior does not clearly align with typical brute force attack patterns, and the evidence is inconclusive.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high number of packets and bytes sent by both the client and the server, which is unusual for benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'bruteforce' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' and 'dst_port' contributed to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' opposed the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP6.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of packets and bytes sent by both the client and the server, which is unusual for benign traffic. The flow has a duration that is high for benign traffic and a high number of packets and bytes sent by both the client and the server.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The model's prediction of 'bruteforce' is supported by the 'closed_normally' and 'dst_port' features, but the 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' features are neutral."
+  },
+  "conflicting_evidence": [
+    "The flow's behavior does not show signs of repeated login attempts or password guessing, which are typical of brute force attacks."
+  ],
+  "security_interpretation": [],
+  "alternative_explanations": [
+    "The flow could be a normal client that retries a refused connection many times, which was sometimes predicted as dos."
+  ],
+  "limitations": [
+    "The retrieve_knowledge tool did not succeed, so information about the behavior of brute force attacks could not be obtained."
+  ],
+  "recommended_response": "Further investigation is needed to determine whether the flow is benign or an attack. The evidence is inconclusive, and the investigation is incomplete due to the failure of the retrieve_knowledge tool.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "retrieve_knowledge"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

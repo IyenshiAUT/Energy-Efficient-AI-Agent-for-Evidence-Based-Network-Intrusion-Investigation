@@ -1,0 +1,80 @@
+{
+  "case_id": "rec-42f51c",
+  "investigation_id": "inv-rec-42f51c-20261216T083645-fc03",
+  "decision": "insufficient_evidence",
+  "suspected_class": "probe",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record was flagged as 'probe' by the detector, but the observed features do not strongly support this classification. The duration is unusually low, and the server sent no reply, which could be consistent with a probe or a benign connection. However, the evidence is not sufficient to confirm the attack class.",
+  "key_findings": [
+    {
+      "finding": "The duration is LOWER than 95% of benign flows (below the 5th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The destination port is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The detector predicted 'probe' with a score of 0.8987, but the SHAP explanation shows that the feature 'duration' opposes this prediction.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.duration"
+      ]
+    },
+    {
+      "finding": "The feature 'ip_proto' (UDP) supports the 'probe' prediction, but this alone is not sufficient to confirm an attack.",
+      "evidence_ids": [
+        "SHAP3.ip_proto"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very short duration, no reply from the server, and a high packet rate. These could be consistent with a probe or a benign connection.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.src_byte_share"
+    ],
+    "opposing_features": [
+      "SHAP3.duration"
+    ],
+    "summary": "The model's prediction of 'probe' is supported by features like 'ip_proto' and 'src_ip_bytes', but 'duration' opposes this prediction."
+  },
+  "conflicting_evidence": [
+    "The duration is unusually low, which could be consistent with a benign connection or a probe.",
+    "The server sent no reply, which is not uncommon in benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The 'probe' class is associated with scanning or reconnaissance activities, such as port scans.",
+      "evidence_ids": [
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign connection with no reply from the server.",
+    "The high packet rate could be due to a legitimate UDP-based application."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a single flow and may not account for context.",
+    "The observed features are not strongly indicative of a specific attack class."
+  ],
+  "recommended_response": "Further investigation is needed to determine the nature of the flow. Consider analyzing additional flows or checking for patterns in the traffic that may indicate an attack or benign behavior.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "budget_exhausted:max_tool_calls",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

@@ -1,0 +1,91 @@
+{
+  "case_id": "rec-8a415a",
+  "investigation_id": "inv-rec-8a415a-20261216T082641-23d1",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-8a415a is classified as benign. The observed features are consistent with typical benign traffic, and the detector's prediction is supported by the SHAP contributions and the retrieved knowledge.",
+  "key_findings": [
+    {
+      "finding": "The IP protocol is TCP (value 6), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration of the flow is very short (0.0001 seconds), which is lower than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by both the client and the server is 1, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The number of bytes sent by the client and the server is low, which is also typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The packets per second is very high (2000), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port is 80, which is lower than the 25th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features are consistent with typical benign traffic, including low byte counts, typical packet counts, and a short duration.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.dst_port",
+      "SHAP3.src_pkts",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.src_byte_share"
+    ],
+    "summary": "The features that support the prediction of 'benign' include dst_bytes_per_pkt, dst_port, src_pkts, and closed_normally. The features that oppose the prediction of 'benign' include src_ip_bytes and src_byte_share."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is typical of benign traffic.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high packets per second could be due to a short burst of traffic, which is typical in benign scenarios such as a quick handshake or a single request.",
+    "The low byte counts and short duration are consistent with a single TCP handshake, which is a common benign behavior."
+  ],
+  "limitations": [
+    "The high packets per second could be a false positive if the traffic is part of a larger attack, but the other features are consistent with benign behavior."
+  ],
+  "recommended_response": "No action is required as the network flow record is classified as benign and does not indicate any malicious activity based on the evidence reviewed.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

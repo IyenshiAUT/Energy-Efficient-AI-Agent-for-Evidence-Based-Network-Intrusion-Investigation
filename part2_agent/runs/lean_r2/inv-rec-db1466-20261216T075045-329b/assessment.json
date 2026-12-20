@@ -1,0 +1,80 @@
+{
+  "case_id": "rec-db1466",
+  "investigation_id": "inv-rec-db1466-20261216T075045-329b",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-db1466 is classified as a probe attack based on the high number of attempts and ports scanned, combined with the detector's prediction and SHAP explanation.",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high number of attempts and ports scanned in the last 60 seconds, which is highly unusual for benign traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'probe' with a score of 1.0, indicating a strong confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'probe' class highlights that the high number of ports scanned in the last 60 seconds and the lack of a closed connection strongly support the 'probe' classification.",
+      "evidence_ids": [
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The behavior of the flow aligns with the characteristics of a probe attack, such as scanning multiple ports and not completing a connection.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of attempts and ports scanned in the last 60 seconds, which is highly unusual for benign traffic. The server sent an RST packet, indicating that the connection was refused. The flow has a very high packet rate, which is typical of scanning behavior.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "ports_60s",
+      "closed_normally",
+      "src_pkts",
+      "pkts_per_sec"
+    ],
+    "opposing_features": [
+      "dst_port",
+      "burst"
+    ],
+    "summary": "The SHAP explanation for the 'probe' class highlights that the high number of ports scanned in the last 60 seconds and the lack of a closed connection strongly support the 'probe' classification."
+  },
+  "conflicting_evidence": [
+    "The detector's prediction for 'benign' is weak, as the SHAP explanation indicates that the 'dst_port' feature alone contributes significantly to the 'benign' class, which is known to be a weakness in the model."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The behavior of the flow aligns with the characteristics of a probe attack, such as scanning multiple ports and not completing a connection.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate scan if it is part of a network discovery process. However, the high number of attempts and ports scanned in a short period of time is more indicative of a probe attack."
+  ],
+  "limitations": [
+    "The detector may over-rely on the 'dst_port' feature, which could lead to false positives or negatives if the port is not a typical target for benign traffic."
+  ],
+  "recommended_response": "Monitor the source IP and block further traffic from this IP if it is determined to be malicious. Conduct further investigation to confirm the nature of the traffic and ensure that legitimate traffic is not being blocked erroneously.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

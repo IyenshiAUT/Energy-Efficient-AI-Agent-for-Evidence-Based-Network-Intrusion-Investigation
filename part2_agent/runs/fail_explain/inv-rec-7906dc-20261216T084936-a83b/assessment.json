@@ -1,0 +1,71 @@
+{
+  "case_id": "rec-7906dc",
+  "investigation_id": "inv-rec-7906dc-20261216T084936-a83b",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "low",
+  "summary": "The network flow record rec-7906dc was flagged as a potential 'dos' attack by the intrusion detector. However, the explain_prediction tool is unavailable, which limits our ability to understand the specific features that contributed to this prediction. The observed features show anomalies such as a high number of attempts from the same client to the same server and no response from the server, which could indicate a potential attack. However, without further explanation of the prediction, the evidence is not conclusive.",
+  "key_findings": [
+    {
+      "finding": "The number of flows from the same client to the same server in the 1 second before this flow (attempts_1s = 4825) is extremely high and is above the 95th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ]
+    },
+    {
+      "finding": "The number of flows from the same client to the same server in the 10 seconds before this flow (attempts_10s = 9796) is extremely high and is above the 95th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_10s"
+      ]
+    },
+    {
+      "finding": "The number of flows from the same client to the same server in the 60 seconds before this flow (attempts_60s = 9796) is extremely high and is above the 95th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The server did not accept the TCP connection (accepted = 0), which is typical of benign traffic but could also be indicative of a potential attack.",
+      "evidence_ids": [
+        "OBS1.accepted"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of attempts from the same client to the same server and no response from the server, which could indicate a potential attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The intrusion detector predicted the flow as a 'dos' attack with a score of 1.0. However, the explain_prediction tool is unavailable, so we cannot determine the specific features that contributed to this prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "TCP SYN flood attacks are characterized by sending a flood of TCP SYN packets to the victim, requesting connection setup, but then not completing the connection setup.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts from the same client to the same server could be due to a legitimate client retrying a connection multiple times.",
+    "The lack of response from the server could be due to a legitimate server not accepting the connection."
+  ],
+  "limitations": [
+    "The explain_prediction tool is unavailable, which limits our ability to understand the specific features that contributed to the prediction of 'dos'."
+  ],
+  "recommended_response": "Further investigation is recommended to confirm the nature of the flow and determine whether it is a legitimate connection attempt or a potential attack. The explain_prediction tool should be made available to provide a more detailed analysis of the prediction and the features that contributed to it.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

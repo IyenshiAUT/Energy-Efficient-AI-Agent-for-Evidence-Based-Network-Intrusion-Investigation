@@ -1,0 +1,92 @@
+{
+  "case_id": "rec-42f51c",
+  "investigation_id": "inv-rec-42f51c-20261216T085446-764d",
+  "decision": "insufficient_evidence",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "low",
+  "summary": "The network flow record rec-42f51c shows features that are highly unusual for benign traffic, such as a destination port (19405) higher than 95% of benign flows, and a very high number of attempts and different ports scanned in the last 1s, 10s, and 60s. However, the intrusion detector predicted the flow as 'benign' with a class score of 1.0, and the explain_prediction tool was unavailable, preventing a detailed analysis of the model's reasoning. This lack of model explanation and the conflicting evidence make it impossible to determine with confidence whether the flow is benign or malicious.",
+  "key_findings": [
+    {
+      "finding": "The destination port (19405) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "OBS6.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 1s (301) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS6.attempts_1s"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports in the last 1s (301) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.ports_1s",
+        "OBS6.ports_1s"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 10s (8905) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_10s",
+        "OBS6.attempts_10s"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports in the last 10s (6841) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.ports_10s",
+        "OBS6.ports_10s"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 60s (36137) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "OBS6.attempts_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a destination port (19405) higher than 95% of benign flows, and a very high number of attempts and different ports scanned in the last 1s, 10s, and 60s. These features are highly unusual for benign traffic.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The intrusion detector predicted the flow as 'benign' with a class score of 1.0, but the explain_prediction tool was unavailable, preventing a detailed analysis of the model's reasoning."
+  },
+  "conflicting_evidence": [
+    "The observed features (high number of attempts and different ports scanned) are highly unusual for benign traffic.",
+    "The intrusion detector predicted the flow as 'benign', but the explain_prediction tool was unavailable, preventing a detailed analysis of the model's reasoning."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "UDP traffic can be used for both benign and malicious activities, such as port scanning and denial-of-service attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a port scan, as indicated by the high number of attempts and different ports scanned in the last 1s, 10s, and 60s.",
+    "The flow could be a denial-of-service attack, as indicated by the high number of attempts and different ports scanned."
+  ],
+  "limitations": [
+    "The explain_prediction tool was unavailable, preventing a detailed analysis of the model's reasoning.",
+    "The intrusion detector predicted the flow as 'benign', but the observed features are highly unusual for benign traffic."
+  ],
+  "recommended_response": "Further investigation is needed to determine whether the flow is benign or malicious. The flow should be monitored closely, and additional tools should be used to analyze the model's reasoning and the observed features in more detail.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-947cb3",
+  "target_class": "dos",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 1.0,
+      "sum_check": 1.0,
+      "other_features_total": 0.0719,
+      "dst_port_share_of_support": 0.047,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.attempts_60s",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "feature": "attempts_60s",
+      "value": 12553,
+      "contribution": 0.3017,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.ports_60s",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "feature": "ports_60s",
+      "value": 1,
+      "contribution": 0.2247,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.src_bytes_per_pkt",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "feature": "src_bytes_per_pkt",
+      "value": 28,
+      "contribution": 0.0886,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.0835,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.pkts_per_sec",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "feature": "pkts_per_sec",
+      "value": 0.3897,
+      "contribution": -0.0734,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.no_reply",
+      "record_id": "rec-947cb3",
+      "target_class": "dos",
+      "feature": "no_reply",
+      "value": 1,
+      "contribution": 0.053,
+      "direction": "supports"
+    }
+  ]
+}

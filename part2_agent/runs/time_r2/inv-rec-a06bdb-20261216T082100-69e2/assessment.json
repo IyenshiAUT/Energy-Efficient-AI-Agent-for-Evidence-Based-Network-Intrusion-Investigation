@@ -1,0 +1,98 @@
+{
+  "case_id": "rec-a06bdb",
+  "investigation_id": "inv-rec-a06bdb-20261216T082100-69e2",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "medium",
+  "summary": "The network flow record rec-a06bdb exhibits characteristics that are consistent with both benign and potential DoS attack behavior. The trained intrusion detector predicted it as 'benign' with a score of 0.7189, and 'dos' as the runner-up class with a score of 0.2811. The observed behavior aligns with normal TCP connection establishment and termination, but the high number of attempts and the low destination port may be indicative of a potential DoS attack. The evidence is not conclusive.",
+  "key_findings": [
+    {
+      "finding": "The flow used TCP (ip_proto = 6), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration of the flow was 58.91 seconds, which is higher than 95% of benign flows, indicating a potentially long connection.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The client and server sent 14 packets each, which is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The client sent 14 SYN packets, which is higher than 95% of benign flows, suggesting potential for a SYN flood.",
+      "evidence_ids": [
+        "OBS1.src_syn"
+      ]
+    },
+    {
+      "finding": "The destination port was 80, which is low for benign traffic (between the 5th and 25th percentile), possibly indicating a targeted port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 1 second, 10 seconds, and 60 seconds were all extremely high, indicating a potential for a flood or brute force attack.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s",
+        "OBS1.attempts_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow did not close normally, and the payload share was 0, which is typical of benign traffic.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.duration",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The features that supported the prediction of 'benign' included duration, pkts_per_sec, refused_share_60s, and dst_port."
+  },
+  "conflicting_evidence": [
+    "The high number of attempts in the last 1 second, 10 seconds, and 60 seconds may indicate a potential for a flood or brute force attack."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "TCP SYN flood attacks involve sending a flood of SYN packets to exhaust the backlog of half-open connections.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "claim": "A normal TCP connection is characterized by the conn_state SF, which is consistent with the observed behavior of the flow.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts and the low destination port may be indicative of a potential DoS attack, but the evidence is not conclusive."
+  ],
+  "limitations": [
+    "The detector's prediction is not the certainty of the decision. The observed behavior must be checked against the prediction."
+  ],
+  "recommended_response": "Further investigation is recommended to determine whether the flow is benign or an attack. The evidence is not conclusive, and the flow may require additional analysis to rule out a potential DoS attack.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

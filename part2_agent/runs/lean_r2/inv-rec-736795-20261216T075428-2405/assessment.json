@@ -1,0 +1,90 @@
+{
+  "case_id": "rec-736795",
+  "investigation_id": "inv-rec-736795-20261216T075428-2405",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-736795 is classified as an attack of the probe class. This is supported by the high number of flows to different ports, the high number of attempts in the last 10 seconds, and the high pkts_per_sec. These features are consistent with a port scan, as described in the Nmap Reference Guide.",
+  "key_findings": [
+    {
+      "finding": "The destination port (58339) is higher than 95% of benign flows, indicating an unusual port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports in the last 10 seconds (20378) is higher than 95% of benign flows, indicating a port scan.",
+      "evidence_ids": [
+        "OBS1.ports_10s"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 10 seconds (20541) is higher than 95% of benign flows, indicating a high volume of traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_10s"
+      ]
+    },
+    {
+      "finding": "The packets per second (2000) is higher than 95% of benign flows, indicating a high rate of traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'probe' with a score of 1.0, indicating a high confidence in the prediction.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'probe' class indicates that the feature 'ports_60s' (65535) and 'closed_normally' (0) strongly support the prediction.",
+      "evidence_ids": [
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record shows a high number of attempts to different ports, a high rate of packets per second, and a high number of different ports in the last 10 seconds. These features are consistent with a port scan.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "ports_60s",
+      "closed_normally",
+      "src_pkts",
+      "pkts_per_sec"
+    ],
+    "opposing_features": [
+      "dst_port",
+      "burst"
+    ],
+    "summary": "The SHAP explanation for the 'probe' class indicates that the feature 'ports_60s' (65535) and 'closed_normally' (0) strongly support the prediction."
+  },
+  "conflicting_evidence": [
+    "The SHAP explanation for the 'benign' class indicates that the feature 'dst_port' (58339) supports the prediction, but this is known to be a weakness of the detector."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a port scan, as described in the Nmap Reference Guide.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts to different ports could be due to a legitimate scan, but the high rate of packets per second and the high number of different ports in the last 10 seconds are more consistent with a port scan."
+  ],
+  "limitations": [
+    "The detector is known to over-rely on the port feature, which may lead to false positives."
+  ],
+  "recommended_response": "The network flow record should be blocked and further investigation should be conducted to determine the source of the traffic and to prevent further attacks.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

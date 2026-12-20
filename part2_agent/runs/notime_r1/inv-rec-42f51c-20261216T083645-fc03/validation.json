@@ -1,0 +1,34 @@
+{
+  "run_dir": "inv-rec-42f51c-20261216T083645-fc03",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 12,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [
+    "C5 (origin C4)",
+    "C6 (origin C4)",
+    "C7 (origin C4)",
+    "C8 (origin C4)",
+    "C9 (origin C4)",
+    "C10 (origin C4)",
+    "C11 (origin C4)",
+    "C12 (origin C4)"
+  ],
+  "result_file_problems": [],
+  "cited_evidence_ids": 12,
+  "unresolved_evidence_ids": [],
+  "cited_passages": [
+    "nmap-scan#p034",
+    "nmap-scan#p035"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 1.0,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": true
+}

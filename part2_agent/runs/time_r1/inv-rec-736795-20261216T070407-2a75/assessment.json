@@ -1,0 +1,96 @@
+{
+  "case_id": "rec-736795",
+  "investigation_id": "inv-rec-736795-20261216T070407-2a75",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-736795 is classified as an attack, specifically a probe attack. The observed features, including a high number of attempts, unusual destination port, and high rate of packets per second, are consistent with the behavior of a probe attack. The trained intrusion detector predicted the class as 'probe' with a score of 1.0, and the feature contributions from the SHAP explanation support this prediction.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high number of attempts in the last 1 second and 10 seconds, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s"
+      ]
+    },
+    {
+      "finding": "The destination port (58339) is higher than 95% of benign flows, indicating an unusual port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of packets per second (2000) is higher than 95% of benign flows, indicating a high rate of traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'ports_60s' (65535) strongly supports the prediction of 'probe'.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' (0) supports the prediction of 'probe'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of attempts, unusual destination port, and high rate of packets per second, which are consistent with the behavior of a probe attack.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.src_pkts",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port",
+      "SHAP3.burst"
+    ],
+    "summary": "The features 'ports_60s', 'closed_normally', 'src_pkts', and 'pkts_per_sec' support the prediction of 'probe', while 'dst_port' and 'burst' oppose it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Probe attacks are characterized by scanning techniques such as Null scan, FIN scan, and Xmas scan, which involve sending packets with specific TCP flags to determine the state of ports on a target system.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "claim": "If a RST packet is received, the port is considered closed, while no response means it is open|filtered.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign traffic with unusual behavior, but the high number of attempts and unusual port make this less likely."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible scenarios.",
+    "Further investigation is needed to confirm the classification."
+  ],
+  "recommended_response": "Monitor the network for similar traffic patterns and investigate further to confirm the classification as a probe attack. Implement additional security measures to prevent potential reconnaissance activities.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

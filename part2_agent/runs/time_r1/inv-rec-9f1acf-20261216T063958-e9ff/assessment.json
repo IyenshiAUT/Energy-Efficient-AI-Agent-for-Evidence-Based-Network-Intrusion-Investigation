@@ -1,0 +1,87 @@
+{
+  "case_id": "rec-9f1acf",
+  "investigation_id": "inv-rec-9f1acf-20261216T063958-e9ff",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-9f1acf is classified as a denial-of-service (dos) attack. The high number of attempts from the same client to the same server in the last 1, 10, and 60 seconds strongly supports this classification. The SHAP explanation highlights that the feature 'attempts_60s' is the most significant contributor to the 'dos' prediction. The observed behavior aligns with the characteristics of a TCP SYN flood, which aims to exhaust the victim's resources by overwhelming them with connection requests.",
+  "key_findings": [
+    {
+      "finding": "The number of attempts from the same client to the same server in the last 60 seconds is extremely high, far above the 95th percentile for benign traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'attempts_60s' has the highest contribution to the 'dos' class, indicating that the high number of attempts in the last 60 seconds strongly supports the 'dos' prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'ports_60s' also contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The feature 'attempts_1s' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.attempts_1s"
+      ]
+    },
+    {
+      "finding": "The feature 'dst_port' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.dst_port"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow is using TCP (ip_proto = 6), which is typical for benign traffic. The duration of the flow is high (52.32 seconds), which is above the 75th percentile for benign traffic. The number of packets sent by both the client and server (src_pkts = 12, dst_pkts = 12) is high for benign traffic. The number of SYN packets sent by the client (src_syn = 12) is above the 95th percentile for benign traffic. The number of attempts from the same client to the same server in the last 1 second (attempts_1s = 14821), 10 seconds (attempts_10s = 99033), and 60 seconds (attempts_60s = 121979) is extremely, ",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.attempts_1s"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The feature 'attempts_60s' has the highest contribution to the 'dos' class, indicating that the high number of attempts in the last 60 seconds strongly supports the 'dos' prediction. The feature 'ports_60s' also contributes positively to the 'dos' class. The feature 'closed_normally' contributes positively to the 'dos' class. The feature 'attempts_1s' contributes positively to the 'dos' class. The feature 'dst_port' contributes positively to the 'dos' class."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior aligns with the characteristics of a TCP SYN flood, which aims to exhaust the victim's resources by overwhelming them with connection requests.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign flow with a high number of attempts due to a legitimate reason, but the observed behavior does not align with typical benign traffic."
+  ],
+  "limitations": [
+    "The detector uses the 'dst_port' feature, which may not be reliable for determining the class of the flow. The observed behavior does not align with typical benign traffic."
+  ],
+  "recommended_response": "The network flow record rec-9f1acf is classified as a denial-of-service (dos) attack. The high number of attempts from the same client to the same server in the last 1, 10, and 60 seconds strongly supports this classification. The SHAP explanation highlights that the feature 'attempts_60s' is the most significant contributor to the 'dos' prediction. The observed behavior aligns with the behavior,",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

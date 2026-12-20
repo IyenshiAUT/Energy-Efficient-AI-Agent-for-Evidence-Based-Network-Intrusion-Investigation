@@ -1,0 +1,47 @@
+{
+  "record_id": "rec-5bd70c",
+  "reference_source": "benign flows of the training split (31838 flows)",
+  "evidence": [
+    {
+      "evidence_id": "OBS5.closed_normally",
+      "record_id": "rec-5bd70c",
+      "feature": "closed_normally",
+      "description": "1 if both sides ended the TCP connection with FIN",
+      "value": 1,
+      "benign_reference": {
+        "share_of_benign_flows_with_value_1": 0.0345
+      },
+      "comparison": "3.4% of benign training flows have the value 1"
+    },
+    {
+      "evidence_id": "OBS5.dst_port",
+      "record_id": "rec-5bd70c",
+      "feature": "dst_port",
+      "description": "destination port (0 for ICMP)",
+      "value": 22,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 443,
+        "50%": 443,
+        "75%": 3478,
+        "95%": 8241
+      },
+      "comparison": "low for benign traffic (between the 5th and 25th percentile)"
+    },
+    {
+      "evidence_id": "OBS5.pkts_per_sec",
+      "record_id": "rec-5bd70c",
+      "feature": "pkts_per_sec",
+      "description": "packets per second, both directions",
+      "value": 2.602,
+      "benign_reference": {
+        "5%": 0.1847,
+        "25%": 0.4676,
+        "50%": 1.0,
+        "75%": 26.1926,
+        "95%": 1000
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    }
+  ]
+}

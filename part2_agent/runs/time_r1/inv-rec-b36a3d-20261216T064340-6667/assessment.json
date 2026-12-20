@@ -1,0 +1,90 @@
+{
+  "case_id": "rec-b36a3d",
+  "investigation_id": "inv-rec-b36a3d-20261216T064340-6667",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "none",
+  "confidence": "medium",
+  "summary": "The network flow record rec-b36a3d was flagged as a potential denial-of-service (DoS) attack by the intrusion detector. However, the observed behavior does not clearly align with the characteristics of a DoS attack, and the evidence is inconclusive.",
+  "key_findings": [
+    {
+      "finding": "The intrusion detector predicted the class as 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation highlights that the feature 'attempts_60s' (value: 54191) and 'ports_60s' (value: 1) significantly support the prediction of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The observed features from the inspect_traffic function show that the flow has a low number of packets and bytes, and the connection was accepted by the server, which is more typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.accepted"
+      ]
+    },
+    {
+      "finding": "The feature 'src_rst' is higher than 95% of benign flows, which might indicate an anomaly, but it is not sufficient to confirm a DoS attack on its own.",
+      "evidence_ids": [
+        "OBS1.src_rst"
+      ]
+    },
+    {
+      "finding": "Retrieved knowledge about TCP SYN flood attacks supports the mechanism of overwhelming a server with connection requests, but the observed behavior does not clearly align with this mechanism.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a low number of packets and bytes, and the connection was accepted by the server, which is more typical of benign traffic.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.attempts_1s"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction is supported by features indicating a high number of attempts to the same server within the last 60 seconds and a low number of different ports targeted. However, the feature 'pkts_per_sec' opposes the prediction."
+  },
+  "conflicting_evidence": [
+    "OBS1.src_pkts",
+    "OBS1.dst_pkts",
+    "OBS1.accepted"
+  ],
+  "security_interpretation": [
+    {
+      "claim": "TCP SYN flood attacks involve overwhelming a server with connection requests, leading to resource exhaustion.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed behavior is more consistent with benign traffic, as the flow has a low number of packets and bytes, and the connection was accepted by the server."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction may be influenced by features such as 'attempts_60s' and 'ports_60s', which may not be sufficient to confirm a DoS attack on their own."
+  ],
+  "recommended_response": "Further investigation or human review is recommended to determine whether the network flow record rec-b36a3d is an attack or benign traffic, as the evidence is inconclusive at this time.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

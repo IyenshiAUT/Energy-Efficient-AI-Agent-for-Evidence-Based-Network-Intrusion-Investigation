@@ -1,6 +1,6 @@
-# Part 4: Quality and Efficiency
+# Evaluation: quality and energy
 
-The agent on 30 fixed test cases in three settings. The normal and lean settings ran twice. Every run uses the same cases, computer and limits. The rules were written before the runs ([PROTOCOL.md](../PROTOCOL.md), change 10).
+How good are the agent's decisions, how trustworthy is its evidence, and what does an investigation cost? To answer this, the agent investigated the same 30 held-out test cases in three settings, on the same computer and with the same limits. The normal and lean settings ran twice. The rules for the comparison were written down before the runs ([PROTOCOL.md](../PROTOCOL.md), change 10). The raw runs are in [part2_agent/runs/](../part2_agent/runs/README.md).
 
 - **With history:** the normal agent, with the detector that sees what the client did in the last 60 seconds.
 - **Lean:** the same, without the free-text closing summary before the final assessment.
@@ -73,7 +73,15 @@ Eight cases ran again with one tool switched off ([tool_failure.csv](results/too
 The harness tells the model that an incomplete investigation must end as `insufficient_evidence`. The model followed this in all 16 runs, so the harness never had to overrule it.
 
 ## Manual audit
-Eight investigations (56 claims) are checked by hand: 2 benign, 3 attack and 3 difficult cases, chosen by a fixed rule. **The human review is pending.** See [audit/](audit/).
+Eight investigations (56 claims) were checked by hand: 2 benign, 3 attack and 3 difficult cases, chosen by a fixed rule. Each claim was compared with the evidence it cites.
+
+| Claims | Total | Supported | Partly supported | Unsupported |
+|---|---|---|---|---|
+| Citing tool measurements | 41 | 33 | 8 | 0 |
+| Citing a retrieved passage | 15 | 4 | 9 | 2 |
+| All | 56 | 37 | 17 | 2 |
+
+Every cited number was correct; the weak point is retrieved knowledge, which usually matches the topic but does not establish the claim. Details are in [audit/](audit/).
 
 The 7 automatic flags of the normal run were also read: 2 are real errors, 1 cites the wrong explanation, and 4 are false alarms. The check is useful for finding candidates, but its rate is not an error rate.
 

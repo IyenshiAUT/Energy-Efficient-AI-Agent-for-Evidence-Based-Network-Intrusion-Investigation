@@ -1,0 +1,89 @@
+{
+  "case_id": "rec-bb328b",
+  "investigation_id": "inv-rec-bb328b-20261216T085218-ec5b",
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-bb328b was flagged for investigation. The intrusion detector predicted the class as 'benign' with a high score (0.9999), and the runner-up class was 'probe' with a very low score (0.0001). However, the SHAP explanation for the prediction could not be retrieved due to repeated failures, which limits the ability to fully understand the features that contributed to the prediction. The observed features are mostly consistent with benign traffic, but there is no strong evidence of malicious activity.",
+  "key_findings": [
+    {
+      "finding": "The IP protocol is UDP (value 17), which is typical of benign traffic (between the 25th and 75th percentile).",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration is very low (0.0029 seconds), which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by both the client and server is 1, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The payload bytes sent by the server (128) and the packet rate (697.3654 packets per second) are high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_bytes",
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port is 53, which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 1 second (3) and 10 seconds (14) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features are mostly consistent with benign traffic, and there is no strong evidence of malicious activity.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The SHAP explanation for the prediction could not be retrieved due to repeated failures."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "UDP traffic is often associated with both benign and malicious activities.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    },
+    {
+      "claim": "UDP-based scanning is typically associated with probe behavior, but the evidence here does not clearly indicate such activity.",
+      "evidence_ids": [
+        "KB5.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The lack of SHAP explanation limits the ability to fully validate the prediction."
+  ],
+  "limitations": [
+    "The SHAP explanation for the detector's prediction could not be retrieved due to repeated failures. This limits the ability to fully understand the features that contributed to the prediction."
+  ],
+  "recommended_response": "Further investigation or human review may be necessary for confirmation, as the evidence is incomplete and the SHAP explanation is missing, which limits the ability to fully validate the prediction.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

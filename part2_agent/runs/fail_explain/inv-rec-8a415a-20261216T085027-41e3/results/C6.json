@@ -1,0 +1,186 @@
+{
+  "record_id": "rec-8a415a",
+  "reference_source": "benign flows of the training split (31838 flows)",
+  "evidence": [
+    {
+      "evidence_id": "OBS6.duration",
+      "record_id": "rec-8a415a",
+      "feature": "duration",
+      "description": "seconds from first to last packet; flows are cut after 60 s",
+      "value": 0.0001,
+      "benign_reference": {
+        "5%": 0.0001,
+        "25%": 0.1177,
+        "50%": 13.4857,
+        "75%": 16.4046,
+        "95%": 54.1539
+      },
+      "comparison": "LOWER than 95% of benign flows (below the 5th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.pkts_per_sec",
+      "record_id": "rec-8a415a",
+      "feature": "pkts_per_sec",
+      "description": "packets per second, both directions",
+      "value": 2000,
+      "benign_reference": {
+        "5%": 0.1847,
+        "25%": 0.4676,
+        "50%": 1.0,
+        "75%": 26.1926,
+        "95%": 1000
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.attempts_1s",
+      "record_id": "rec-8a415a",
+      "feature": "attempts_1s",
+      "description": "flows from the same client to the same server in the 1 s before this flow",
+      "value": 109,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0,
+        "95%": 11
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.ports_1s",
+      "record_id": "rec-8a415a",
+      "feature": "ports_1s",
+      "description": "different destination ports among those flows (1 s)",
+      "value": 2,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0,
+        "95%": 1
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.same_port_share_1s",
+      "record_id": "rec-8a415a",
+      "feature": "same_port_share_1s",
+      "description": "share of those flows to the same port as this flow (1 s)",
+      "value": 0.9908,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0,
+        "95%": 1
+      },
+      "comparison": "high for benign traffic (between the 75th and 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.attempts_10s",
+      "record_id": "rec-8a415a",
+      "feature": "attempts_10s",
+      "description": "flows from the same client to the same server in the 10 s before this flow",
+      "value": 176,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 2,
+        "95%": 28
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.ports_10s",
+      "record_id": "rec-8a415a",
+      "feature": "ports_10s",
+      "description": "different destination ports among those flows (10 s)",
+      "value": 2,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 1,
+        "95%": 2
+      },
+      "comparison": "high for benign traffic (between the 75th and 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.same_port_share_10s",
+      "record_id": "rec-8a415a",
+      "feature": "same_port_share_10s",
+      "description": "share of those flows to the same port as this flow (10 s)",
+      "value": 0.9716,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0.9969,
+        "95%": 1
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.attempts_60s",
+      "record_id": "rec-8a415a",
+      "feature": "attempts_60s",
+      "description": "flows from the same client to the same server in the 60 s before this flow",
+      "value": 1339,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 2,
+        "50%": 6,
+        "75%": 9,
+        "95%": 102
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.ports_60s",
+      "record_id": "rec-8a415a",
+      "feature": "ports_60s",
+      "description": "different destination ports among those flows (60 s)",
+      "value": 3,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 1,
+        "50%": 2,
+        "75%": 2,
+        "95%": 3
+      },
+      "comparison": "high for benign traffic (between the 75th and 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.same_port_share_60s",
+      "record_id": "rec-8a415a",
+      "feature": "same_port_share_60s",
+      "description": "share of those flows to the same port as this flow (60 s)",
+      "value": 0.8671,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0.2,
+        "50%": 0.6667,
+        "75%": 1,
+        "95%": 1
+      },
+      "comparison": "typical of benign traffic (between the 25th and 75th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.refused_share_60s",
+      "record_id": "rec-8a415a",
+      "feature": "refused_share_60s",
+      "description": "share of finished flows that the server refused (60 s)",
+      "value": 0.2695,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0,
+        "95%": 0.0708
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    }
+  ]
+}

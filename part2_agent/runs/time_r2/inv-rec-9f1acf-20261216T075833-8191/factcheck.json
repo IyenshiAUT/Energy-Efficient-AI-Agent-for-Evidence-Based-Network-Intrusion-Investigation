@@ -1,0 +1,106 @@
+{
+  "run_dir": "inv-rec-9f1acf-20261216T075833-8191",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts from the same client to the same server in the last 60 seconds is extremely high, far above the 95th percentile for benign traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'attempts_60s' has the highest contribution to the 'dos' class, indicating that the high number of attempts in the last 60 seconds strongly supports the 'dos' prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'ports_60s' also contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'closed_normally' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'attempts_1s' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'dst_port' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior aligns with the characteristics of a TCP SYN flood, which aims to exhaust the victim's resources by overwhelming them with connection requests.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The feature 'attempts_60s' has the highest contribution to the 'dos' class, indicating that the high number of attempts in the last 60 seconds strongly supports the 'dos' prediction. The feature 'ports_60s' also contributes positively to the 'dos' class. The feature 'closed_normally' contributes positively to the 'dos' class. The feature 'attempts_1s' contributes positively to the 'dos' class. The feature 'dst_port' contributes positively to the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_1s",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

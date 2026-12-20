@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-db1466",
+  "target_class": "probe",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.9097,
+      "sum_check": 0.9097,
+      "other_features_total": 0.0232,
+      "dst_port_share_of_support": 0.0,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.src_ip_bytes",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "feature": "src_ip_bytes",
+      "value": 44,
+      "contribution": 0.2783,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_bytes_per_pkt",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "feature": "dst_bytes_per_pkt",
+      "value": 40,
+      "contribution": 0.1792,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.1167,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.pkts_per_sec",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "feature": "pkts_per_sec",
+      "value": 2000,
+      "contribution": 0.0805,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "feature": "dst_port",
+      "value": 28483,
+      "contribution": -0.0441,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.src_byte_share",
+      "record_id": "rec-db1466",
+      "target_class": "probe",
+      "feature": "src_byte_share",
+      "value": 0.5238,
+      "contribution": 0.0259,
+      "direction": "supports"
+    }
+  ]
+}

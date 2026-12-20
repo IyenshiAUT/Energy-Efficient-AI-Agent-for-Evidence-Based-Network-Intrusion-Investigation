@@ -1,0 +1,89 @@
+{
+  "case_id": "rec-140f08",
+  "investigation_id": "inv-rec-140f08-20261216T083724-db2d",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-140f08 is classified as benign. The observed features are typical of benign traffic, the detector predicted 'benign' with a score of 1.0, and the SHAP explanation supports this prediction. The traffic involves minimal packet and byte exchange, and the high packet rate is within the benign reference range.",
+  "key_findings": [
+    {
+      "finding": "The observed features are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation supports the 'benign' class prediction.",
+      "evidence_ids": [
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port",
+        "SHAP3.src_pkts",
+        "SHAP3.payload_share"
+      ]
+    },
+    {
+      "finding": "Retrieved knowledge supports the interpretation that the traffic is benign.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow uses UDP (ip_proto = 17), has a very short duration (0.0179 seconds), and involves minimal packet and byte exchange (1 packet each direction, 40 and 32 payload bytes). The traffic is typical of benign behavior for most features, except for a high pkts_per_sec (111.9003), which is between the 75th and 95th percentile of benign traffic. The destination port (3478) is within the benign reference range.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.dst_port",
+      "SHAP3.src_pkts",
+      "SHAP3.payload_share"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes"
+    ],
+    "summary": "The SHAP values indicate that features such as dst_bytes_per_pkt (60) and dst_port (3478) support the 'benign' class. Other features like src_ip_bytes (68) slightly oppose the 'benign' class, but the overall contribution is still in favor of 'benign.'"
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Benign traffic can involve low-duration UDP flows.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    },
+    {
+      "claim": "Benign traffic can have high packet rates in certain contexts.",
+      "evidence_ids": [
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be part of a UDP-based service or protocol, such as VoIP or gaming, which may involve short bursts of traffic.",
+    "The high packet rate could be due to a legitimate network event or a normal part of the service being used."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may not be sufficient to distinguish between benign and malicious traffic in all cases.",
+    "A single flow has no context about other flows, so it may be difficult to determine if this is part of a larger attack."
+  ],
+  "recommended_response": "No action is required as the traffic is classified as benign. Continue monitoring for any unusual patterns or anomalies that may indicate an attack in the future.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

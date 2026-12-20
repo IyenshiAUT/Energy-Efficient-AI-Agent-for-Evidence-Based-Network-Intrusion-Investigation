@@ -1,0 +1,130 @@
+{
+  "run_dir": "inv-rec-0a7e51-20261216T074959-937d",
+  "claims_checked": 9,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed traffic has a high number of packets and bytes sent by both the client and the server, which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the flow as 'benign' with a score of 0.7925, and 'dos' as the runner-up class with a score of 0.2075.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'closed_normally', and 'refused_share_60s' supported the prediction, while 'dst_rst' opposed it.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'dos' class indicates that 'dst_rst' and 'src_pkts' supported the prediction, while 'pkts_per_sec' and 'ip_proto' opposed it.",
+      "evidence_ids": [
+        "SHAP4.dst_rst",
+        "SHAP4.src_pkts",
+        "SHAP4.pkts_per_sec",
+        "SHAP4.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The traffic does not exhibit characteristics of a TCP SYN flood, as described in the retrieved knowledge about DoS attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The traffic is consistent with normal TCP connection establishment and termination, as described in the Zeek documentation.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic does not exhibit characteristics of a TCP SYN flood, as described in the retrieved knowledge about DoS attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic is consistent with normal TCP connection establishment and termination, as described in the Zeek documentation.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'closed_normally', and 'refused_share_60s' supported the prediction, while 'dst_rst' opposed it.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s",
+        "SHAP3.dst_rst",
+        "SHAP3.src_byte_share",
+        "SHAP3.payload_share",
+        "SHAP3.dst_port_share_of_support"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

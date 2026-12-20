@@ -1,0 +1,81 @@
+{
+  "case_id": "rec-140f08",
+  "investigation_id": "inv-rec-140f08-20261216T065123-3f98",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-140f08 is benign. The observed features align with typical benign behavior, the intrusion detector strongly predicts it as benign, and the SHAP analysis supports this prediction. There is no evidence of a UDP flood, probe, or brute force attack.",
+  "key_findings": [
+    {
+      "finding": "The flow uses UDP (ip_proto = 17), has a very short duration (0.0179 seconds), and involves minimal packet and byte exchanges (src_pkts = 1, dst_pkts = 1, src_bytes = 40, dst_bytes = 32).",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicts the flow as 'benign' with a high score (0.9999), and the runner-up class is 'probe' with a very low score (0.0001).",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP analysis shows that the high packet rate (pkts_per_sec) slightly supports the benign class, but other features such as refused_share_60s, dst_port, ports_60s, attempts_60s, and closed_normally also contribute positively to the benign prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge confirms that UDP flood attacks involve high volumes of traffic, but this flow does not exhibit such characteristics. The flow is consistent with benign UDP traffic, which can involve low-volume, short-lived interactions.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow is consistent with benign UDP traffic, with minimal packet and byte exchanges and no signs of connection establishment, refusal, or normal closure.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.closed_normally"
+    ],
+    "summary": "The SHAP analysis shows that the high packet rate (pkts_per_sec) slightly supports the benign class, but other features such as refused_share_60s, dst_port, ports_60s, attempts_60s, and closed_normally also contribute positively to the benign prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "UDP flood attacks involve high volumes of traffic, but this flow does not exhibit such characteristics.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a short-lived UDP interaction, which is typical of benign traffic."
+  ],
+  "limitations": [
+    "The flow is short and involves minimal packet and byte exchanges, which may make it difficult to distinguish from benign traffic."
+  ],
+  "recommended_response": "No action is required as the flow is consistent with benign behavior and does not exhibit signs of an attack. Monitor for any similar flows that may indicate a larger pattern of suspicious activity, but no immediate action is necessary at this time.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

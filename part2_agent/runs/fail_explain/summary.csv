@@ -1,0 +1,9 @@
+record_id,decision,suspected_class,severity,confidence,status,valid,evidence_resolution,seconds,llm_calls,tool_calls,prompt_tokens,output_tokens,run_dir
+rec-7906dc,insufficient_evidence,dos,medium,low,incomplete,False,1.0,51.65,8,6,42413,1659,part2_agent\runs\fail_explain\inv-rec-7906dc-20261216T084936-a83b
+rec-8a415a,insufficient_evidence,dos,none,low,incomplete,False,1.0,69.74,10,8,66319,2123,part2_agent\runs\fail_explain\inv-rec-8a415a-20261216T085027-41e3
+rec-cc4e38,insufficient_evidence,bruteforce,none,low,incomplete,False,1.0,41.29,8,6,43046,1265,part2_agent\runs\fail_explain\inv-rec-cc4e38-20261216T085137-2cee
+rec-bb328b,insufficient_evidence,none,none,low,incomplete,False,1.0,54.66,8,6,43115,1741,part2_agent\runs\fail_explain\inv-rec-bb328b-20261216T085218-ec5b
+rec-7ead25,insufficient_evidence,dos,medium,low,incomplete,False,1.0,50.23,8,6,42336,1630,part2_agent\runs\fail_explain\inv-rec-7ead25-20261216T085313-73db
+rec-1b10bc,insufficient_evidence,none,none,low,incomplete,False,1.0,42.68,8,6,42549,1335,part2_agent\runs\fail_explain\inv-rec-1b10bc-20261216T085403-508e
+rec-42f51c,insufficient_evidence,probe,medium,low,incomplete,False,1.0,77.47,11,9,67495,2581,part2_agent\runs\fail_explain\inv-rec-42f51c-20261216T085446-764d
+rec-f8ff00,insufficient_evidence,bruteforce,none,low,incomplete,False,1.0,43.2,8,6,43235,1327,part2_agent\runs\fail_explain\inv-rec-f8ff00-20261216T085603-a325

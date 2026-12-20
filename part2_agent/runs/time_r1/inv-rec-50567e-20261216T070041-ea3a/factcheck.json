@@ -1,0 +1,165 @@
+{
+  "run_dir": "inv-rec-50567e-20261216T070041-ea3a",
+  "claims_checked": 10,
+  "claims_unsupported": 2,
+  "auto_unsupported_claim_rate": 0.2,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 2,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP4.closed_normally listed as opposing but supports",
+    "SHAP4.src_pkts listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed features of the network flow record are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP contributions for the 'benign' class indicate that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP contributions for the 'probe' class indicate that features such as 'ports_60s', 'refused_share_60s', 'closed_normally', 'src_pkts', 'pkts_per_sec', and 'burst' opposed the prediction of 'probe'.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.closed_normally",
+        "SHAP4.src_pkts"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP4.closed_normally supports, claim says opposes"
+        },
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP4.src_pkts supports, claim says opposes"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The knowledge retrieved about the 'probe' class indicates that TCP SYN port scans typically result in RST responses from closed ports, but this is not the case for this flow.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The knowledge retrieved about the 'benign' class indicates that a normal establishment and termination of a connection is indicated by the 'SF' state in Zeek's conn_state.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The network flow record is consistent with benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The intrusion detector predicted the class as 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The SHAP contributions for the 'benign' class indicate that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP contributions for the 'benign' class indicate that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s",
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.closed_normally",
+        "SHAP4.src_pkts"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP4.ports_60s opposes, claim says supports"
+        },
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP4.refused_share_60s opposes, claim says supports"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

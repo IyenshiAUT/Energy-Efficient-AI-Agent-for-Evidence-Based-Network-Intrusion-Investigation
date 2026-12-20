@@ -1,0 +1,73 @@
+{
+  "record_id": "val-a9ccb6",
+  "target_class": "bruteforce",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 1.0,
+      "sum_check": 1.0,
+      "other_features_total": 0.0,
+      "dst_port_share_of_support": 0.041,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "feature": "closed_normally",
+      "value": 1,
+      "contribution": 0.7006,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "feature": "dst_port",
+      "value": 21,
+      "contribution": 0.0307,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.pkts_per_sec",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "feature": "pkts_per_sec",
+      "value": 3.4163,
+      "contribution": 0.0187,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.ip_proto",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "feature": "ip_proto",
+      "value": 6,
+      "contribution": 0.0,
+      "direction": "neutral"
+    },
+    {
+      "evidence_id": "SHAP3.src_ip_bytes",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "feature": "src_ip_bytes",
+      "value": 1032,
+      "contribution": 0.0,
+      "direction": "neutral"
+    },
+    {
+      "evidence_id": "SHAP3.dst_ip_bytes",
+      "record_id": "val-a9ccb6",
+      "target_class": "bruteforce",
+      "feature": "dst_ip_bytes",
+      "value": 1056,
+      "contribution": 0.0,
+      "direction": "neutral"
+    }
+  ]
+}

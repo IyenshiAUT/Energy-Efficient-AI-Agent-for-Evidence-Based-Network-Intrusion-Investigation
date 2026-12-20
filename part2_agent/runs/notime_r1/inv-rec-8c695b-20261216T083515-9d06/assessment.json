@@ -1,0 +1,81 @@
+{
+  "case_id": "rec-8c695b",
+  "investigation_id": "inv-rec-8c695b-20261216T083515-9d06",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-8c695b was analyzed and found to be benign. All observed features were typical of benign traffic, the intrusion detector predicted the class as 'benign' with a score of 1.0, and the SHAP analysis supported this prediction with relevant features. No signs of attack (dos, probe, or bruteforce) were detected.",
+  "key_findings": [
+    {
+      "finding": "All observed features were typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'benign' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP analysis supported the benign classification with features such as dst_bytes_per_pkt, dst_port, and payload_share.",
+      "evidence_ids": [
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port",
+        "SHAP3.payload_share"
+      ]
+    },
+    {
+      "finding": "Retrieved knowledge supported the interpretation that benign traffic can be characterized by normal network behavior.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-8c695b exhibited normal network behavior with no signs of malicious activity. The observed features were typical of benign traffic, and the intrusion detector predicted the class as 'benign' with a score of 1.0.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.dst_port",
+      "SHAP3.src_pkts",
+      "SHAP3.payload_share"
+    ],
+    "opposing_features": [
+      "SHAP3.src_ip_bytes"
+    ],
+    "summary": "The SHAP analysis showed that features such as dst_bytes_per_pkt, dst_port, src_pkts, and payload_share supported the benign classification, while src_ip_bytes slightly opposed it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Benign traffic can be characterized by normal network behavior.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The network flow record could be part of normal network interactions, such as UDP communication on port 3478, which is commonly used for media control and streaming.",
+    "The observed behavior is consistent with typical benign traffic, as indicated by the intrusion detector and SHAP analysis."
+  ],
+  "limitations": [
+    "The intrusion detector may not be able to distinguish between benign and malicious traffic in all cases, especially if the traffic is similar to normal behavior."
+  ],
+  "recommended_response": "No action is required as the network flow record is classified as benign. Continue monitoring for any changes in behavior that may indicate a potential threat.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

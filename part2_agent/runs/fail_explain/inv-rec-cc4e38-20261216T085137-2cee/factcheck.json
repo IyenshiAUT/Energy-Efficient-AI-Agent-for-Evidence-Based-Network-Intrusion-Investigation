@@ -1,0 +1,87 @@
+{
+  "run_dir": "inv-rec-cc4e38-20261216T085137-2cee",
+  "claims_checked": 6,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1667,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 1
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port was 22, which is commonly associated with SSH and is a typical target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB5.1",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow involved a significant number of packets and bytes sent by both the client and the server, with the client sending 31 packets and the server sending 35 packets.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The duration of the flow was notably long for a benign flow, lasting approximately 26 seconds.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Port 22 is commonly targeted in brute force attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks often involve repeated login attempts to guess passwords.",
+      "evidence_ids": [
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model predicted 'bruteforce' with a class score of 1.0, but the explanation tool was unavailable, so no specific features could be identified as supporting or opposing this prediction.",
+      "evidence_ids": [],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "uncited",
+          "detail": "no evidence ID"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

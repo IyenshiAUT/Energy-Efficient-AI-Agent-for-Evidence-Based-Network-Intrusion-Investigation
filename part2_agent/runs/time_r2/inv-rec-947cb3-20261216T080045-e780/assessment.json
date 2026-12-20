@@ -1,0 +1,76 @@
+{
+  "case_id": "rec-947cb3",
+  "investigation_id": "inv-rec-947cb3-20261216T080045-e780",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-947cb3 is classified as a DoS attack based on the intrusion detector's prediction, the observed traffic features, and the SHAP explanation. The evidence indicates a high number of attempts to the same server within a short time frame, and the destination port is low for benign traffic. These findings align with the characteristics of a TCP SYN flood attack.",
+  "key_findings": [
+    {
+      "finding": "The number of attempts to the same server within 60 seconds is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation supports the prediction of 'dos' by highlighting features such as attempts_60s, ports_60s, and no_reply.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.no_reply"
+      ]
+    },
+    {
+      "finding": "The destination port is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of attempts to the same server within a short time frame, and the destination port is low for benign traffic. The server did not reply to the client's packets.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.no_reply"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as attempts_60s, ports_60s, and no_reply, and opposed by pkts_per_sec."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior aligns with the characteristics of a TCP SYN flood attack, where the attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but does not complete the connection setup, leading to resource exhaustion on the victim's side.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic pattern if the high number of attempts is due to a legitimate service or application. However, the low destination port and lack of server response make this less likely."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on the trained model and may not account for all possible scenarios. Further investigation may be required to confirm the classification."
+  ],
+  "recommended_response": "The network flow record rec-947cb3 is classified as a DoS attack. It is recommended to take appropriate measures to mitigate the attack and protect the network resources from being exhausted. Further investigation may be required to confirm the classification and understand the source of the attack.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

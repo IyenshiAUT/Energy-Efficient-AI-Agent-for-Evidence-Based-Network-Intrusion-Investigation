@@ -1,0 +1,88 @@
+{
+  "case_id": "rec-8a415a",
+  "investigation_id": "inv-rec-8a415a-20261216T063914-c33e",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-8a415a is classified as a DoS attack based on the intrusion detector's prediction, the SHAP explanation, and the observed features. The flow has a very high number of attempts (1339) and different destination ports (3) within the last 60 seconds, which are strong indicators of a DoS attack. Additionally, the packets per second (2000) is extremely high, which is typical of a flood attack. The server did not accept the connection (accepted = 0), and the flow was not closed normally (closed_normally = 0), which is consistent with a DoS attack where the connection isnot",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high number of attempts (1339) within the last 60 seconds.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The flow has a high number of different destination ports (3) within the last 60 seconds.",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The packets per second (2000) is extremely high, which is typical of a flood attack.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The server did not accept the connection (accepted = 0), and the flow was not closed normally (closed_normally = 0).",
+      "evidence_ids": [
+        "OBS1.accepted",
+        "OBS1.closed_normally"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'dos' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that the features 'attempts_60s', 'ports_60s', and 'pkts_per_sec' strongly support the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.pkts_per_sec"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of attempts (1339) and different destination ports (3) within the last 60 seconds. The packets per second (2000) is extremely high, which is typical of a flood attack. The server did not accept the connection (accepted = 0), and the flow was not closed normally (closed_normally = 0).",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [],
+    "summary": "The SHAP explanation indicates that the features 'attempts_60s', 'ports_60s', and 'pkts_per_sec' strongly support the 'dos' class."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed features are consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, requesting connection setup but not completing the connection setup, leading to resource exhaustion on the victim's side.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic spike, but the high number of attempts and different destination ports within a short time frame is more indicative of a DoS attack."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on the observed features and may not account for all possible scenarios."
+  ],
+  "recommended_response": "The network flow record rec-8a415a is classified as a DoS attack. It is recommended to investigate further and take appropriate measures to mitigate the attack, such as implementing SYN flood protection mechanisms and monitoring the network for any further suspicious activity.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

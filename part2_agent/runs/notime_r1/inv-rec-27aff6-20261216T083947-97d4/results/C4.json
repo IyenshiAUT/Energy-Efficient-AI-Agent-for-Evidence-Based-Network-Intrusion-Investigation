@@ -1,0 +1,36 @@
+{
+  "query": "probe class attack behavior",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "nmap-scan#p027",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 8.64,
+      "text": "These three scan types are exactly the same in behavior except for the TCP flags set in probe packets. If a RST packet is received, the port is considered closed , while no response means it is open|filtered . The port is marked filtered if an ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13) is received."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "shap-2017#p002",
+      "source_title": "Lundberg & Lee (2017), A Unified Approach to Interpreting Model Predictions (NeurIPS)",
+      "publisher": "NeurIPS / arXiv:1705.07874",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "section": "",
+      "bm25_score": 6.45,
+      "text": "assigns each feature an importance value for a particular prediction. Its novel components include: (1) the identification of a new class of additive feature importance measures, and (2) theoretical results showing there is a unique solution in this class with a set of desirable properties. The new class unifies six existing methods, notable because several recent methods in the class lack the proposed desirable properties. Based on insights from this unification, we present new methods that show improved computational performance and/or better consistency with human intuition than previous approaches. 1 Introduction The ability to correctly interpret a prediction model’s output is extremely important. It engenders appropriate user trust, provides insight into how a model may be improved, and supports understanding of the process being modeled. In some applications, simple models (e.g., linear models) are often preferred for their ease of interpretation, even if they may be less accurate than complex"
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nmap-scan#p023",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 6.17,
+      "text": "combination of the other three (FIN, PSH, and URG) are OK. Nmap exploits this with three scan types: Null scan ( -sN ) Does not set any bits (TCP flag header is 0) FIN scan ( -sF ) Sets just the TCP FIN bit. Xmas scan ( -sX ) Sets the FIN, PSH, and URG flags, lighting the packet up like a Christmas tree. These three scan types are exactly the same in behavior except for the TCP flags set in probe packets. If a RST packet is received, the port is considered closed , while no response means it is open|filtered . The port is marked filtered if an ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13) is received. The key advantage to these scan types is that they can sneak through certain non-stateful firewalls and packet filtering routers. Another advantage is that"
+    }
+  ]
+}

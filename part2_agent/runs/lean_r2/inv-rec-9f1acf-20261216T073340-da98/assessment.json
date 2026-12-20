@@ -1,0 +1,105 @@
+{
+  "case_id": "rec-9f1acf",
+  "investigation_id": "inv-rec-9f1acf-20261216T073340-da98",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-9f1acf is flagged as a potential denial-of-service (DoS) attack based on the observed traffic patterns and the trained intrusion detector's prediction.",
+  "key_findings": [
+    {
+      "finding": "The number of attempts from the same client to the same server in the last 60 seconds is extremely high (121,979), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'dos' with a score of 1.0, indicating a strong confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'attempts_60s' had the highest contribution to the 'dos' class prediction, supporting the model's decision.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'ports_60s' also contributed positively to the 'dos' class prediction, indicating that the traffic is focused on a single port.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The 'closed_normally' feature, which indicates whether the connection was closed normally, contributed slightly to the 'dos' class prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The 'attempts_1s' feature, which indicates the number of attempts in the last second, also contributed positively to the 'dos' class prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_1s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The traffic is characterized by a high number of attempts from the same client to the same server in a short period of time, which is consistent with a DoS attack. The traffic is focused on a single port (port 80), and the connection was not closed normally.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "attempts_60s",
+      "ports_60s",
+      "closed_normally",
+      "attempts_1s"
+    ],
+    "opposing_features": [
+      "pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by the high number of attempts from the same client to the same server in the last 60 seconds, the focus on a single port, and the fact that the connection was not closed normally."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed traffic is consistent with a TCP SYN flood attack, which is a type of DoS attack that exhausts the backlog of half-open connections associated with a port number.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    },
+    {
+      "claim": "The traffic is not consistent with a probe attack, as the traffic is focused on a single port and the number of attempts is extremely high, which is not typical of a port scan.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ]
+    },
+    {
+      "claim": "The traffic is not consistent with a brute force attack, as the traffic is focused on a single port and the number of attempts is extremely high, which is not typical of password guessing attacks.",
+      "evidence_ids": [
+        "KB7.1",
+        "KB7.2",
+        "KB7.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be a legitimate traffic spike, but the extremely high number of attempts from the same client to the same server in a short period of time is not typical of benign traffic.",
+    "The traffic could be a legitimate traffic spike, but the focus on a single port is not typical of benign traffic."
+  ],
+  "limitations": [
+    "The trained intrusion detector may have limitations in detecting certain types of DoS attacks, such as slow HTTP attacks or UDP floods.",
+    "The trained intrusion detector may have limitations in detecting certain types of brute force attacks, such as password guessing attacks against SSH or FTP."
+  ],
+  "recommended_response": "The network flow record rec-9f1acf is flagged as a potential denial-of-service (DoS) attack based on the observed traffic patterns and the trained intrusion detector's prediction. It is recommended to investigate further and take appropriate action to mitigate the potential attack, such as blocking the source IP address or implementing rate limiting on the affected port.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

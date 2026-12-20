@@ -1,0 +1,91 @@
+{
+  "case_id": "rec-42f51c",
+  "investigation_id": "inv-rec-42f51c-20261216T090134-fca5",
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-42f51c was flagged for investigation. The detector predicted 'benign' with a score of 1.0, and the SHAP explanation supported this prediction with features such as refused_share_60s, ports_60s, and dst_port. However, the feature attempts_60s opposed the prediction of 'benign'. The SHAP explanation for the runner-up class 'bruteforce' did not support it. The investigation is incomplete due to the failure of the retrieve_knowledge tool, which would have provided additional context on the behavior of benign traffic and the meaning of the 'no_reply' feature in Zeek conn",
+  "key_findings": [
+    {
+      "finding": "The flow uses UDP (ip_proto = 17), has a duration of 0 seconds, and no packets or bytes were sent by the server (dst_pkts = 0, dst_bytes = 0).",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.dst_pkts",
+        "OBS1.dst_bytes"
+      ]
+    },
+    {
+      "finding": "The client sent one packet (src_pkts = 1) with 28 bytes (src_ip_bytes = 28).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.src_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The flow has a very high number of attempts (attempts_1s = 301, attempts_10s = 8905, attempts_60s = 36137) and a high number of different ports (ports_1s = 301, ports_10s = 6841, ports_60s = 17405).",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s",
+        "OBS1.attempts_60s",
+        "OBS1.ports_1s"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port = 19405) is much higher than the 95th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a score of 1.0, and the runner-up class was 'bruteforce' with a score of 0.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP values indicate that the prediction of 'benign' is supported by features such as refused_share_60s, ports_60s, and dst_port. However, the feature attempts_60s opposes the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of attempts and different ports, which is not typical of benign traffic. However, the detector predicted 'benign' and the SHAP explanation supported this prediction with features such as refused_share_60s, ports_60s, and dst_port.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.dst_port"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The prediction of 'benign' is supported by features such as refused_share_60s, ports_60s, and dst_port. However, the feature attempts_60s opposes the prediction of 'benign'."
+  },
+  "conflicting_evidence": [
+    "The flow has a very high number of attempts and different ports, which is not typical of benign traffic."
+  ],
+  "security_interpretation": [],
+  "alternative_explanations": [
+    "The high number of attempts and different ports could be due to a port scan or a brute force attack, but the SHAP explanation for the runner-up class 'bruteforce' does not support this."
+  ],
+  "limitations": [
+    "The retrieve_knowledge tool was unavailable, which would have provided additional context on the behavior of benign traffic and the meaning of the 'no_reply' feature in Zeek conn."
+  ],
+  "recommended_response": "The investigation is incomplete due to the failure of the retrieve_knowledge tool. The decision must be 'insufficient_evidence' as the investigation is incomplete and the evidence is not sufficient to determine whether the flow is benign or an attack. Further investigation is required to determine the nature of the flow and to confirm whether it is benign or an attack. The retrieve_knowledge tool,",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "retrieve_knowledge"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

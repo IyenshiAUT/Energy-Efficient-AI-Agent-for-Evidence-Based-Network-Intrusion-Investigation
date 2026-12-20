@@ -1,0 +1,110 @@
+{
+  "run_dir": "inv-rec-42f51c-20261216T085446-764d",
+  "claims_checked": 8,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.125,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 1
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (19405) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "OBS6.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts in the last 1s (301) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS6.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of different destination ports in the last 1s (301) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.ports_1s",
+        "OBS6.ports_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts in the last 10s (8905) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_10s",
+        "OBS6.attempts_10s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of different destination ports in the last 10s (6841) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.ports_10s",
+        "OBS6.ports_10s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts in the last 60s (36137) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "OBS6.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "UDP traffic can be used for both benign and malicious activities, such as port scanning and denial-of-service attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The intrusion detector predicted the flow as 'benign' with a class score of 1.0, but the explain_prediction tool was unavailable, preventing a detailed analysis of the model's reasoning.",
+      "evidence_ids": [],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "uncited",
+          "detail": "no evidence ID"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "case_id": "rec-bb328b",
+  "investigation_id": "inv-rec-bb328b-20261216T073828-6e3e",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-bb328b was flagged for investigation, but after analyzing the observed features, the detector's prediction, and relevant knowledge, it is determined to be benign. The traffic does not exhibit any signs of an attack, and the observed behavior aligns with normal traffic patterns.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are mostly typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.dst_bytes",
+        "OBS1.pkts_per_sec",
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the flow as 'benign' with a high confidence score of 0.9999.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class highlights that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'ports_60s', 'attempts_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'probe' class indicates that the prediction is not strongly supported by the observed features, and the feature contributions oppose the 'probe' class.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about 'probe' class behavior does not directly support the interpretation of this flow as a scanning or reconnaissance attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about 'benign' class behavior supports the interpretation of this flow as normal traffic.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record has a short duration, a high packet rate, and a high payload share, but these values are typical of benign traffic. The destination port is low for benign traffic, but the overall behavior aligns with normal traffic patterns.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP4.ports_60s",
+      "SHAP4.refused_share_60s"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class indicates that the prediction is strongly supported by the observed features, while the 'probe' class is not strongly supported."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The network flow record is not an attack.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    },
+    {
+      "claim": "The observed behavior aligns with normal traffic patterns.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The network flow record could be a normal UDP traffic flow with a high packet rate, but this is typical of benign traffic."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features, and the SHAP explanation indicates that the prediction is strongly supported by the observed features."
+  ],
+  "recommended_response": "No action is required as the network flow record is determined to be benign and does not exhibit any signs of an attack. The traffic aligns with normal behavior and does not require further investigation or mitigation measures at this time.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}
