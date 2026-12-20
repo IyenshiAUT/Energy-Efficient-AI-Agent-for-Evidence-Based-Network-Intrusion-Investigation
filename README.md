@@ -47,7 +47,7 @@ The notebooks walk through the work step by step with their outputs saved: [data
 
 ## Running it
 
-Requirements: Python with [requirements.txt](requirements.txt), [Ollama](https://ollama.com/) with `qwen3:14b`, and, only for rebuilding the detector, [tshark](https://www.wireshark.org/) and about 55 GB for the captures. Run all commands from this folder.
+Requirements: Python with [requirements.txt](requirements.txt), [Ollama](https://ollama.com/) with `qwen3:14b`, and, only for rebuilding the detector, [tshark](https://www.wireshark.org/) and about 56 GB for the captures. Run all commands from this folder.
 
 ```bash
 pip install -r requirements.txt

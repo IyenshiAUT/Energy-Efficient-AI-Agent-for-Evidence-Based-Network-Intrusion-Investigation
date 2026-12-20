@@ -1,6 +1,6 @@
 # Data
 
-**Source:** [NetsLab-5GORAN-IDD](https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd) v4, original packet captures (`.pcap`). 33 recordings, about 53 GB.
+**Source:** [NetsLab-5GORAN-IDD](https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd) v4, original packet captures (`.pcap`). 33 recordings, about 56 GB (52.5 GiB).
 
 | Path | Contents | In git |
 |---|---|---|
