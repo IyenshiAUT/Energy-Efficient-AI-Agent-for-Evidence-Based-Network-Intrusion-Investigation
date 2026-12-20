@@ -1,0 +1,76 @@
+{
+  "case_id": "rec-7906dc",
+  "investigation_id": "inv-rec-7906dc-20261218T051327-9f70",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-7906dc is classified as a denial of service (DoS) attack, specifically a UDP flood attack. The intrusion detector predicted 'dos' with a score of 1.0, and the SHAP explanation highlights features such as a high number of attempts_60s, low ports_60s, and low src_bytes_per_pkt as strong contributors to the prediction. These features align with the characteristics of a UDP flood attack, as described in the retrieved knowledge.",
+  "key_findings": [
+    {
+      "finding": "The intrusion detector predicted 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that features such as attempts_60s, ports_60s, and src_bytes_per_pkt strongly support the 'dos' prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The observed behavior of the flow record is consistent with a UDP flood attack, as it involves a high number of attempts to the same server within a short period of time.",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge describes UDP flood attacks as a type of DoS attack that involves sending a high volume of network traffic to a target.",
+      "evidence_ids": [
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow record shows a high number of attempts to the same server within the last 60 seconds (attempts_60s: 9796), a low number of different destination ports (ports_60s: 1), and a low number of bytes per packet sent by the client (src_bytes_per_pkt: 28). These features are consistent with a UDP flood attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.src_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as attempts_60s, ports_60s, and src_bytes_per_pkt, which are indicative of a UDP flood attack."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a UDP flood attack, a type of DoS attack.",
+      "evidence_ids": [
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow record could be a legitimate UDP traffic pattern, but the high number of attempts_60s and low ports_60s make this unlikely."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on a decision tree model, which may not capture all nuances of network traffic patterns."
+  ],
+  "recommended_response": "The network flow record should be blocked or mitigated as it is classified as a UDP flood attack, a type of DoS attack. Further investigation may be required to confirm the source of the attack and implement appropriate countermeasures to prevent future incidents of this nature.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}
