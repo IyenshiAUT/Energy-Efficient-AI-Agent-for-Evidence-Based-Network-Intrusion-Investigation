@@ -2,6 +2,8 @@
 
 [demo.py](demo.py) runs one investigation live in the terminal and explains it in six steps, pausing for Enter between them. It is the script used for the demonstration video.
 
+**Video:** <https://youtu.be/iVVtfCYt19w> (under 5 minutes). The link is also kept in [demo.txt](demo.txt).
+
 ```bash
 python part5_demo/demo.py                                      # investigate test record rec-7906dc with the local model
 python part5_demo/demo.py rec-785002                           # another test case
@@ -22,6 +24,6 @@ A live run takes about one minute on the RTX 5060 Ti used here. Its files are wr
 
 ## The run shown in the video
 
-[demo_run/](demo_run/) holds the last live run of `rec-7906dc` made with this script (18 December 2026, normal setting): the incident report, assessment, trace, tool results, validation, fact check and message history, plus [input_record.csv](demo_run/input_record.csv), the feature row of the investigated record. The agent decided attack / DoS after four tool calls; the investigation is valid, and the fact check flagged none of its six claims. The report reproduces this run in Appendix B.
+[demo_run/](demo_run/) holds the last live run of `rec-7906dc` made with this script (18 December 2026, normal setting): the incident report, assessment, trace, tool results, validation, fact check and message history, plus [input_record.csv](demo_run/input_record.csv), the feature row of the investigated record. The agent decided attack / DoS after four tool calls; the investigation is valid, and the fact check flagged none of its six claims. The [report](../part6_report/Report.pdf) reproduces this run in Appendix B.
 
 Repeated runs of the same case reach the same decision, but the wording can differ slightly from the stored sample in [part3_justifications/sample/](../part3_justifications/sample/).

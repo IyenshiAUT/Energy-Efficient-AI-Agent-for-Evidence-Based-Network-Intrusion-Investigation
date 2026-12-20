@@ -4,7 +4,7 @@ An intrusion detector gives a label and a score. An analyst who has to act on an
 
 The agent runs entirely on one consumer PC. An open language model (Qwen3-14B through Ollama) decides which tools to call; the tools inspect the traffic, run a lightweight intrusion detector, explain its prediction with SHAP and search a local collection of security guidance. Every claim in the final assessment must cite an evidence ID returned by a tool call that actually ran, and every call is recorded so it can be checked and replayed.
 
-**Report:** [part6_report/REPORT.md](part6_report/REPORT.md) (LaTeX version in [part6_report/latex/](part6_report/latex/))
+**Report:** [part6_report/Report.pdf](part6_report/Report.pdf) · **Demonstration video:** <https://youtu.be/iVVtfCYt19w>
 
 ## How it works
 
@@ -38,10 +38,11 @@ alert (record ID) ─► agent (Qwen3-14B, local) ─► tools: inspect traffic 
 | [part3_justifications/](part3_justifications/) | Evidence trace, validation, fact check, replay command, sample investigation |
 | [part4_evaluation/](part4_evaluation/) | Test cases, quality and energy measurement, comparisons, manual audit |
 | [part5_demo/](part5_demo/) | Demonstration script and the live run shown in the video |
-| [part6_report/](part6_report/) | The report (Markdown and LaTeX) |
+| [part6_report/](part6_report/) | The final report (PDF) |
 | [PROTOCOL.md](PROTOCOL.md) | The rules fixed before each experiment, and every later change |
 | [data/](data/) | Dataset notes and checksums (the captures themselves are not in git) |
 | [archive/](archive/) | Earlier work: a first version on the ready-made CSV, and a pilot |
+| [References/](References/), [exercise brief](Code_Exercise_Evidence_Based_Network_Security_Agent.pdf) | Background papers (ReAct, SHAP, faithfulness) and the task description |
 
 The notebooks walk through the work step by step with their outputs saved: [data and features](part1_intrusion_detection/01_data_and_features.ipynb), [model selection and test](part1_intrusion_detection/02_model_selection_and_test.ipynb), [one alert through the agent](part2_agent/03_agent_walkthrough.ipynb), [checking the evidence](part3_justifications/04_evidence_checks.ipynb) and [quality and energy results](part4_evaluation/05_results.ipynb).
 

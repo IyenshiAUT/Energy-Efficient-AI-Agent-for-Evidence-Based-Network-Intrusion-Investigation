@@ -1,16 +1,18 @@
 # Report
 
-The report describes the study in six pages (excluding references and appendices): motivation and hypotheses, background, methods, results and discussion. It exists in two forms with the same text.
+[Report.pdf](Report.pdf) is the final report of the study. The body is six pages: introduction and hypotheses, scientific background, methodology, results, and discussion and conclusion. References and appendices follow.
 
-| File | Contents |
+**Appendices**
+- **A. Additional detector results:** the share of each test attack recording that was recognised, with and without history features, and the confusion matrices of the three detectors.
+- **B. Sample investigation:** one complete investigation from the demonstration run, with the input record and the incident report the agent wrote. All files of that run are in [part5_demo/demo_run/](../part5_demo/demo_run/).
+
+**Where the numbers come from:** every number in the report can be traced to the result files of the other folders.
+
+| Report section | Source |
 |---|---|
-| [REPORT.md](REPORT.md) | The report in Markdown, readable on GitHub |
-| [latex/main.tex](latex/main.tex) | The LaTeX version used for the PDF, with [figures/](latex/figures/) and [sample_run/](latex/sample_run/) (files listed in Appendix B) |
-| [report_latex.zip](report_latex.zip) | The complete LaTeX project in one file |
-| [architecture.png](architecture.png) | The architecture figure |
+| Data and detector (Table 1, Appendix A) | [part1_intrusion_detection/results/](../part1_intrusion_detection/results/) |
+| Agent results, efficiency and audit | [part4_evaluation/results/](../part4_evaluation/results/) and [part4_evaluation/audit/](../part4_evaluation/audit/) |
+| Sample investigation | [part3_justifications/sample/](../part3_justifications/sample/) and [part5_demo/demo_run/](../part5_demo/demo_run/) |
+| Rules fixed before the experiments | [PROTOCOL.md](../PROTOCOL.md) |
 
-**Building the PDF:** upload `report_latex.zip` to Overleaf as a new project (New Project, Upload Project) and compile with pdfLaTeX, or run `pdflatex main.tex` twice in `latex/`.
-
-**Appendices:** A, additional detector results (recall per test recording and confusion matrices); B, the sample investigation from the demonstration run, with its input record and incident report; C, the use of AI assistants.
-
-The figures come from [part1_intrusion_detection/results/figures/](../part1_intrusion_detection/results/figures/), and every number in the report can be traced to the results folders of Parts 1 and 4.
+The demonstration video is at <https://youtu.be/iVVtfCYt19w>.

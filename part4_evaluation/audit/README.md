@@ -4,6 +4,7 @@ The automatic checks show that a cited evidence ID exists and that a number agre
 
 - **Scope:** 8 of the 30 investigations of the run `time_r1` (normal setting), 56 claims: key findings and security interpretations.
 - **Case selection, by a fixed rule in the order of `cases.txt`:** the first 2 correct benign cases, the first correct case of each attack class, and the first case of each way of failing: a missed attack, undecided while the detector was right, and undecided while it was wrong. There were no false alarms and no wrong attack classes. Difficult cases are over-represented on purpose, so the rates are not estimates for all 30 investigations.
+- **Who did it:** the author set all verdicts by reading each claim against the stored tool results, without seeing the earlier draft made with an AI assistant (Claude). An AI cross-check afterwards led to one verdict and several reasons being revised. There was one rater, so no agreement statistic is given.
 - **Verdicts:** *supported* when the cited evidence backs the whole claim, *partly supported* when it backs only part of it, *unsupported* when the evidence is off-topic or contradicts the claim. Each case was also judged on whether it handled alternatives and uncertainty well.
 
 ## Result
@@ -25,5 +26,5 @@ The automatic checks show that a cited evidence ID exists and that a number agre
 | File | Contents |
 |---|---|
 | [audit_review.xlsx](audit_review.xlsx) | The final verdicts and reasons for all 56 claims, the case-level judgements and the totals above |
-| [claims.csv](claims.csv), [build_audit.py](build_audit.py) | The first draft of the verdicts, made with an AI assistant (Claude) and kept for comparison. It differs from the final verdicts (40 supported, 11 partly supported, 5 unsupported) |
+| [claims.csv](claims.csv), [build_audit.py](build_audit.py) | An earlier draft of the verdicts, made with an AI assistant (Claude) before the manual audit and not shown to the author during it. Kept for comparison. It differs from the final verdicts (40 supported, 11 partly supported, 5 unsupported) |
 | [../audit_view.py](../audit_view.py) | Shows each claim next to the evidence it cites, for reviewing |
