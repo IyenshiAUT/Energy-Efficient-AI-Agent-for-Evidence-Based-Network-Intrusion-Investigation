@@ -1,0 +1,36 @@
+{
+  "query": "bruteforce attack behavior SSH FTP",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "mitre-attack#p001",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1021/004",
+      "section": "T1021.004 SSH",
+      "bm25_score": 8.27,
+      "text": "Adversaries may use Valid Accounts to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user. SSH is a protocol that allows authorized users to open remote shells on other computers. Many Linux and macOS versions come with SSH installed by default, although typically disabled until the user enables it. On ESXi, SSH can be enabled either directly on the host (e.g., via `vim-cmd hostsvc/enable_ssh`) or via vCenter. Modern versions of Windows include a built-in SSH server and client. The SSH server can be configured to use standard password authentication or public-private keypairs in lieu of or in addition to a password. In this authentication scenario, the user’s public key must be in a special file on the computer running the server that lists which keypairs are allowed to log in as that user (i.e., SSH Authorized Keys)."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "nmap-scan#p050",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 7.75,
+      "text": "An interesting feature of the FTP protocol ( RFC 959 ) is support for so-called proxy FTP connections. This allows a user to connect to one FTP server, then ask that files be sent to a third-party server. Such a feature is ripe for abuse on many levels, so most servers have ceased supporting it. One of the abuses this feature allows is causing the FTP server to port scan other hosts. Simply ask the FTP server to send a file to each interesting port of a target host in turn. The error message will describe whether the port is open or not. This is a good way to bypass firewalls because organizational FTP servers are often placed where they have more access to other internal hosts than any old Internet host would. Nmap supports FTP bounce scan with the -b option. It takes an argument of the form <username>"
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nmap-scan#p052",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 7.72,
+      "text": "An interesting feature of the FTP protocol ( RFC 959 ) is support for so-called proxy FTP connections. This allows a user to connect to one FTP server, then ask that files be sent to a third-party server. Such a feature is ripe for abuse on many levels, so most servers have ceased supporting it. One of the abuses this feature allows is causing the FTP server to port scan other hosts. Simply ask the FTP server to send a file to each interesting port of a target host in turn. The error message will describe whether the port is open or not. This is a good way to bypass firewalls because organizational FTP servers are often placed where they have more access to other internal hosts than any old Internet host would. Nmap supports FTP bounce scan with the -b option. It takes an argument of the form <username> : <password> @ <server> : <port> . <Server> is the name or IP address of a vulnerable FTP server. As with a normal URL, you may omit <username> : <password> , in which case anonymous login credentials (user: anonymous password: -wwwuser@ ) are used. The port number (and preceding colon) may be omitted as well, in which case the default FTP port (21) on <server> is used."
+    }
+  ]
+}

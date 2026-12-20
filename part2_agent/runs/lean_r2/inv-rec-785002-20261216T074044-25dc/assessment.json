@@ -1,0 +1,108 @@
+{
+  "case_id": "rec-785002",
+  "investigation_id": "inv-rec-785002-20261216T074044-25dc",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-785002 was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP explanations, it is determined to be benign. The traffic does not exhibit characteristics of a denial-of-service (DoS) attack, probe, or brute force attack.",
+  "key_findings": [
+    {
+      "finding": "The observed traffic has a high number of packets and bytes sent by both the client and the server, which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The traffic has a high packet rate (pkts_per_sec), which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The traffic has a high number of RST packets sent by the server, which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'benign' with a score of 0.7925, and the runner-up class was 'dos' with a score of 0.2075.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', and 'ip_proto' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'dos' class indicates that features such as 'dst_rst', 'src_pkts', and 'closed_normally' supported the prediction of 'dos', but the overall score for 'dos' was lower than for 'benign'.",
+      "evidence_ids": [
+        "SHAP4.dst_rst",
+        "SHAP4.src_pkts",
+        "SHAP4.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The traffic has a high number of packets and bytes sent by both the client and the server, a high packet rate, and a high number of RST packets sent by the server. These features are atypical for benign traffic.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.refused_share_60s",
+      "SHAP3.attempts_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_rst",
+      "SHAP3.refused_share_60s",
+      "SHAP3.attempts_60s",
+      "SHAP3.ip_proto"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', and 'ip_proto' supported the prediction of 'benign'."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The traffic does not exhibit characteristics of a denial-of-service (DoS) attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "claim": "The traffic does not exhibit characteristics of a probe or brute force attack.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic may be a legitimate connection that was abruptly terminated by the server, resulting in a high number of RST packets.",
+    "The traffic may be a legitimate connection that was established and terminated normally, resulting in a high number of packets and bytes sent by both the client and the server."
+  ],
+  "limitations": [
+    "The detector may have weaknesses in predicting certain types of traffic, such as slow HTTP attacks or UDP floods.",
+    "The detector may have weaknesses in predicting traffic that has a high number of RST packets."
+  ],
+  "recommended_response": "No action is required as the traffic is determined to be benign. However, further investigation may be warranted if the traffic continues to exhibit atypical behavior or if there are other indicators of compromise present in the network flow record or other related logs or data sources.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

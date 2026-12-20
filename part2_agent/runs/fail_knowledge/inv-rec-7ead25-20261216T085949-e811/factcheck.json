@@ -1,0 +1,97 @@
+{
+  "run_dir": "inv-rec-7ead25-20261216T085949-e811",
+  "claims_checked": 7,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The IP protocol is UDP (value 17), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The duration is 0 seconds, which is lower than 95% of benign flows, suggesting the connection was cut off early.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The client sent 1 packet, and the server sent 0 packets, indicating no response from the server.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port is 11336, which is higher than 95% of benign flows, suggesting an unusual port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts in the last 1 second, 10 seconds, and 60 seconds is extremely high, indicating a potential flood or scanning behavior.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s",
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'no_reply' is 1, meaning the server sent nothing back, which is observed in 10.2% of benign flows.",
+      "evidence_ids": [
+        "OBS1.no_reply"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation supports the 'benign' class with features such as 'refused_share_60s', 'ports_60s', 'dst_port', 'closed_normally', and 'src_pkts'.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.dst_port",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "query": "DoS attack behavior with high src_pkt_share",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB8.1",
+      "passage_id": "nist-800-61r3#p078",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 9.19,
+      "text": "all. There is a cost to threat actors to develop or purchase exploits and to deploy them. The effective identification and dissemination of detection techniques lowers the attackers’ return on investment and increases their costs. N3: Incident handlers might coordinate their efforts with colleagues at partner organizations to share tactical, technical information on mitigating an attack that spans those organizations. The organizations participating in this type of relationship are usually peers without authority over each other. In addition to choosing to share information, they may also pool resources to solve common problems. R1: Securely share information with stakeholders consistent with the organization’s response plans and information sharing agreements, including contracts with suppliers. R2: Regularly update senior leadership on the status of major incidents. R3: Notify human resources when malicious insider activity has occurred. R4: Establish and follow media communications procedures for incident response that comply with the"
+    },
+    {
+      "evidence_id": "KB8.2",
+      "passage_id": "nist-800-61r3#p086",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 6.66,
+      "text": "NIST SP 800-61r3 Incident Response Recommendations and April 2025 Considerations for Cyber Risk Management 35 CSF Element CSF Element Description Priority Recommendations, Considerations, Notes RC.CO (Incident Recovery Communication) Restoration activities are coordinated with internal and external parties High N1: Incident recovery communication is a continuation of the communication activities in RS.CO. RC.CO-03 Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders High R1: Securely share recovery information, including restoration progress, consistent with response plans and information sharing agreements. R2: Regularly update senior leadership on recovery status and restoration progress for major incidents. R3: Follow the rules and protocols defined in contracts for incident information sharing between the organization and its suppliers. R4: Coordinate crisis communication between the organization and its critical suppliers. RC.CO-04 Public updates on incident recovery are shared using approved methods and messaging High R1: Follow the organization’s breach notification procedures for recovering from a data breach incident. R2: Explain the steps being taken to recover from the incident and to prevent a recurrence."
+    },
+    {
+      "evidence_id": "KB8.3",
+      "passage_id": "mitre-attack#p012",
+      "source_title": "MITRE ATT&CK Enterprise techniques (T1046, T1595, T1498, T1499, T1110, T1021.004)",
+      "publisher": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1498/001",
+      "section": "T1498.001 Direct Network Flood",
+      "bm25_score": 6.02,
+      "text": "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. Direct Network Floods are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well."
+    }
+  ]
+}

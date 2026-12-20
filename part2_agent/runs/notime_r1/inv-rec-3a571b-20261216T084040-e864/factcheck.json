@@ -1,0 +1,126 @@
+{
+  "run_dir": "inv-rec-3a571b-20261216T084040-e864",
+  "claims_checked": 10,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'benign' with a class score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The observed dst_port value (9904) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The observed pkts_per_sec value (107.9157) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The observed src_bytes_per_pkt value (76.5) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The observed closed_normally value (1) is rare in benign traffic (only 3.4% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation indicates that 65% of the support for 'benign' comes from the dst_port feature alone, which is a known weakness of the detector.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High dst_port values are not typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High pkts_per_sec values are not typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High src_bytes_per_pkt values are not typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'benign' is supported by features such as dst_port, src_pkts, pkts_per_sec, and src_ip_bytes, but opposed by dst_bytes_per_pkt and closed_normally.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3.src_pkts",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

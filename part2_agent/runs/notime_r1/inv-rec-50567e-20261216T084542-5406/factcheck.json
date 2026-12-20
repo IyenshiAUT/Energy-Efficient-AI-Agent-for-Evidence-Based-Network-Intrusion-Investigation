@@ -1,0 +1,90 @@
+{
+  "run_dir": "inv-rec-50567e-20261216T084542-5406",
+  "claims_checked": 6,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed features of the network flow record are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'benign'.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP analysis supports the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge confirms that the Zeek conn_state SF indicates normal connection establishment and termination.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The Zeek conn_state SF indicates normal establishment and termination of a connection, which is consistent with benign traffic.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP analysis shows that features such as dst_bytes_per_pkt, dst_port, pkts_per_sec, and closed_normally support the prediction of 'benign'. The feature src_byte_share slightly opposes the prediction, but its contribution is minimal.",
+      "evidence_ids": [
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.src_byte_share"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

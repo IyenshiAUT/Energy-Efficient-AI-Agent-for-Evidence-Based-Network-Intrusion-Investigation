@@ -1,0 +1,81 @@
+{
+  "case_id": "rec-7906dc",
+  "investigation_id": "inv-rec-7906dc-20261216T085649-0a81",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-7906dc was flagged as a potential DoS attack based on the intrusion detector's prediction. However, the evidence is not conclusive due to the inability to retrieve knowledge about the 'dos' class and its characteristics, which is a limitation in this investigation.",
+  "key_findings": [
+    {
+      "finding": "The intrusion detector predicted the class as 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'attempts_60s' had a value of 9796, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'ports_60s' had a value of 1, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The feature 'src_bytes_per_pkt' had a value of 28, which is lower than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' had a value of 0, which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.closed_normally"
+      ]
+    },
+    {
+      "finding": "The feature 'pkts_per_sec' had a value of 0.3864, which is lower than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-7906dc has a high number of attempts in the last 60 seconds, a low number of different ports in the last 60 seconds, and a low number of bytes per packet from the client. The server did not respond to the connection attempts.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.src_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as 'attempts_60s', 'ports_60s', 'src_bytes_per_pkt', and 'closed_normally', but opposed by 'pkts_per_sec'."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [],
+  "alternative_explanations": [
+    "The high number of attempts in the last 60 seconds could be due to a legitimate traffic surge rather than a DoS attack.",
+    "The low number of different ports in the last 60 seconds could be due to a legitimate client repeatedly connecting to the same port."
+  ],
+  "limitations": [
+    "The inability to retrieve knowledge about the 'dos' class and its characteristics is a limitation in this investigation."
+  ],
+  "recommended_response": "Further investigation is needed to determine the nature of the traffic and whether it is a legitimate traffic surge or a DoS attack. The inability to retrieve knowledge about the 'dos' class and its characteristics is a limitation in this investigation, and this should be addressed in future investigations to improve the accuracy of the decision-making process.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "retrieve_knowledge"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

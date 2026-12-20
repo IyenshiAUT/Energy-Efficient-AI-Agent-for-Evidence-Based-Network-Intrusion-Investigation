@@ -1,0 +1,36 @@
+{
+  "query": "benign class characteristics",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "shap-2017#p002",
+      "source_title": "Lundberg & Lee (2017), A Unified Approach to Interpreting Model Predictions (NeurIPS)",
+      "publisher": "NeurIPS / arXiv:1705.07874",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "section": "",
+      "bm25_score": 6.45,
+      "text": "assigns each feature an importance value for a particular prediction. Its novel components include: (1) the identification of a new class of additive feature importance measures, and (2) theoretical results showing there is a unique solution in this class with a set of desirable properties. The new class unifies six existing methods, notable because several recent methods in the class lack the proposed desirable properties. Based on insights from this unification, we present new methods that show improved computational performance and/or better consistency with human intuition than previous approaches. 1 Introduction The ability to correctly interpret a prediction model’s output is extremely important. It engenders appropriate user trust, provides insight into how a model may be improved, and supports understanding of the process being modeled. In some applications, simple models (e.g., linear models) are often preferred for their ease of interpretation, even if they may be less accurate than complex"
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "shap-2017#p031",
+      "source_title": "Lundberg & Lee (2017), A Unified Approach to Interpreting Model Predictions (NeurIPS)",
+      "publisher": "NeurIPS / arXiv:1705.07874",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "section": "",
+      "bm25_score": 5.49,
+      "text": "explain the model’s output. SHAP and LIME were both run with 50k samples (Supplementary Figure 1); to improve performance, LIME was modified to use single pixel segmentation over the digit pixels. To match [7], we masked 20% of the pixels chosen to switch the predicted class from 8 to 3 according to the feature attribution given by each method. 6 Conclusion The growing tension between the accuracy and interpretability of model predictions has motivated the development of methods that help users interpret predictions. The SHAP framework identifies the class of additive feature importance methods (which includes six previous methods) and shows there is a unique solution in this class that adheres to desirable properties. The thread of unity that SHAP weaves through the literature is an encouraging sign that common principles about model interpretation can inform the development of future methods. We presented several different estimation methods for SHAP values, along with proofs and experiments showing that these values are desirable. Promising next steps involve developing faster model-type-specific estimation methods that make fewer assumptions, integrating work on estimating interaction effects from game theory, and defining new explanation model classes. 9"
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "shap-2017#p012",
+      "source_title": "Lundberg & Lee (2017), A Unified Approach to Interpreting Model Predictions (NeurIPS)",
+      "publisher": "NeurIPS / arXiv:1705.07874",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "section": "",
+      "bm25_score": 4.92,
+      "text": "3 Simple Properties Uniquely Determine Additive Feature Attributions A surprising attribute of the class of additive feature attribution methods is the presence of a single unique solution in this class with three desirable properties (described below). While these properties are familiar to the classical Shapley value estimation methods, they were previously unknown for other additive feature attribution methods. The first desirable property is local accuracy. When approximating the original model f for a specific input x, local accuracy requires the explanation model to at least match the output of f for the simplified input x′ (which corresponds to the original input x). Property 1 (Local accuracy) f(x) = g(x′) = φ0 + M∑ i=1 φix′ i (5) The explanation model g(x′) matches the original model f(x) when x = hx(x′). The second property is missingness. If the simplified inputs represent feature presence, then missingness requires features missing in the original"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "case_id": "rec-6b91c6",
+  "investigation_id": "inv-rec-6b91c6-20261216T070931-686c",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-6b91c6 is flagged as a potential denial-of-service (DoS) attack based on the observed traffic features and the trained intrusion detector's prediction. The traffic exhibits a high number of connection attempts within a short time frame, which is consistent with a DoS attack pattern.",
+  "key_findings": [
+    {
+      "finding": "The number of attempts in the last 60 seconds (attempts_60s) is higher than 95% of benign flows, indicating a potential flood of connection attempts.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'dos' with a score of 1.0, indicating a high confidence in the prediction.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation highlights that the feature 'attempts_60s' and 'ports_60s' strongly support the 'dos' class prediction, while 'pkts_per_sec' slightly opposes it.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port) is 80, which is lower than the 25th percentile of benign traffic, suggesting an unusual target port for this type of traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The traffic is consistent with a TCP SYN flood attack, where the attacker sends a large number of SYN packets to overwhelm the server's connection backlog.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The traffic shows a high number of connection attempts within a short time frame, with a low duration and high packet rate, which is typical of a DoS attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "attempts_60s",
+      "ports_60s",
+      "closed_normally",
+      "attempts_1s"
+    ],
+    "opposing_features": [
+      "pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as 'attempts_60s' and 'ports_60s', which indicate a high number of connection attempts and a limited number of ports targeted, consistent with a DoS attack."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The traffic is consistent with a TCP SYN flood attack, where the attacker sends a large number of SYN packets to overwhelm the server's connection backlog.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The traffic could be part of a legitimate service with high traffic volume, but the observed features (such as the high number of attempts and low duration) are more consistent with a DoS attack than with normal traffic."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features and may not account for all possible benign traffic patterns.",
+    "The traffic could be part of a legitimate service with high traffic volume, but the observed features (such as the high number of attempts and low duration) are more consistent with a DoS attack than with normal traffic."
+  ],
+  "recommended_response": "The network flow record should be blocked or further investigated to prevent potential denial-of-service attacks on the server. The traffic should be monitored closely to ensure that it does not cause any disruption to the service or network performance.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

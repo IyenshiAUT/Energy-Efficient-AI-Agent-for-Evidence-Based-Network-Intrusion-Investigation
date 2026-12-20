@@ -1,0 +1,36 @@
+{
+  "query": "UDP port scan no reply from server",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "nmap-scan#p012",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 10.74,
+      "text": "While most popular services on the Internet run over the TCP protocol, UDP services are widely deployed. DNS, SNMP, and DHCP (registered ports 53, 161/162, and 67/68) are three of the most common. Because UDP scanning is generally slower and more difficult than TCP, some security auditors ignore these ports. This is a mistake, as exploitable UDP services are quite common and attackers certainly don't ignore the whole protocol. Fortunately, Nmap can help inventory UDP ports. UDP scan is activated with the -sU option. It can be combined with a TCP scan type such as SYN scan ( -sS ) to check both protocols during the same run. UDP scan works by sending a UDP packet to every targeted port. For some common ports such as 53 and 161, a protocol-specific payload is sent to increase response rate, but for most ports the packet is empty unless the --data ,"
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "nmap-scan#p047",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 10.46,
+      "text": "IP protocol scan allows you to determine which IP protocols (TCP, ICMP, IGMP, etc.) are supported by target machines. This isn't technically a port scan, since it cycles through IP protocol numbers rather than TCP or UDP port numbers. Yet it still uses the -p option to select scanned protocol numbers, reports its results within the normal port table format, and even uses the same underlying scan engine as the true port scanning methods. So it is close enough to a port scan that it belongs here."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nmap-scan#p045",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 10.03,
+      "text": "nmap-hackers ). I incorporated that patch into the Nmap tree and released a new version the next day. Few pieces of commercial software have users enthusiastic enough to design and contribute their own improvements! Protocol scan works in a similar fashion to UDP scan. Instead of iterating through the port number field of a UDP packet, it sends IP packet headers and iterates through the eight-bit IP protocol field. The headers are usually empty, containing no data and not even the proper header for the claimed protocol. The exceptions are TCP, UDP, ICMP, SCTP, and IGMP. A proper protocol header for those is included since some systems won't send them otherwise and because Nmap already has functions to create them. Instead of watching for ICMP port unreachable messages, protocol scan is on the lookout for ICMP protocol unreachable messages. If Nmap receives any response in any protocol from the target"
+    }
+  ]
+}

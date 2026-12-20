@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-a06bdb",
+  "target_class": "dos",
+  "evidence": [
+    {
+      "evidence_id": "SHAP4",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.2811,
+      "sum_check": 0.2811,
+      "other_features_total": -0.0093,
+      "dst_port_share_of_support": 0.076,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP4.attempts_60s",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "feature": "attempts_60s",
+      "value": 115899,
+      "contribution": 0.2846,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.duration",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "feature": "duration",
+      "value": 58.9124,
+      "contribution": -0.278,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP4.pkts_per_sec",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "feature": "pkts_per_sec",
+      "value": 0.4753,
+      "contribution": -0.1812,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP4.ports_60s",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "feature": "ports_60s",
+      "value": 1,
+      "contribution": 0.1306,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.attempts_1s",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "feature": "attempts_1s",
+      "value": 13504,
+      "contribution": 0.0446,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP4.dst_port",
+      "record_id": "rec-a06bdb",
+      "target_class": "dos",
+      "feature": "dst_port",
+      "value": 80,
+      "contribution": 0.0398,
+      "direction": "supports"
+    }
+  ]
+}

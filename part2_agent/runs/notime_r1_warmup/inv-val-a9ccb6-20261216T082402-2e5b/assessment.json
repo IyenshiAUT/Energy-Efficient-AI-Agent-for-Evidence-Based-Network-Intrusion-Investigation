@@ -1,0 +1,86 @@
+{
+  "case_id": "val-a9ccb6",
+  "investigation_id": "inv-val-a9ccb6-20261216T082402-2e5b",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record val-a9ccb6 is classified as an attack of the bruteforce class. The observed features, including the destination port (21), the number of packets and bytes, and the SHAP contributions, support this classification. The detector's prediction and the retrieved knowledge about brute force attacks on FTP (port 21) further confirm this.",
+  "key_findings": [
+    {
+      "finding": "The destination port (21) is low for benign traffic and is commonly used for FTP, which is a target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as bruteforce with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' (value = 1) had the highest contribution (0.7006) supporting the prediction of bruteforce.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The feature 'dst_port' (value = 21) also contributed slightly (0.0307) supporting the prediction of bruteforce.",
+      "evidence_ids": [
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the bruteforce class, as port 21 is commonly used for FTP and is a target for brute force attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow used TCP (ip_proto = 6), had a duration of 10.25 seconds, and involved a high number of packets and bytes. The destination port (21) is low for benign traffic, and the connection was accepted and closed normally.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP5.closed_normally",
+      "SHAP5.dst_port",
+      "SHAP5.dst_rst",
+      "SHAP5.pkts_per_sec"
+    ],
+    "summary": "The SHAP contributions indicate that the feature 'closed_normally' (value = 1) had the highest contribution (0.7006) supporting the prediction of bruteforce. The feature 'dst_port' (value = 21) also contributed slightly (0.0307) supporting the prediction."
+  },
+  "conflicting_evidence": [
+    "The feature 'closed_normally' (value = 1) had a negative contribution (-0.385) opposing the prediction of benign.",
+    "The feature 'dst_port' (value = 21) had a negative contribution (-0.0961) opposing the prediction of benign."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Port 21 is commonly used for FTP and is a target for brute force attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate FTP session, but the high number of packets and bytes, along with the low destination port, supports the prediction of a brute force attack."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which is a known weakness. However, the observed features and retrieved knowledge support the prediction of a brute force attack."
+  ],
+  "recommended_response": "Monitor the FTP service on port 21 for any suspicious login attempts and consider implementing rate limiting or multi-factor authentication to prevent brute force attacks. Further investigation of the source IP address and any associated logs may be necessary to confirm the attack and mitigate its impact.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

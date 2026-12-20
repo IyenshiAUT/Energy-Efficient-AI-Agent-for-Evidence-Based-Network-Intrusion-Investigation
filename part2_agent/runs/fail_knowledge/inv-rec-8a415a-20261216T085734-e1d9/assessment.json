@@ -1,0 +1,77 @@
+{
+  "case_id": "rec-8a415a",
+  "investigation_id": "inv-rec-8a415a-20261216T085734-e1d9",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "low",
+  "summary": "The network flow record rec-8a415a was flagged as a potential DoS attack based on the intrusion detector's prediction and the SHAP explanation. However, due to the inability to retrieve knowledge about DoS attack mechanisms, the investigation is incomplete, and the decision is based on limited evidence.",
+  "key_findings": [
+    {
+      "finding": "The intrusion detector predicted the class as 'dos' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that features such as 'attempts_60s', 'ports_60s', and 'pkts_per_sec' strongly support the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 60 seconds (attempts_60s = 1339) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports in the last 60 seconds (ports_60s = 3) is higher than the 75th percentile of benign flows.",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The packet rate (pkts_per_sec = 2000) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features suggest a potential DoS attack, but the evidence is not conclusive due to the lack of knowledge retrieval.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.burst",
+      "SHAP3.attempts_1s"
+    ],
+    "summary": "The model's prediction is supported by features indicating high traffic volume and unusual port activity."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [],
+  "alternative_explanations": [
+    "The high traffic volume and unusual port activity could be due to a legitimate traffic spike or a misconfigured application."
+  ],
+  "limitations": [
+    "Unable to retrieve knowledge about DoS attack mechanisms due to simulated failures. This limits the ability to confirm specific attack behaviors."
+  ],
+  "recommended_response": "Further investigation is required to confirm whether this is a legitimate traffic spike or a potential DoS attack. Additional network traffic analysis and correlation with other logs may be necessary to make a definitive determination.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "retrieve_knowledge"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-6b91c6",
+  "target_class": "benign",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 1.0,
+      "sum_check": 1.0,
+      "other_features_total": -0.037,
+      "dst_port_share_of_support": 0.23,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.dst_bytes_per_pkt",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "feature": "dst_bytes_per_pkt",
+      "value": 54.6667,
+      "contribution": 0.394,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "feature": "dst_port",
+      "value": 80,
+      "contribution": 0.1957,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.payload_share",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "feature": "payload_share",
+      "value": 0.3298,
+      "contribution": 0.1134,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.src_byte_share",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "feature": "src_byte_share",
+      "value": 0.7108,
+      "contribution": 0.0919,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.src_syn",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "feature": "src_syn",
+      "value": 1,
+      "contribution": -0.0595,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "rec-6b91c6",
+      "target_class": "benign",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.0515,
+      "direction": "supports"
+    }
+  ]
+}

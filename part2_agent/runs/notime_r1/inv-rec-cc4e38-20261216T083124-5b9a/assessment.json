@@ -1,0 +1,84 @@
+{
+  "case_id": "rec-cc4e38",
+  "investigation_id": "inv-rec-cc4e38-20261216T083124-5b9a",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-cc4e38 is classified as a brute force attack based on the observed features, the detector's prediction, and the retrieved knowledge.",
+  "key_findings": [
+    {
+      "finding": "The destination port is 22, which is a common port for SSH and is often targeted in brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'bruteforce' with a score of 1.0, indicating a high confidence in this prediction.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP values indicate that the feature 'closed_normally' (value 1) and 'dst_port' (value 22) contributed positively to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the prediction of 'bruteforce'. The knowledge from MITRE ATT&CK indicates that adversaries may guess passwords to attempt access to accounts, and that common services targeted in brute force attacks include SSH (port 22).",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a duration of 26 seconds, which is high for benign traffic (between the 75th and 95th percentile). The number of packets sent by both the client and the server (31 and 35 respectively) is higher than 95% of benign flows. The payload bytes sent by both the client and the server (1819 and 2298 respectively) are also high for benign traffic.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The model's prediction of 'bruteforce' is supported by the features 'closed_normally', 'dst_port', and 'pkts_per_sec'. The features 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' did not contribute to the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The destination port 22 is a common target for brute force attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "claim": "Adversaries may guess passwords to attempt access to accounts, and common services targeted in brute force attacks include SSH (port 22).",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate SSH session, but the high number of packets and bytes sent by both the client and the server, along with the destination port 22, are more indicative of a brute force attack."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features, and the SHAP values indicate that the feature 'closed_normally' and 'dst_port' contributed positively to the prediction of 'bruteforce'."
+  ],
+  "recommended_response": "The network flow record rec-cc4e38 is classified as a brute force attack. It is recommended to investigate further and take appropriate measures to mitigate the attack, such as blocking the source IP address and monitoring for further suspicious activity on port 22.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

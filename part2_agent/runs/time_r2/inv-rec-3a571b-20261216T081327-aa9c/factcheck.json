@@ -1,0 +1,131 @@
+{
+  "run_dir": "inv-rec-3a571b-20261216T081327-aa9c",
+  "claims_checked": 10,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (dst_port) is higher than 95% of benign flows, suggesting it may be unusual or potentially malicious.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packets per second (pkts_per_sec) is high for benign traffic (between the 75th and 95th percentile), which may be indicative of a DoS or DDoS attack.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The src_bytes_per_pkt is high for benign traffic (between the 75th and 95th percentile), which may be associated with amplification attacks.",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the flow as benign, but the SHAP explanation indicates that the dst_port feature contributed heavily to this prediction, which is a known weakness of the model.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The closed_normally flag is rare in benign traffic (only 3.4% of benign flows have this value), but it is not typically associated with malicious behavior.",
+      "evidence_ids": [
+        "OBS1.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "High port values are often used in port scans or custom protocols, which may be used to evade intrusion detection systems.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High destination port values are often used in port scans or custom protocols, which may be used to evade intrusion detection systems.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High packets per second may be indicative of a DoS or DDoS attack.",
+      "evidence_ids": [
+        "KB7.1",
+        "KB7.2",
+        "KB7.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High src_bytes_per_pkt may be associated with amplification attacks, such as SIP-based attacks.",
+      "evidence_ids": [
+        "KB8.1",
+        "KB8.2",
+        "KB8.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'benign' is heavily influenced by the dst_port feature, which is a known weakness of the model.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

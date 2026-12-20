@@ -1,0 +1,100 @@
+{
+  "case_id": "rec-b36a3d",
+  "investigation_id": "inv-rec-b36a3d-20261216T073651-cf54",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-b36a3d was flagged as a potential denial-of-service (DoS) attack based on the trained intrusion detector and the observed features of the flow. The detector predicted the class 'dos' with a score of 1.0, and the SHAP explanation highlighted features such as 'attempts_60s' and 'ports_60s' as strong contributors to this prediction. The observed behavior of the flow, including a high number of attempts in the last 60 seconds and a low number of different ports targeted, aligns with known DoS attack patterns.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high number of attempts in the last 60 seconds (54191), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The flow targets a single port (80), which is lower than the 25th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The flow has a high number of attempts in the last 1 second (7692), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ]
+    },
+    {
+      "finding": "The flow has a high share of packets sent by the client (66.67%), which is higher than 75% of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkt_share"
+      ]
+    },
+    {
+      "finding": "The flow has a high share of bytes sent by the client (64.52%), which is higher than 75% of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_byte_share"
+      ]
+    },
+    {
+      "finding": "The flow has a high number of packets per second (2.98), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of attempts in the last 60 seconds, targets a single port, and has a high share of packets and bytes sent by the client. These features are typical of a DoS attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.attempts_1s"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as 'attempts_60s' and 'ports_60s', which indicate a high number of attempts and a low number of different ports targeted. The feature 'pkts_per_sec' slightly opposes the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "A high number of attempts in the last 60 seconds is a known behavior of DoS attacks.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB5.1"
+      ]
+    },
+    {
+      "claim": "A low number of different ports targeted is a known behavior of DoS attacks.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2"
+      ]
+    },
+    {
+      "claim": "A high number of attempts in the last 1 second is a known behavior of DoS attacks.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic pattern if the high number of attempts is due to a legitimate service or application. However, the low number of different ports targeted and the high share of packets and bytes sent by the client are more indicative of a DoS attack."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the observed features of the flow and may not account for all possible scenarios. Additional analysis may be required to confirm the nature of the flow."
+  ],
+  "recommended_response": "The flow should be investigated further to confirm whether it is a legitimate traffic pattern or a DoS attack. If it is confirmed to be a DoS attack, appropriate mitigation measures should be taken to prevent further attacks and protect the network infrastructure from potential damage or disruption.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,0 +1,97 @@
+{
+  "case_id": "rec-cc4e38",
+  "investigation_id": "inv-rec-cc4e38-20261216T071247-506a",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-cc4e38 was flagged as a potential brute force attack based on the detector's prediction and the observed features. The evidence supports this classification, although some features are typical of benign traffic.",
+  "key_findings": [
+    {
+      "finding": "The detector predicted the class as 'bruteforce' with a score of 1.0, indicating a strong confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'closed_normally' contributed positively to the 'bruteforce' prediction, suggesting that the connection was closed normally, which is consistent with a brute force attack.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The feature 'dst_port' (value 22) contributed slightly to the 'bruteforce' prediction, which is a common port for SSH brute force attacks.",
+      "evidence_ids": [
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The feature 'pkts_per_sec' (value 2.53) contributed slightly to the 'bruteforce' prediction, indicating a moderate packet rate, which is typical for brute force attacks.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The 'bruteforce' class is supported by the knowledge that brute force attacks often target common ports such as 22 (SSH) and involve repeated login attempts.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    },
+    {
+      "finding": "The 'closed_normally' feature opposed the 'benign' class, suggesting that the connection was closed normally, which is more consistent with a brute force attack than with benign traffic.",
+      "evidence_ids": [
+        "SHAP5.closed_normally"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-cc4e38 involved a connection to port 22 (SSH), which is a common target for brute force attacks. The connection was closed normally, and the packet rate was moderate. The number of packets and bytes sent by both the client and the server was higher than 95% of benign flows, which is typical of brute force attacks.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The 'bruteforce' class was supported by the 'closed_normally' feature and the 'dst_port' and 'pkts_per_sec' features. The 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' features were neutral or opposing."
+  },
+  "conflicting_evidence": [
+    "The 'benign' class was supported by the 'pkts_per_sec' feature and the 'refused_share_60s', 'ports_60s', and 'attempts_60s' features, which are typical of benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Brute force attacks often target common ports such as 22 (SSH) and involve repeated login attempts.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    },
+    {
+      "claim": "Brute force attacks may involve a moderate packet rate and may close the connection normally after a successful login.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed behavior could be attributed to a legitimate user attempting to log in to an SSH server, but the high number of packets and bytes sent by both the client and the server, as well as the moderate packet rate, are more consistent with a brute force attack than with benign traffic."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the 'dst_port' feature, which is a common target for brute force attacks. However, the 'dst_port' feature alone is not sufficient to confirm a brute force attack."
+  ],
+  "recommended_response": "Monitor the network flow for further suspicious activity and consider implementing additional security measures such as rate limiting and multi-factor authentication to prevent brute force attacks on SSH servers.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

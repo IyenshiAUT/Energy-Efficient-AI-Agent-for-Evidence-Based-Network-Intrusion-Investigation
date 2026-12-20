@@ -1,0 +1,106 @@
+{
+  "case_id": "rec-6d85cc",
+  "investigation_id": "inv-rec-6d85cc-20261216T071940-5f10",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-6d85cc is flagged as a potential denial-of-service (DoS) attack based on the observed traffic features and the trained intrusion detector's prediction. The traffic exhibits high values for 'attempts_60s' and 'ports_60s', which are indicative of a large number of connection attempts to the same port within a short time frame, consistent with a DoS attack. Additionally, the 'closed_normally' feature is 0, indicating that the connection was not properly closed, which is typical of a DoS attack. The 'dst_rst' feature is also high, indicating that the server sent a large",
+  "key_findings": [
+    {
+      "finding": "The number of attempts to the same server within the last 60 seconds is higher than 95% of benign flows (OBS1.attempts_60s).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The number of different destination ports among those flows within the last 60 seconds is typical of benign traffic (OBS1.ports_60s).",
+      "evidence_ids": [
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The share of flows to the same port as this flow within the last 60 seconds is high for benign traffic (OBS1.same_port_share_60s).",
+      "evidence_ids": [
+        "OBS1.same_port_share_60s"
+      ]
+    },
+    {
+      "finding": "The number of flows from the same client to the same server within the last 60 seconds is higher than 95% of benign flows (OBS1.attempts_60s).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'dos' with a class score of 1.0 (DET2).",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'attempts_60s' contributed positively to the prediction of 'dos' (SHAP3.attempts_60s).",
+      "evidence_ids": [
+        "SHAP3.attempts_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-6d85cc shows a high number of attempts to the same server within the last 60 seconds, which is a typical behavior of a DoS attack. The traffic also shows a high number of packets per second, which is consistent with a DoS attack. The server sent a large number of RST packets, which is also typical of a DoS attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "attempts_60s",
+      "ports_60s",
+      "closed_normally",
+      "dst_rst"
+    ],
+    "opposing_features": [
+      "pkts_per_sec",
+      "ip_proto"
+    ],
+    "summary": "The feature 'attempts_60s' contributed positively to the prediction of 'dos', while the feature 'pkts_per_sec' contributed negatively to the prediction of 'dos'."
+  },
+  "conflicting_evidence": [
+    "The feature 'pkts_per_sec' is high for benign traffic (OBS1.pkts_per_sec)."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The observed traffic is consistent with a TCP SYN flood attack, which is a type of DoS attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    },
+    {
+      "claim": "The observed traffic is not consistent with a probe attack, as the traffic does not show signs of port scanning.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ]
+    },
+    {
+      "claim": "The observed traffic is not consistent with a brute force attack, as the traffic does not show signs of password guessing.",
+      "evidence_ids": [
+        "KB7.1",
+        "KB7.2",
+        "KB7.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The observed traffic could be a legitimate traffic pattern, but the high number of attempts to the same server within the last 60 seconds is more consistent with a DoS attack."
+  ],
+  "limitations": [
+    "The trained intrusion detector may not be able to distinguish between a DoS attack and a legitimate traffic pattern in all cases."
+  ],
+  "recommended_response": "The network flow record rec-6d85cc should be investigated further to determine whether it is a legitimate traffic pattern or a DoS attack. If it is a DoS attack, appropriate measures should be taken to mitigate the attack and protect the network from further damage.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

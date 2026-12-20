@@ -1,0 +1,107 @@
+{
+  "case_id": "rec-3a571b",
+  "investigation_id": "inv-rec-3a571b-20261216T081327-aa9c",
+  "decision": "insufficient_evidence",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence": "medium",
+  "summary": "The network flow record has features that are consistent with both benign and potentially malicious behavior. The high dst_port value and high pkts_per_sec suggest a probe or scan, but other features like closed_normally and the detector's prediction of benign indicate normal traffic. The evidence is not conclusive.",
+  "key_findings": [
+    {
+      "finding": "The destination port (dst_port) is higher than 95% of benign flows, suggesting it may be unusual or potentially malicious.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The packets per second (pkts_per_sec) is high for benign traffic (between the 75th and 95th percentile), which may be indicative of a DoS or DDoS attack.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The src_bytes_per_pkt is high for benign traffic (between the 75th and 95th percentile), which may be associated with amplification attacks.",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The detector predicted the flow as benign, but the SHAP explanation indicates that the dst_port feature contributed heavily to this prediction, which is a known weakness of the model.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The closed_normally flag is rare in benign traffic (only 3.4% of benign flows have this value), but it is not typically associated with malicious behavior.",
+      "evidence_ids": [
+        "OBS1.closed_normally"
+      ]
+    },
+    {
+      "finding": "High port values are often used in port scans or custom protocols, which may be used to evade intrusion detection systems.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow used TCP, had a short duration, and had a high number of packets per second. The src_bytes_per_pkt was high, and the dst_bytes_per_pkt was low. The dst_port was unusually high, and the closed_normally flag was set.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.closed_normally"
+    ],
+    "summary": "The model's prediction of 'benign' is heavily influenced by the dst_port feature, which is a known weakness of the model."
+  },
+  "conflicting_evidence": [
+    "The high dst_port value and high pkts_per_sec suggest a probe or scan, but the detector predicted benign and the closed_normally flag is rare in benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "High destination port values are often used in port scans or custom protocols, which may be used to evade intrusion detection systems.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ]
+    },
+    {
+      "claim": "High packets per second may be indicative of a DoS or DDoS attack.",
+      "evidence_ids": [
+        "KB7.1",
+        "KB7.2",
+        "KB7.3"
+      ]
+    },
+    {
+      "claim": "High src_bytes_per_pkt may be associated with amplification attacks, such as SIP-based attacks.",
+      "evidence_ids": [
+        "KB8.1",
+        "KB8.2",
+        "KB8.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high dst_port and high pkts_per_sec may be part of a probe or scan, but the closed_normally flag and other features are consistent with benign traffic."
+  ],
+  "limitations": [
+    "The detector may over-rely on the dst_port feature, which could lead to false negatives or false positives.",
+    "The evidence is not conclusive enough to definitively classify the flow as benign or malicious."
+  ],
+  "recommended_response": "Further investigation is needed, including network traffic monitoring and analysis of the packets, to determine whether this is a probe, DoS, or benign flow. Correlating this flow with other flows may also help in making a more accurate determination.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

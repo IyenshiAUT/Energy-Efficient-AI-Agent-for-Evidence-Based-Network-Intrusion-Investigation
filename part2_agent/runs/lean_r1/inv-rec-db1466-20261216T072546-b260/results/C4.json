@@ -1,0 +1,36 @@
+{
+  "query": "probe attack behavior and characteristics",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "nmap-scan#p027",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 8.64,
+      "text": "These three scan types are exactly the same in behavior except for the TCP flags set in probe packets. If a RST packet is received, the port is considered closed , while no response means it is open|filtered . The port is marked filtered if an ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13) is received."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "nmap-scan#p023",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 6.17,
+      "text": "combination of the other three (FIN, PSH, and URG) are OK. Nmap exploits this with three scan types: Null scan ( -sN ) Does not set any bits (TCP flag header is 0) FIN scan ( -sF ) Sets just the TCP FIN bit. Xmas scan ( -sX ) Sets the FIN, PSH, and URG flags, lighting the packet up like a Christmas tree. These three scan types are exactly the same in behavior except for the TCP flags set in probe packets. If a RST packet is received, the port is considered closed , while no response means it is open|filtered . The port is marked filtered if an ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13) is received. The key advantage to these scan types is that they can sneak through certain non-stateful firewalls and packet filtering routers. Another advantage is that"
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nist-800-61r3#p093",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 5.93,
+      "text": "an attack is imminent or is currently underway or that a compromise may have already occurred. [SP800-150, adapted] tactics, techniques, and procedures The behavior of an actor. A tactic is the highest-level description of this behavior, while techniques give a more detailed description of behavior in the context of a tactic, and procedures an even lower-level, highly detailed description in the context of a technique. [SP800-150] threat Any circumstance or event with the potential to adversely impact organizational operations (including mission, functions, image, or reputation), organizational assets, individuals, other organizations, or the Nation through an information system via unauthorized access, destruction, disclosure, or modification of information, and/or denial of service. [SP800-30r1] vulnerability A weakness in a system, system security procedures, internal controls, or implementation by which an actor or event may intentionally exploit or accidentally trigger the weakness to access, modify, or disrupt the normal operations of a system, resulting in a security incident or violation of the system’s security policy. [CNSSI-4009, adapted]"
+    }
+  ]
+}

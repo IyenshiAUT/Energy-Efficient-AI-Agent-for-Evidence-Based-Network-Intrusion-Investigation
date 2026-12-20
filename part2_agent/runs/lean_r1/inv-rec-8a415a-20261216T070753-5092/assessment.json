@@ -1,0 +1,106 @@
+{
+  "case_id": "rec-8a415a",
+  "investigation_id": "inv-rec-8a415a-20261216T070753-5092",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-8a415a is classified as a denial-of-service (DoS) attack based on the high number of connection attempts, packets per second, and the low duration of the flow, which are all indicative of a flood attack.",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high number of attempts in the last 60 seconds (1339), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The flow has a very high number of packets per second (2000), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The flow has a very low duration (0.0001 seconds), which is lower than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'dos' with a high score (0.9999), and the SHAP explanation indicates that features like 'attempts_60s', 'pkts_per_sec', and 'ports_60s' strongly support the 'dos' class.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.attempts_60s",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The flow's destination port (80) is low for benign traffic, which is consistent with a flood attack targeting a specific port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The knowledge retrieved about TCP SYN flood attacks supports the interpretation of this flow as a DoS attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of connection attempts, packets per second, and a very low duration, which are all indicative of a flood attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.burst",
+      "SHAP3.attempts_1s",
+      "SHAP3.same_port_share_1s"
+    ],
+    "summary": "The model's prediction of 'dos' is strongly supported by features like 'attempts_60s', 'pkts_per_sec', and 'ports_60s', which are all indicative of a flood attack."
+  },
+  "conflicting_evidence": [
+    "The flow's destination port (80) is low for benign traffic, but this could also be a legitimate traffic pattern.",
+    "The flow's duration is very low, but this could be due to a legitimate connection that was quickly terminated."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The flow is consistent with a TCP SYN flood attack, which is a type of DoS attack that exhausts the victim's resources by sending a large number of SYN packets.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    },
+    {
+      "claim": "The flow's high number of connection attempts and packets per second are consistent with a flood attack, which is a common DoS attack technique.",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "OBS1.pkts_per_sec"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic pattern, but the high number of connection attempts and packets per second make this unlikely.",
+    "The flow could be a probe attack, but the high number of connection attempts and packets per second are more consistent with a DoS attack."
+  ],
+  "limitations": [
+    "The detector's prediction is based on the flow's features, which may not always be accurate in distinguishing between benign and malicious traffic.",
+    "The flow's low duration and high number of connection attempts could be due to a legitimate connection that was quickly terminated."
+  ],
+  "recommended_response": "The flow should be blocked or mitigated as it is likely a DoS attack. Further investigation is recommended to confirm the attack and take appropriate action to protect the network from further attacks.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

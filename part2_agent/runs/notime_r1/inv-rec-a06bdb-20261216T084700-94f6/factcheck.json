@@ -1,0 +1,108 @@
+{
+  "run_dir": "inv-rec-a06bdb-20261216T084700-94f6",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses TCP (ip_proto = 6), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The duration of the flow (58.91 seconds) is higher than 95% of benign flows, which may indicate an unusual or prolonged connection.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of packets sent by both the client and server (src_pkts = 14, dst_pkts = 14) is high for benign traffic, falling between the 75th and 95th percentile.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of SYN packets sent by the client (src_syn = 14) is higher than 95% of benign flows, which could be a sign of a SYN flood.",
+      "evidence_ids": [
+        "OBS1.src_syn"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (dst_port = 80) is low for benign traffic, falling between the 5th and 25th percentile, which may indicate an unusual target port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'benign' with a high score of 0.9978.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior is consistent with benign traffic.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3",
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation supports the prediction of 'benign' with features like pkts_per_sec and src_ip_bytes.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_port",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.src_byte_share"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

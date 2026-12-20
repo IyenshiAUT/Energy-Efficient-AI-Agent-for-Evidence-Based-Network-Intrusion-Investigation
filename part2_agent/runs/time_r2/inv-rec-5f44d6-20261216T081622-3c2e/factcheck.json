@@ -1,0 +1,121 @@
+{
+  "run_dir": "inv-rec-5f44d6-20261216T081622-3c2e",
+  "claims_checked": 9,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow used UDP (ip_proto = 17), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The duration was 16 seconds, which is within the 25th to 75th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The client sent 6 packets and 84 payload bytes, which are high for benign traffic but not extreme.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.src_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server sent 0 packets and 0 payload bytes, which is low for benign traffic but not unusual for UDP.",
+      "evidence_ids": [
+        "OBS1.dst_pkts",
+        "OBS1.dst_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (21116) is higher than 95% of benign flows, but the overall behavior is not consistent with an attack.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as benign with a high score (0.9999), and the runner-up class was probe with a very low score (0.0001).",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior is consistent with normal UDP traffic.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The high destination port is not sufficient to classify the flow as an attack, as the overall behavior is not consistent with scanning or reconnaissance.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for the benign class indicates that features such as low packet rate, no normal closure, no refused connections in the last 60 seconds, and unique port usage in the last 60 seconds supported the prediction. Features such as unique port usage, no refused connections, low packet rate, and no burst of traffic opposed the probe class.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.pkts_per_sec",
+        "SHAP4.burst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "query": "UDP traffic with high packet rate and payload share behavior and benign/malicious associations",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "nmap-scan#p016",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 15.4,
+      "text": "UDP scan works by sending a UDP packet to every targeted port. For some common ports such as 53 and 161, a protocol-specific payload is sent to increase response rate, but for most ports the packet is empty unless the --data , --data-string , or --data-length options are specified. If an ICMP port unreachable error (type 3, code 3) is returned, the port is closed . Other ICMP unreachable errors (type 3, codes 0, 1, 2, 9, 10, or 13) mark the port as filtered . Occasionally, a service will respond with a UDP packet, proving that it is open . If no response is received after retransmissions, the port is classified as open|filtered . This means that the port could be open, or perhaps packet filters are blocking the communication. Version detection ( -sV ) can be used to help differentiate the truly open ports from the filtered ones."
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "nmap-scan#p012",
+      "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+      "section": "",
+      "bm25_score": 15.35,
+      "text": "While most popular services on the Internet run over the TCP protocol, UDP services are widely deployed. DNS, SNMP, and DHCP (registered ports 53, 161/162, and 67/68) are three of the most common. Because UDP scanning is generally slower and more difficult than TCP, some security auditors ignore these ports. This is a mistake, as exploitable UDP services are quite common and attackers certainly don't ignore the whole protocol. Fortunately, Nmap can help inventory UDP ports. UDP scan is activated with the -sU option. It can be combined with a TCP scan type such as SYN scan ( -sS ) to check both protocols during the same run. UDP scan works by sending a UDP packet to every targeted port. For some common ports such as 53 and 161, a protocol-specific payload is sent to increase response rate, but for most ports the packet is empty unless the --data ,"
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "zeek-conn#p008",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: history",
+      "bm25_score": 12.08,
+      "text": "Field history. Records the state history of connections as a string of letters. The meaning of those letters is: ====== ==================================================== Letter Meaning ====== ==================================================== s a SYN w/o the ACK bit set h a SYN+ACK (\"handshake\") a a pure ACK d packet with payload (\"data\") f packet with FIN bit set r packet with RST bit set c packet with a bad checksum (applies to UDP too) g a content gap t packet with retransmitted payload w packet with a zero window advertisement i inconsistent packet (e.g. FIN+RST bits set) q multi-flag packet (SYN+FIN or SYN+RST bits set) ^ connection direction was flipped by Zeek's heuristic x connection analysis partial (e.g. limits exceeded) ====== ==================================================== If the event comes from the originator, the letter is in upper-case; if it comes from the responder, it's in lower-case. The 'a', 'd', 'i' and 'q' flags are"
+    }
+  ]
+}

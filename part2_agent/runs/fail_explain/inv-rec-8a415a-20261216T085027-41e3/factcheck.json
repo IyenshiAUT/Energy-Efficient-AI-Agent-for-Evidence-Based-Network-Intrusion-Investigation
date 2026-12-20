@@ -1,0 +1,95 @@
+{
+  "run_dir": "inv-rec-8a415a-20261216T085027-41e3",
+  "claims_checked": 7,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1429,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 1
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very high packet rate (2000 packets per second), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "There were 109 attempts from the same client to the same server in the last 1 second, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "There were 176 attempts from the same client to the same server in the last 10 seconds, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.attempts_10s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "There were 1339 attempts from the same client to the same server in the last 60 seconds, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The share of finished flows that the server refused in the last 60 seconds is 0.2695, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.refused_share_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior is consistent with a TCP SYN flood attack, which is a type of DoS attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model predicted 'dos' with a high score of 0.9999, but the explain_prediction tool failed to provide feature attribution, making it impossible to determine which features supported or opposed the prediction.",
+      "evidence_ids": [],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "uncited",
+          "detail": "no evidence ID"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

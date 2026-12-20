@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-736795",
+  "target_class": "benign",
+  "evidence": [
+    {
+      "evidence_id": "SHAP5",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.0,
+      "sum_check": 0.0,
+      "other_features_total": 0.0099,
+      "dst_port_share_of_support": 0.655,
+      "shortcut_warning": "66% of the support for benign comes from dst_port alone. The detector is known to over-rely on the port; check the behaviour features or explain an alternative class before relying on this."
+    },
+    {
+      "evidence_id": "SHAP5.attempts_60s",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "feature": "attempts_60s",
+      "value": 152928,
+      "contribution": -0.0879,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.dst_port",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "feature": "dst_port",
+      "value": 58339,
+      "contribution": 0.0856,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP5.pkts_per_sec",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "feature": "pkts_per_sec",
+      "value": 2000,
+      "contribution": -0.077,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.ports_60s",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "feature": "ports_60s",
+      "value": 65535,
+      "contribution": -0.0726,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.src_pkts",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "feature": "src_pkts",
+      "value": 1,
+      "contribution": -0.0645,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.attempts_1s",
+      "record_id": "rec-736795",
+      "target_class": "benign",
+      "feature": "attempts_1s",
+      "value": 7001,
+      "contribution": -0.0435,
+      "direction": "opposes"
+    }
+  ]
+}

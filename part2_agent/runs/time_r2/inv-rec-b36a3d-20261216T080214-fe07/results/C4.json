@@ -1,0 +1,36 @@
+{
+  "query": "TCP SYN flood half-open connections",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "rfc4732#p013",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "2.1.3.  Operating System Resource Exhaustion",
+      "bm25_score": 17.24,
+      "text": "Perhaps the best-known DoS attack on an operating system is the TCP SYN-flood [19], which is essentially a memory-exhaustion attack. The attacker sends a flood of TCP SYN packets to the victim, requesting connection setup, but then does not complete the connection setup. The victim instantiates state to handle the incoming connections. If the attacker can instantiate state faster than the victim times it out, then the victim will run out of memory that it can use to hold TCP state, and so it cannot service legitimate TCP connection setup attempts. This issue was exacerbated in some implementations by the use of a small dedicated storage space for half-open connections, which made the attack easier than it might otherwise have been. In the case of a poorly coded operating system, running out of resources may also cause a system crash."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "rfc4987#p041",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "4.  Analysis",
+      "bm25_score": 15.36,
+      "text": "Beginning with Windows 2000, Microsoft's Windows operating systems have had a \"TCP SYN attack protection\" feature, which can be toggled on or off in the registry. This defaulted to off, until Windows 2003 SP1, in which it is on by default. With this feature enabled, when the number of half-open connections and half-open connections with retransmitted SYN-ACKs exceeds configurable thresholds, then the number of times that SYN-ACKs are retransmitted before giving up is reduced, and the \"Route Cache Entry\" creation is delayed, which prevents some features (e.g., window scaling) from being used [win2k3-wp]. Several vendors of commercial firewall products sell devices that can mitigate SYN flooding's effects on end hosts by proxying connections."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "rfc4987#p012",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "2.2.  Theory of Operation",
+      "bm25_score": 13.22,
+      "text": "The SYN flooding attack does not attempt to overload the network's resources or the end host's memory, but merely attempts to exhaust the backlog of half-open connections associated with a port number. The goal is to send a quick barrage of SYN segments from IP addresses (often spoofed) that will not generate replies to the SYN-ACKs that are produced. By keeping the backlog full of bogus half-opened connections, legitimate requests will be rejected. Three important attack parameters for success are the size of the barrage, the frequency with which barrages are generated, and the means of selecting IP addresses to spoof. Barrage Size"
+    }
+  ]
+}

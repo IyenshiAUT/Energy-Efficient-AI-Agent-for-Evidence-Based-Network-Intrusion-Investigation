@@ -1,0 +1,108 @@
+{
+  "run_dir": "inv-rec-27aff6-20261216T065400-aac9",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (30736) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of different destination ports in the last 60 seconds (51916) strongly supports the 'probe' class.",
+      "evidence_ids": [
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow did not close normally (value 0), which supports the 'probe' class.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packets per second (2000) is higher than 95% of benign flows and supports the 'probe' class.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'probe' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "Probe attacks are characterized by scanning techniques that send packets with specific flags to determine the state of ports on a target system.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow is consistent with a probe attack, which involves scanning techniques to determine the state of ports on a target system.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation indicates that the 'ports_60s', 'closed_normally', 'src_pkts', and 'pkts_per_sec' features supported the 'probe' class, while 'dst_port' and 'burst' opposed it.",
+      "evidence_ids": [
+        "ports_60s",
+        "closed_normally",
+        "src_pkts",
+        "pkts_per_sec",
+        "dst_port",
+        "burst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

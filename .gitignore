@@ -13,8 +13,22 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 
-# Agent runs and downloaded knowledge originals
-part2_agent/runs/
+# Agent runs and downloaded knowledge originals.
+# Only the runs behind the reported results are kept (see part2_agent/runs/README.md)
+part2_agent/runs/*
+!part2_agent/runs/README.md
+!part2_agent/runs/time_r1/
+!part2_agent/runs/time_r2/
+!part2_agent/runs/lean_r1/
+!part2_agent/runs/lean_r2/
+!part2_agent/runs/notime_r1/
+!part2_agent/runs/time_r1_warmup/
+!part2_agent/runs/time_r2_warmup/
+!part2_agent/runs/lean_r1_warmup/
+!part2_agent/runs/lean_r2_warmup/
+!part2_agent/runs/notime_r1_warmup/
+!part2_agent/runs/fail_explain/
+!part2_agent/runs/fail_knowledge/
 part2_agent/knowledge/raw/
 archive/*/part2_agent/runs/
 archive/version1_csv/part2_agent/knowledge/raw/

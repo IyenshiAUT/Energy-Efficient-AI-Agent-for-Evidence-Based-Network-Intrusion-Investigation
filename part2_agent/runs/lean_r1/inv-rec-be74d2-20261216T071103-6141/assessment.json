@@ -1,0 +1,96 @@
+{
+  "case_id": "rec-be74d2",
+  "investigation_id": "inv-rec-be74d2-20261216T071103-6141",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-be74d2 is classified as a denial-of-service (DoS) attack based on the high number of packets and bytes sent by both the client and server, the high packet rate, and the high share of refused connections. These features align with known characteristics of DoS attacks, such as TCP SYN floods and UDP floods.",
+  "key_findings": [
+    {
+      "finding": "The client and server sent a very high number of packets and bytes, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The packet rate (pkts_per_sec) is HIGHER than 95% of benign flows (above the 95th percentile), indicating a high volume of traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The server sent a high number of RST packets (dst_rst), which is HIGHER than 95% of benign flows (above the 95th percentile), indicating that the server is rejecting connections.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The share of refused connections in the last 60 seconds (refused_share_60s) is HIGHER than 95% of benign flows (above the 95th percentile), indicating that the server is rejecting a large number of connections.",
+      "evidence_ids": [
+        "OBS1.refused_share_60s"
+      ]
+    },
+    {
+      "finding": "The detector predicted the class as 'dos' with a high score (0.9999), and the SHAP explanation indicates that features such as pkts_per_sec, closed_normally, ports_60s, and src_pkts strongly support the 'dos' class.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The flow's behavior aligns with known characteristics of DoS attacks, such as TCP SYN floods and UDP floods, which involve sending a high volume of traffic to overwhelm the target.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB5.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow involves a high number of packets and bytes sent by both the client and server, a high packet rate, and a high share of refused connections. These features are typical of DoS attacks, such as TCP SYN floods and UDP floods.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.ports_60s",
+      "SHAP3.src_pkts"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The SHAP explanation indicates that features such as pkts_per_sec, closed_normally, ports_60s, and src_pkts strongly support the 'dos' class, while ip_proto and attempts_60s oppose it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The flow's behavior is consistent with a DoS attack, such as a TCP SYN flood or UDP flood, which involves sending a high volume of traffic to overwhelm the target.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB5.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic spike, but the high number of packets, bytes, and refused connections makes this unlikely.",
+    "The flow could be a benign connection that was misclassified, but the high packet rate and high share of refused connections make this unlikely."
+  ],
+  "limitations": [
+    "The detector may have limitations in distinguishing between legitimate traffic spikes and DoS attacks, especially if the traffic is not clearly malicious.",
+    "The flow's behavior may be influenced by other factors, such as network congestion or legitimate traffic spikes, but the high packet rate and high share of refused connections make this unlikely."
+  ],
+  "recommended_response": "The flow should be blocked or mitigated to prevent further attacks. The network administrator should investigate the source of the traffic and take appropriate action to prevent future attacks. The flow may be part of a larger attack, and further investigation is recommended to determine the full scope of the attack and to implement appropriate mitigation measures.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

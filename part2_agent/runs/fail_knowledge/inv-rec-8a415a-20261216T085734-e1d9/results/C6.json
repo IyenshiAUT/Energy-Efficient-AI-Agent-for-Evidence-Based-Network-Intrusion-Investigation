@@ -1,0 +1,3 @@
+{
+  "error": "retrieve_knowledge is unavailable after repeated failures; do not call it again. Conclude with the evidence you have and state the missing evidence as a limitation."
+}

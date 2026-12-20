@@ -1,0 +1,102 @@
+{
+  "run_dir": "inv-rec-5bd70c-20261216T070146-7ed4",
+  "claims_checked": 7,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port is 22, which is commonly used for SSH and is a common target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection was closed normally, which is a feature that supports the prediction of brute force attacks.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of packets and bytes sent by both the client and the server is high, which is typical of brute force attacks.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'bruteforce' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks often target common ports such as 22 (SSH).",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks involve repeated login attempts, which can be identified by high packet and byte counts.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'bruteforce' is supported by the features 'closed_normally', 'dst_port', and 'pkts_per_sec'. The features 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' did not contribute to the prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

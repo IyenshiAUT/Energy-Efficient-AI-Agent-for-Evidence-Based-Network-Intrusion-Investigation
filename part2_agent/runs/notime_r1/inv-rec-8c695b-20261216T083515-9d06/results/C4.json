@@ -1,0 +1,36 @@
+{
+  "query": "Benign network flow characteristics and features that support benign classification",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "nist-800-61r3#p062",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 9.27,
+      "text": "of the Profile are specific to responding to incidents, so they have higher priorities with respect to incident response than those in the first part. Accordingly, all CSF elements in this part have recommendations or considerations. Table 3. CSF 2.0 Community Profile part 2: Incident Response CSF Element CSF Element Description Priority Recommendations, Considerations, Notes DE (Detect) Possible cybersecurity attacks and compromises are found and analyzed High N1: The Detect Function encompasses all of the monitoring and analysis activities performed to find and characterize potentially adverse events and, in turn, find cybersecurity incidents. DE.CM (Continuous Monitoring) Assets are monitored to find anomalies, indicators of compromise, and other potentially adverse events High R1: Continuous monitoring for unauthorized activity, deviations from expected activity, and changes in security posture should involve the following types of assets at all times: networks and network services; computing hardware and software, runtime environments, and their data; the physical environment; personnel activity and technology usage; and external service provider activities. C1: Consider using cyber threat information with continuous monitoring to help identify potentially malicious activities that may have otherwise been considered benign."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "nmap-os#p001",
+      "source_title": "Nmap Reference Guide: OS Detection",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-os-detection.html",
+      "section": "",
+      "bm25_score": 9.24,
+      "text": "OS Detection. One of Nmap's best-known features is remote OS detection using TCP/IP stack fingerprinting. Nmap sends a series of TCP and UDP packets to the remote host and examines practically every bit in the responses. After performing dozens of tests such as TCP ISN sampling, TCP options support and ordering, IP ID sampling, and the initial window size check, Nmap compares the results to its nmap-os-db database of more than 2,600 known OS fingerprints and prints out the OS details if there is a match. Each fingerprint includes a freeform textual description of the OS, and a classification which provides the vendor name (e.g. Sun), underlying OS (e.g. Solaris), OS generation (e.g. 10), and device type (general purpose, router, switch, game console, etc). Most fingerprints also have a Common Platform Enumeration (CPE) representation, like cpe:/o:linux:linux_kernel:2.6 ."
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "nist-800-61r3#p065",
+      "source_title": "NIST SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "publisher": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "section": "",
+      "bm25_score": 9.21,
+      "text": "NIST SP 800-61r3 Incident Response Recommendations and April 2025 Considerations for Cyber Risk Management 25 CSF Element CSF Element Description Priority Recommendations, Considerations, Notes DE.AE (Adverse Event Analysis) Anomalies, indicators of compromise, and other potentially adverse events are analyzed to characterize the events and detect cybersecurity incidents High N1: Adverse event analysis involves studying the data on potentially adverse events collected by continuous monitoring to find possible attacks and compromises and declaring when an incident has occurred so as to initiate incident response activities. R1: The volume of potentially adverse events to be analyzed is generally quite high, so organizations should rely on technical solutions that filter large event datasets down to a subset that is suitable for human viewing and analysis. N2: The fidelity of events varies based on many factors. Anomalies may have benign or malicious foundations. Some incidents are relatively easy to find amid the noise, while"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "query": "Zeek conn_state SF normal establishment and termination",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "zeek-conn#p004",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: conn_state",
+      "bm25_score": 27.59,
+      "text": "Field conn_state. Possible *conn_state* values: * S0: Connection attempt seen, no reply. * S1: Connection established, not terminated. * SF: Normal establishment and termination. Note that this is the same symbol as for state S1. You can tell the two apart because for S1 there will not be any byte counts in the summary, while for SF there will be. * REJ: Connection attempt rejected. * S2: Connection established and close attempt by originator seen (but no reply from responder). * S3: Connection established and close attempt by responder seen (but no reply from originator). * RSTO: Connection established, originator aborted (sent a RST). * RSTR: Responder sent a RST. * RSTOS0: Originator sent a SYN followed by a RST, we never saw a SYN-ACK from the responder. * RSTRH: Responder sent a SYN ACK followed by a RST, we never saw a SYN from the (purported) originator."
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "zeek-conn#p012",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: resp_pkts",
+      "bm25_score": 12.08,
+      "text": "Field resp_pkts. Number of packets that the responder sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "zeek-conn#p010",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: orig_pkts",
+      "bm25_score": 12.08,
+      "text": "Field orig_pkts. Number of packets that the originator sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    }
+  ]
+}

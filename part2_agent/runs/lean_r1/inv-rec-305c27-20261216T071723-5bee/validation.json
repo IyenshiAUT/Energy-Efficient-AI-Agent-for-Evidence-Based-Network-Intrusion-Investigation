@@ -1,0 +1,32 @@
+{
+  "run_dir": "inv-rec-305c27-20261216T071723-5bee",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 6,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 27,
+  "unresolved_evidence_ids": [
+    "SHAP3.same_port_share_60s",
+    "SHAP3.since_prev"
+  ],
+  "cited_passages": [
+    "nmap-scan#p022",
+    "nmap-scan#p031",
+    "nmap-scan#p032",
+    "zeek-conn#p004",
+    "zeek-conn#p010",
+    "zeek-conn#p012"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 0.9259,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": false
+}

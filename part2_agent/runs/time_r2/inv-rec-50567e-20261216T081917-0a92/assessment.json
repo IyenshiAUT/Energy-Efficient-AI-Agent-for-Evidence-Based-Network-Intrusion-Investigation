@@ -1,0 +1,117 @@
+{
+  "case_id": "rec-50567e",
+  "investigation_id": "inv-rec-50567e-20261216T081917-0a92",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-50567e was investigated and found to be consistent with benign traffic. The observed features, such as duration, packet counts, and port usage, are typical of benign traffic. The intrusion detector predicted 'benign' with a high score, and the SHAP contributions support this prediction. The evidence does not support the 'probe' class, and the knowledge retrieved about the 'probe' class does not indicate that the flow is a scanning or reconnaissance attack.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP contributions for the 'benign' class indicate that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The SHAP contributions for the 'probe' class indicate that features such as 'ports_60s', 'refused_share_60s', 'closed_normally', 'src_pkts', 'pkts_per_sec', and 'burst' opposed the prediction of 'probe'.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s",
+        "SHAP4.closed_normally",
+        "SHAP4.src_pkts"
+      ]
+    },
+    {
+      "finding": "The knowledge retrieved about the 'probe' class indicates that TCP SYN port scans typically result in RST responses from closed ports, but this is not the case for this flow.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    },
+    {
+      "finding": "The knowledge retrieved about the 'benign' class indicates that a normal establishment and termination of a connection is indicated by the 'SF' state in Zeek's conn_state.",
+      "evidence_ids": [
+        "KB6.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record has a duration of 51.2576 seconds, which is high for benign traffic (between the 75th and 95th percentile). The number of packets sent by both the client and server (12 each) is also high for benign traffic (between the 75th and 95th percentile). The payload bytes sent by both the client and server are 0, which is typical of benign traffic. The destination port is 443, which is typical of benign traffic. The flow has no reply, and the server did not accept, refuse, or close the connection normally.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.attempts_60s"
+    ],
+    "opposing_features": [
+      "SHAP4.ports_60s",
+      "SHAP4.refused_share_60s",
+      "SHAP4.closed_normally",
+      "SHAP4.src_pkts"
+    ],
+    "summary": "The SHAP contributions for the 'benign' class indicate that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction of 'benign'."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The network flow record is consistent with benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "claim": "The intrusion detector predicted the class as 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "claim": "The SHAP contributions for the 'benign' class indicate that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'attempts_60s', 'ports_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The network flow record could be a scanning or reconnaissance attack, but the evidence does not support this claim."
+  ],
+  "limitations": [
+    "The intrusion detector may have weaknesses in predicting certain types of attacks, such as slow HTTP attacks or UDP floods."
+  ],
+  "recommended_response": "No action is required as the network flow record is consistent with benign traffic and does not indicate any malicious activity.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,0 +1,133 @@
+{
+  "run_dir": "inv-rec-785002-20261216T074044-25dc",
+  "claims_checked": 9,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP3.refused_share_60s listed as opposing but supports",
+    "SHAP3.attempts_60s listed as opposing but supports",
+    "SHAP3.ip_proto listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed traffic has a high number of packets and bytes sent by both the client and the server, which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The traffic has a high packet rate (pkts_per_sec), which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The traffic has a high number of RST packets sent by the server, which is atypical for benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'benign' with a score of 0.7925, and the runner-up class was 'dos' with a score of 0.2075.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', and 'ip_proto' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'dos' class indicates that features such as 'dst_rst', 'src_pkts', and 'closed_normally' supported the prediction of 'dos', but the overall score for 'dos' was lower than for 'benign'.",
+      "evidence_ids": [
+        "SHAP4.dst_rst",
+        "SHAP4.src_pkts",
+        "SHAP4.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic does not exhibit characteristics of a denial-of-service (DoS) attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The traffic does not exhibit characteristics of a probe or brute force attack.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for the 'benign' class indicates that features such as 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', and 'ip_proto' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s",
+        "SHAP3.dst_rst",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s",
+        "SHAP3.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

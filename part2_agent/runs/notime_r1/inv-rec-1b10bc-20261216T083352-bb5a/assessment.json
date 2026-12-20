@@ -1,0 +1,79 @@
+{
+  "case_id": "rec-1b10bc",
+  "investigation_id": "inv-rec-1b10bc-20261216T083352-bb5a",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-1b10bc is classified as benign based on the observed features, the detector's prediction, and the SHAP contributions. The observed features are mostly within the benign reference percentiles, and the detector predicted the class as 'benign' with a score of 1.0. The SHAP contributions indicate that several features support the 'benign' class prediction. The retrieved knowledge supports the interpretation that the network flow record is benign.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are mostly within the benign reference percentiles.",
+      "evidence_ids": [
+        "OBS1.src_bytes",
+        "OBS1.pkts_per_sec",
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP contributions indicate that several features support the 'benign' class prediction.",
+      "evidence_ids": [
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.src_pkts"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that the network flow record is benign.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features of the network flow record are mostly within the benign reference percentiles. The only notable deviation is that the src_bytes feature is high for benign traffic (between the 75th and 95th percentile), and the pkts_per_sec feature is low for benign traffic (between the 5th and 25th percentile). However, these deviations are not significant enough to indicate an attack.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.dst_port",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.src_pkts"
+    ],
+    "opposing_features": [],
+    "summary": "The SHAP contributions indicate that several features support the 'benign' class prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The network flow record is benign.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+    "The detector uses dst_port, which may not be reliable for distinguishing between benign and malicious traffic in all cases.",
+    "A single flow has no context about other flows, which may lead to misclassification."
+  ],
+  "recommended_response": "No action is required as the network flow record is classified as benign. Continue monitoring for any changes in behavior that may indicate an attack.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

@@ -1,0 +1,104 @@
+{
+  "case_id": "rec-6d85cc",
+  "investigation_id": "inv-rec-6d85cc-20261216T083808-3321",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-6d85cc is classified as a denial-of-service (DoS) attack based on the observed features, the detector's prediction, and the SHAP explanation. The high number of RST packets from the server, the high packet rate, and the high destination port are consistent with the characteristics of a DoS attack.",
+  "key_findings": [
+    {
+      "finding": "The flow uses TCP (ip_proto = 6), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration is very short (0.0406 seconds), which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by the client (src_pkts = 4) and the payload bytes sent by the client (src_bytes = 188) are high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.src_bytes"
+      ]
+    },
+    {
+      "finding": "The number of RST packets sent by the server (dst_rst = 2) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The packets per second (pkts_per_sec = 197.1992) and the mean size of a client packet (src_bytes_per_pkt = 101) are also high for benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec",
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port = 8080) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a short duration, high packet rate, high number of RST packets from the server, and a high destination port.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_rst",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port",
+      "SHAP3.accepted"
+    ],
+    "summary": "The SHAP contributions indicate that several features support the 'dos' class prediction, including closed_normally, dst_rst, src_ip_bytes, and dst_bytes_per_pkt."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Denial-of-service (DoS) attacks are characterized by flooding the target with traffic until it cannot respond or crashes.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    },
+    {
+      "claim": "The high number of RST packets from the server and the high packet rate could be indicative of a DoS attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "claim": "The high destination port (8080) could be a target of a DoS attack, as it is a common port for web services.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be part of a legitimate traffic spike, but the high number of RST packets and the high packet rate are more consistent with a DoS attack."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may not be sufficient to distinguish between a DoS attack and other types of traffic."
+  ],
+  "recommended_response": "The network flow record rec-6d85cc is classified as a denial-of-service (DoS) attack. It is recommended to investigate further and take appropriate measures to mitigate the attack, such as rate limiting or blocking the source IP address if it is determined to be malicious.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

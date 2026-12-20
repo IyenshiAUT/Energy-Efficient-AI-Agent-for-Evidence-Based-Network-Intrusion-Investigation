@@ -1,4 +1,4 @@
-# Part 2: Tool-Using Agent
+# Investigation agent (Version 1, CSV)
 
 A locally run, open-weight LLM agent that investigates one network-flow alert by choosing and calling four tools, then returns a structured assessment that cites the evidence it obtained.
 
@@ -160,12 +160,3 @@ Issues found during development and how they were fixed:
 4. It decided `insufficient_evidence`, with medium confidence, and recommended human review.
 
 The flow was a Slowloris attack, so the detector was wrong and the agent was right to doubt it, although it did not consider Slowloris itself. This behaviour is not reliable: in another Slowloris case with the same wrong prediction (`rec-69819f`), the agent accepted `bruteforce`.
-
-## Checklist
-- [x] Investigation objective, tool descriptions, architecture, input/output schemas, structured final assessment
-- [x] Agent chooses tool order, arguments and follow-up calls
-- [x] A case where conflicting evidence leads to an additional call or an insufficient-evidence decision
-- [x] Limits on tool calls, tokens and duration; behaviour for tool failures, invalid inputs and exhausted budgets
-- [x] Four working tools with evidence IDs
-- [x] Open-weight local models with documented licences, versions, parameters, quantisation, prompts, settings and hardware
-- [x] Local knowledge collection with documented sources and retrieval method

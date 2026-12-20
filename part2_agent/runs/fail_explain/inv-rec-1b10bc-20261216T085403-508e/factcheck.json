@@ -1,0 +1,76 @@
+{
+  "run_dir": "inv-rec-1b10bc-20261216T085403-508e",
+  "claims_checked": 5,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.2,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 1
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed features of the network flow record are largely within the benign reference percentiles.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge about benign traffic characteristics supports the idea that the observed features are consistent with normal traffic patterns.",
+      "evidence_ids": [
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed features are consistent with normal traffic patterns.",
+      "evidence_ids": [
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model predicted 'benign' with a high score, but the SHAP contributions could not be retrieved due to tool failure.",
+      "evidence_ids": [],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "uncited",
+          "detail": "no evidence ID"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

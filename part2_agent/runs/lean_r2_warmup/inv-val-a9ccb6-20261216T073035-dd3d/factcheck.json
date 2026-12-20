@@ -1,0 +1,102 @@
+{
+  "run_dir": "inv-val-a9ccb6-20261216T073035-dd3d",
+  "claims_checked": 7,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1429,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 1,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (21) is commonly used for FTP, which aligns with brute force attacks targeting such services.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection was closed normally, which is a behavior often observed in brute force attacks where the attacker successfully gains access and terminates the connection.",
+      "evidence_ids": [
+        "OBS1.closed_normally",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted 'bruteforce' with a class score of 1.0, indicating a high confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation indicates that the 'closed_normally' feature and the destination port (21) contributed positively to the 'bruteforce' prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks often target common ports such as 21 (FTP), which is consistent with the observed behavior in this flow record.",
+      "evidence_ids": [
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The 'closed_normally' feature is often observed in brute force attacks where the attacker successfully gains access and terminates the connection.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation indicates that the 'closed_normally' feature and the destination port (21) contributed positively to the 'bruteforce' prediction, while other features had a neutral or opposing effect.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP3.closed_normally supports, claim says opposes"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

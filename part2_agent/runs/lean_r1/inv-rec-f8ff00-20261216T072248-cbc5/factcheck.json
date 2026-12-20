@@ -1,0 +1,109 @@
+{
+  "run_dir": "inv-rec-f8ff00-20261216T072248-cbc5",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted 'bruteforce' with a class score of 1.0, indicating a strong confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'closed_normally' contributed positively to the 'bruteforce' prediction, suggesting that the connection was closed normally, which is consistent with a successful login attempt.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (22) is a common target for brute force attacks, as it is the default port for SSH.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'pkts_per_sec' contributed positively to the 'bruteforce' prediction, indicating a moderate packet rate that is typical of legitimate SSH traffic.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The 'closed_normally' feature is also relevant to the behavior of brute force attacks, as successful login attempts often result in a normal closure of the connection.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Port 22 is a common target for brute force attacks, as it is the default port for SSH.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A connection that is closed normally may indicate a successful login attempt, which is consistent with a brute force attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'bruteforce' was supported by the 'closed_normally' feature and the destination port (22). However, the 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' features did not contribute to the prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

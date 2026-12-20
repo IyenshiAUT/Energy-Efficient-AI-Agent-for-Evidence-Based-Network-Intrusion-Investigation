@@ -1,0 +1,139 @@
+{
+  "run_dir": "inv-rec-6d85cc-20261216T083808-3321",
+  "claims_checked": 10,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP3.dst_port listed as opposing but supports",
+    "SHAP3.accepted listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses TCP (ip_proto = 6), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The duration is very short (0.0406 seconds), which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of packets sent by the client (src_pkts = 4) and the payload bytes sent by the client (src_bytes = 188) are high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.src_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of RST packets sent by the server (dst_rst = 2) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packets per second (pkts_per_sec = 197.1992) and the mean size of a client packet (src_bytes_per_pkt = 101) are also high for benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec",
+        "OBS1.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (dst_port = 8080) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Denial-of-service (DoS) attacks are characterized by flooding the target with traffic until it cannot respond or crashes.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The high number of RST packets from the server and the high packet rate could be indicative of a DoS attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The high destination port (8080) could be a target of a DoS attack, as it is a common port for web services.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.3"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "8080 is in the run's evidence but not in the cited items"
+        }
+      ],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP contributions indicate that several features support the 'dos' class prediction, including closed_normally, dst_rst, src_ip_bytes, and dst_bytes_per_pkt.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_rst",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.dst_port",
+        "SHAP3.accepted"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

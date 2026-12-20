@@ -1,0 +1,88 @@
+{
+  "case_id": "rec-736795",
+  "investigation_id": "inv-rec-736795-20261216T084837-72e2",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-736795 is classified as an attack of the probe class. The flow exhibits behavior consistent with a TCP SYN port scan, including a high packet rate, a refused connection, and a non-standard destination port. The SHAP explanation supports the probe class, with several features contributing positively to the prediction. The retrieved knowledge further confirms that such behavior is consistent with a probe attack.",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high packet rate (2000 packets per second), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The connection was refused (refused = 1), which is less common in benign traffic (only 3.8% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.refused"
+      ]
+    },
+    {
+      "finding": "The destination port (58339) is higher than 95% of benign flows, suggesting it may be targeting a non-standard port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as probe with a high score of 0.9097.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation supports the probe class, with several features contributing positively to the prediction.",
+      "evidence_ids": [
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that a TCP SYN port scan can result in a RST response from a closed port, which aligns with the observed behavior of the flow.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow uses TCP (ip_proto = 6), which is typical of benign traffic. The duration is extremely short (0.0001 seconds), which is lower than 95% of benign flows. The flow has a very high packet rate (2000 packets per second), which is higher than 95% of benign flows. The destination port (58339) is higher than 95% of benign flows, suggesting it may be targeting a non-standard port. The server sent an RST packet (dst_rst = 1), which is higher than 95% of benign flows, indicating a potential refusal of the connection. The flow has no reply (no_reply = 0), which is typical of benign traffic. The R",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.closed_normally",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port"
+    ],
+    "summary": "The SHAP explanation supports the probe class, with several features contributing positively to the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The flow exhibits behavior consistent with a TCP SYN port scan, including a high packet rate, a refused connection, and a non-standard destination port.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign traffic with a very short duration and a high packet rate, but the refusal of the connection and the non-standard destination port suggest a probe attack."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may be a potential weakness in the prediction if the flow is targeting a non-standard port."
+  ],
+  "recommended_response": "The flow is classified as a probe attack, and further investigation is recommended to confirm the nature of the traffic and to take appropriate security measures to mitigate potential threats from such attacks.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

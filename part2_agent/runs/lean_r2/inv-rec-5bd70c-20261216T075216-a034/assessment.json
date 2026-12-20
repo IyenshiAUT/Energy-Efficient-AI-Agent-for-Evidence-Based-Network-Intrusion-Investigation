@@ -1,0 +1,87 @@
+{
+  "case_id": "rec-5bd70c",
+  "investigation_id": "inv-rec-5bd70c-20261216T075216-a034",
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-5bd70c was flagged as a potential brute force attack based on the trained intrusion detector and supporting evidence from the traffic inspection and SHAP explanation. The traffic inspection showed that the flow targeted port 22, which is commonly used for SSH and is a known target for brute force attacks. The SHAP explanation highlighted that the feature 'closed_normally' and 'dst_port' contributed to the prediction of 'bruteforce'. The retrieved knowledge supports that brute force attacks often target SSH on port 22.",
+  "key_findings": [
+    {
+      "finding": "The destination port (22) is commonly used for SSH and is a known target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "finding": "The flow was closed normally, which is a feature that supports the prediction of 'bruteforce' according to the SHAP explanation.",
+      "evidence_ids": [
+        "OBS5.closed_normally",
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class 'bruteforce' with a score of 1.0, indicating a high confidence in this prediction.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation showed that the feature 'closed_normally' and 'dst_port' contributed to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record rec-5bd70c had a duration of 25.36 seconds, which is high for benign traffic. The client sent 31 packets and the server sent 35 packets, both of which are higher than 95% of benign flows. The flow was closed normally, which is a feature that supports the prediction of 'bruteforce'. The destination port was 22, which is commonly used for SSH and is a known target for brute force attacks.",
+  "model_evidence": {
+    "explained_class": "bruteforce",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.closed_normally",
+      "SHAP3.dst_port",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_ip_bytes"
+    ],
+    "summary": "The SHAP explanation showed that the feature 'closed_normally' and 'dst_port' contributed to the prediction of 'bruteforce'. The feature 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' were neutral or opposing to the prediction."
+  },
+  "conflicting_evidence": [
+    "The flow was closed normally, which is a feature that supports the prediction of 'bruteforce' according to the SHAP explanation. However, this is also a feature that is typical of benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Brute force attacks often target SSH on port 22.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    },
+    {
+      "claim": "The flow was closed normally, which is a feature that supports the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate SSH connection that was closed normally. However, the high number of packets sent by the client and server, and the destination port being 22, which is commonly used for SSH and is a known target for brute force attacks, support the prediction of 'bruteforce'."
+  ],
+  "limitations": [
+    "The trained intrusion detector may have weaknesses in predicting certain types of attacks, such as slow HTTP attacks or UDP floods. However, the prediction of 'bruteforce' is supported by the traffic inspection and SHAP explanation."
+  ],
+  "recommended_response": "The network flow record rec-5bd70c should be investigated further to confirm whether it is a brute force attack. This could involve checking the logs for any failed login attempts or other signs of brute force activity. If the flow is confirmed to be a brute force attack, appropriate measures should be taken to mitigate the attack and prevent further attempts.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

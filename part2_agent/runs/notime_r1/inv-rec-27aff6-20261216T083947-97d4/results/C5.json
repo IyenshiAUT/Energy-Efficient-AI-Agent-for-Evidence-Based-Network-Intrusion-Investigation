@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-27aff6",
+  "target_class": "dos",
+  "evidence": [
+    {
+      "evidence_id": "SHAP5",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.0486,
+      "sum_check": 0.0486,
+      "other_features_total": 0.0058,
+      "dst_port_share_of_support": 0.088,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP5.src_pkts",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "feature": "src_pkts",
+      "value": 1,
+      "contribution": -0.1353,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.src_ip_bytes",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "feature": "src_ip_bytes",
+      "value": 44,
+      "contribution": -0.1153,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.closed_normally",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.0339,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP5.dst_bytes_per_pkt",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "feature": "dst_bytes_per_pkt",
+      "value": 40,
+      "contribution": 0.0328,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP5.dst_rst",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "feature": "dst_rst",
+      "value": 1,
+      "contribution": -0.0157,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP5.duration",
+      "record_id": "rec-27aff6",
+      "target_class": "dos",
+      "feature": "duration",
+      "value": 0.0001,
+      "contribution": -0.0076,
+      "direction": "opposes"
+    }
+  ]
+}

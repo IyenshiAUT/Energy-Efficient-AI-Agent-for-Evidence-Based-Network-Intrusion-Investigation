@@ -1,0 +1,109 @@
+{
+  "run_dir": "inv-rec-27aff6-20261216T072113-4368",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (30736) is higher than 95% of benign flows, indicating an unusual port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of attempts in the last 1 second (2743) is higher than 95% of benign flows, suggesting a high volume of traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of different destination ports in the last 1 second (2507) is higher than 95% of benign flows, indicating a port scan.",
+      "evidence_ids": [
+        "OBS1.ports_1s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packet rate (2000 packets per second) is higher than 95% of benign flows, suggesting a high volume of traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'probe' with a score of 1.0, indicating a high confidence in this classification.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'probe' class indicates that features such as 'ports_60s', 'closed_normally', 'src_pkts', and 'pkts_per_sec' supported the prediction, while 'dst_port' and 'burst' opposed it.",
+      "evidence_ids": [
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.src_pkts",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The behavior observed is consistent with a probe attack, specifically a port scan.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for the 'probe' class indicates that features such as 'ports_60s', 'closed_normally', 'src_pkts', and 'pkts_per_sec' supported the prediction, while 'dst_port' and 'burst' opposed it.",
+      "evidence_ids": [
+        "ports_60s",
+        "closed_normally",
+        "src_pkts",
+        "pkts_per_sec",
+        "dst_port",
+        "burst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "case_id": "rec-3a571b",
+  "investigation_id": "inv-rec-3a571b-20261216T084040-e864",
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "medium",
+  "summary": "The network flow record was predicted as 'benign' by the detector, but the observed features (high dst_port, high pkts_per_sec, high src_bytes_per_pkt, and high closed_normally) are not typical of benign traffic. The detector's prediction is over-reliant on the dst_port feature, which is a known weakness. The evidence is insufficient to determine whether the record is benign or an attack.",
+  "key_findings": [
+    {
+      "finding": "The detector predicted the class as 'benign' with a class score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The observed dst_port value (9904) is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The observed pkts_per_sec value (107.9157) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The observed src_bytes_per_pkt value (76.5) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The observed closed_normally value (1) is rare in benign traffic (only 3.4% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.closed_normally"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that 65% of the support for 'benign' comes from the dst_port feature alone, which is a known weakness of the detector.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features (high dst_port, high pkts_per_sec, high src_bytes_per_pkt, and high closed_normally) are not typical of benign traffic.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.dst_port",
+      "SHAP3.src_pkts",
+      "SHAP3.pkts_per_sec",
+      "SHAP3.src_ip_bytes"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.closed_normally"
+    ],
+    "summary": "The model's prediction of 'benign' is supported by features such as dst_port, src_pkts, pkts_per_sec, and src_ip_bytes, but opposed by dst_bytes_per_pkt and closed_normally."
+  },
+  "conflicting_evidence": [
+    "The observed features (high dst_port, high pkts_per_sec, high src_bytes_per_pkt, and high closed_normally) are not typical of benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "High dst_port values are not typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "claim": "High pkts_per_sec values are not typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "claim": "High src_bytes_per_pkt values are not typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_bytes_per_pkt"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The detector's prediction may be over-reliant on the dst_port feature, which is a known weakness."
+  ],
+  "limitations": [
+    "The detector may over-rely on the dst_port feature, which could lead to inaccurate predictions."
+  ],
+  "recommended_response": "Further investigation is recommended to validate the findings and interpret the evidence in the context of the network environment. A human review is advised to ensure the accuracy of the classification and to rule out potential attacks or anomalies that may have been missed by the detector due to its known weaknesses.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

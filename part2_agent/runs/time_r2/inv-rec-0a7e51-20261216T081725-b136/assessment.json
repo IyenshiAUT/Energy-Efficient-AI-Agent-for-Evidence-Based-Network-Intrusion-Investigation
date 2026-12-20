@@ -1,0 +1,100 @@
+{
+  "case_id": "rec-0a7e51",
+  "investigation_id": "inv-rec-0a7e51-20261216T081725-b136",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "medium",
+  "summary": "The network flow record shows characteristics that could be consistent with a denial-of-service (DoS) attack, such as a high number of packets, a high packet rate, and a high number of RST packets. However, the intrusion detector predicted the class as 'benign' with a higher score. The SHAP explanation indicates that the high packet rate and the number of RST packets are contributing factors to the 'dos' class prediction, but the high packet rate also opposes the 'dos' class prediction. Given the conflicting evidence, the evidence is insufficient to definitively classify the flow as an attack.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high number of packets sent by both the client and the server (src_pkts and dst_pkts) which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The packet rate (pkts_per_sec) is 956.338, which is higher than 75% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The number of RST packets sent by the server (dst_rst) is 16,033, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'benign' with a score of 0.7925, and 'dos' as the runner-up class with a score of 0.2075.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class indicates that the high packet rate (pkts_per_sec) contributed positively, while the number of RST packets (dst_rst) opposed the 'benign' class prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.dst_rst"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'dos' class indicates that the number of RST packets (dst_rst) and the number of packets sent by the client (src_pkts) contributed positively, while the high packet rate (pkts_per_sec) opposed the 'dos' class prediction.",
+      "evidence_ids": [
+        "SHAP4.dst_rst",
+        "SHAP4.src_pkts",
+        "SHAP4.pkts_per_sec"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of packets, a high packet rate, and a high number of RST packets, which are typically associated with denial-of-service (DoS) attacks.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP4.dst_rst",
+      "SHAP4.src_pkts",
+      "SHAP4.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP4.pkts_per_sec",
+      "SHAP4.ip_proto"
+    ],
+    "summary": "The model's prediction for the 'dos' class is supported by the number of RST packets sent by the server, the number of packets sent by the client, and the fact that the connection was not closed normally. However, the high packet rate and the IP protocol (TCP) oppose the 'dos' class prediction."
+  },
+  "conflicting_evidence": [
+    "The intrusion detector predicted the class as 'benign' with a higher score than 'dos'.",
+    "The SHAP explanation for the 'benign' class indicates that the high packet rate (pkts_per_sec) contributed positively, while the number of RST packets (dst_rst) opposed the 'benign' class prediction."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "High packet rates and RST packets can be associated with denial-of-service (DoS) attacks.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    },
+    {
+      "claim": "High packet rates can be part of normal traffic or other types of attacks, and further analysis is needed to confirm the nature of the traffic.",
+      "evidence_ids": [
+        "KB5.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of packets and RST packets could be due to a legitimate client retrying a refused connection multiple times, which was sometimes predicted as a DoS attack.",
+    "The high packet rate could be part of normal traffic or other types of attacks, and further analysis is needed to confirm the nature of the traffic."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is not the certainty of the decision. The observed behavior must be checked against the prediction.",
+    "The detector uses dst_port, which may not be a reliable indicator of the attack class in this case."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the nature of the traffic. A human review is recommended for a more accurate determination of whether the flow is benign or an attack.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

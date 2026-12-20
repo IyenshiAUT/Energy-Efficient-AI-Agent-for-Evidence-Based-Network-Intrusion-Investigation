@@ -1,0 +1,65 @@
+{
+  "case_id": "rec-1b10bc",
+  "investigation_id": "inv-rec-1b10bc-20261216T085403-508e",
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-1b10bc was flagged for investigation. The observed features are largely within the benign reference percentiles, and the trained intrusion detector predicted the class as 'benign' with a high score. However, the explain_prediction tool is unavailable, which would have provided SHAP contributions to understand the features that influenced the prediction. Without this, we cannot fully explain the confidence in the 'benign' prediction or the low score for the 'probe' class.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are largely within the benign reference percentiles.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about benign traffic characteristics supports the idea that the observed features are consistent with normal traffic patterns.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features of the network flow record are largely within the benign reference percentiles. For example, the IP protocol (UDP), duration, packet counts, and bytes sent are typical of benign traffic. However, the src_bytes feature is slightly high for benign traffic (between the 75th and 95th percentile), and the pkts_per_sec is low for benign traffic (between the 5th and 25th percentile). These deviations are not significant enough to indicate an attack.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The model predicted 'benign' with a high score, but the SHAP contributions could not be retrieved due to tool failure."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed features are consistent with normal traffic patterns.",
+      "evidence_ids": [
+        "KB5.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The explain_prediction tool is unavailable, which would have provided SHAP contributions to understand the features that influenced the prediction."
+  ],
+  "limitations": [
+    "The explain_prediction tool is unavailable, which would have provided SHAP contributions to understand the features that influenced the prediction."
+  ],
+  "recommended_response": "The investigation is incomplete due to the unavailability of the explain_prediction tool. Further investigation is recommended to fully understand the features that influenced the prediction and to confirm whether the network flow record is benign or an attack.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

@@ -1,0 +1,77 @@
+{
+  "run_dir": "inv-rec-f8ff00-20261216T090234-6085",
+  "claims_checked": 5,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses TCP (port 22), which is commonly associated with SSH and can be a target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection was accepted and closed normally, which is typical of legitimate SSH sessions but can also be part of a brute force attack.",
+      "evidence_ids": [
+        "OBS1.accepted",
+        "OBS1.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'bruteforce' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP analysis showed that the feature 'closed_normally' had the highest contribution to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'bruteforce' was primarily supported by the 'closed_normally' feature, followed by 'dst_port' and 'pkts_per_sec'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "case_id": "rec-7e3c70",
+  "investigation_id": "inv-rec-7e3c70-20261216T081130-8eb3",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "medium",
+  "summary": "The network flow record has characteristics that are inconsistent with benign traffic, such as a high number of attempts and different ports in the 1s, 10s, and 60s time windows, and a destination port that is much higher than the 95th percentile of benign traffic. However, the trained intrusion detector predicted the class as 'benign' with a score of 1.0, and the SHAP values indicate that some features support the 'benign' class. The retrieved knowledge suggests that UDP flood attacks involve sending a high volume of network traffic to a target, which is consistent with the observed behavior.",
+  "key_findings": [
+    {
+      "finding": "The flow uses UDP (ip_proto = 17), has a duration of 0 seconds, and no packets or bytes were sent by the server (dst_pkts = 0, dst_ip_bytes = 0). The client sent one packet (src_pkts = 1) with 28 bytes (src_ip_bytes = 28).",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.dst_pkts",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The flow has a very high number of attempts and different ports in the 1s, 10s, and 60s time windows, indicating a potential flood or scan.",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.ports_1s",
+        "OBS1.attempts_10s",
+        "OBS1.ports_10s"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port = 17538) is much higher than the 95th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP values indicate that the feature 'refused_share_60s' (value = 0.0001) and 'ports_60s' (value = 21026) strongly support the 'benign' class. However, 'attempts_60s' (value = 153809) opposes the 'benign' class. The feature 'dst_port' (value = 17538) also supports the 'benign' class.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.attempts_60s",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge indicates that UDP flood attacks involve sending a high volume of network traffic to a target, often using stateless protocols like UDP.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of attempts and different ports in the 1s, 10s, and 60s time windows, indicating a potential flood or scan. The destination port (dst_port = 17538) is much higher than the 95th percentile of benign traffic. The flow has a duration of 0 seconds, and no packets or bytes were sent by the server (dst_pkts = 0, dst_ip_bytes = 0). The client sent one packet (src_pkts = 1) with 28 bytes (src_ip_bytes = 28).",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.dst_port",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The SHAP values indicate that the feature 'refused_share_60s' (value = 0.0001) and 'ports_60s' (value = 21026) strongly support the 'benign' class. However, 'attempts_60s' (value = 153809) opposes the 'benign' class. The feature 'dst_port' (value = 17538) also supports the 'benign' class."
+  },
+  "conflicting_evidence": [
+    "The flow has a very high number of attempts and different ports in the 1s, 10s, and 60s time windows, indicating a potential flood or scan. The destination port (dst_port = 17538) is much higher than the 95th percentile of benign traffic. The retrieved knowledge indicates that UDP flood attacks are ",
+    "",
+    "The trained intrusion detector predicted the class as 'benign' with a score of 1.0."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "UDP flood attacks involve sending a high volume of network traffic to a target, often using stateless protocols like UDP.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a UDP flood attack, as indicated by the high number of attempts and different ports in the 1s, 10s, and 60s time windows, and the destination port (dst_port = 17538) being much higher than the 95th percentile of benign traffic.",
+    "The trained intrusion detector predicted the class as 'benign' with a score of 1.0, and the SHAP values indicate that some features support the 'benign' class."
+  ],
+  "limitations": [
+    "The trained intrusion detector may not be able to distinguish between UDP flood attacks and benign traffic accurately.",
+    "The SHAP values may not be able to capture the full complexity of the network flow record."
+  ],
+  "recommended_response": "Further investigation is recommended to determine whether the flow is a UDP flood attack or benign traffic. This could involve analyzing the network traffic in more detail, such as looking at the packets and bytes sent by the client and server, and checking for any other flows that may be related to this flow.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

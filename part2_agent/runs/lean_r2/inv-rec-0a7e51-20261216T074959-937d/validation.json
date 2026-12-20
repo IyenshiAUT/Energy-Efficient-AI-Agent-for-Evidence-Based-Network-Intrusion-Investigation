@@ -1,0 +1,31 @@
+{
+  "run_dir": "inv-rec-0a7e51-20261216T074959-937d",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 6,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 29,
+  "unresolved_evidence_ids": [
+    "SHAP3.dst_port_share_of_support",
+    "SHAP3.payload_share",
+    "SHAP3.src_byte_share"
+  ],
+  "cited_passages": [
+    "rfc4732#p013",
+    "rfc4987#p012",
+    "rfc4987#p041",
+    "zeek-conn#p004"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 0.8966,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": false
+}

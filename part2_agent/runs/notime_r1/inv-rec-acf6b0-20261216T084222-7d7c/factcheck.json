@@ -1,0 +1,95 @@
+{
+  "run_dir": "inv-rec-acf6b0-20261216T084222-7d7c",
+  "claims_checked": 6,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1667,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 1,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses UDP (ip_proto = 17), has a high duration (36.613 seconds), and the client sent 14 packets with 392 bytes, while the server sent no packets or bytes.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.src_ip_bytes"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "comparison",
+          "detail": "OBS1.ip_proto is typical of benign traffic, claim calls it unusual/high/low"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'probe' with a score of 0.7607, with 'benign' as the runner-up class with a score of 0.2393.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP analysis showed that features such as pkts_per_sec (0.3824), src_bytes_per_pkt (28), and dst_bytes_per_pkt (0) supported the 'probe' class prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.src_bytes_per_pkt",
+        "SHAP3.dst_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge supports the interpretation that UDP traffic with no reply from the server is consistent with a UDP port scan, which is a form of probing behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "UDP traffic with no reply from the server is consistent with a UDP port scan, which is a form of probing behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP analysis indicates that features such as pkts_per_sec, src_bytes_per_pkt, and dst_bytes_per_pkt supported the 'probe' class prediction, while src_ip_bytes and src_byte_share opposed it.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.src_bytes_per_pkt",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.src_byte_share"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

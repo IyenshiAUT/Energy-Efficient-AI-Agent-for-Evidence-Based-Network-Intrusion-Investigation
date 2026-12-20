@@ -1,0 +1,107 @@
+{
+  "run_dir": "inv-rec-140f08-20261216T080957-a456",
+  "claims_checked": 6,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1667,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 1,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP3.closed_normally listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses UDP (ip_proto = 17), has a very short duration (0.0179 seconds), and involves minimal packet and byte exchanges (src_pkts = 1, dst_pkts = 1, src_bytes = 40, dst_bytes = 32).",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "40, is in the run's evidence but not in the cited items"
+        },
+        {
+          "rule": "citation",
+          "detail": "32 is in the run's evidence but not in the cited items"
+        },
+        {
+          "rule": "comparison",
+          "detail": "OBS1.ip_proto is typical of benign traffic, claim calls it unusual/high/low"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicts the flow as 'benign' with a high score (0.9999), and the runner-up class is 'probe' with a very low score (0.0001).",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP analysis shows that the high packet rate (pkts_per_sec) slightly supports the benign class, but other features such as refused_share_60s, dst_port, ports_60s, attempts_60s, and closed_normally also contribute positively to the benign prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge confirms that UDP flood attacks involve high volumes of traffic, but this flow does not exhibit such characteristics. The flow is consistent with benign UDP traffic, which can involve low-volume, short-lived interactions.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "UDP flood attacks involve high volumes of traffic, but this flow does not exhibit such characteristics.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP analysis shows that the high packet rate (pkts_per_sec) slightly supports the benign class, but other features such as refused_share_60s, dst_port, ports_60s, attempts_60s, and closed_normally also contribute positively to the benign prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

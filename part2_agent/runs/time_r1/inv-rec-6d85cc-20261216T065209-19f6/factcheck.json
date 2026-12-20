@@ -1,0 +1,91 @@
+{
+  "run_dir": "inv-rec-6d85cc-20261216T065209-19f6",
+  "claims_checked": 6,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "High number of attempts in the last 60 seconds",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "High packet rate",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "High number of RST packets from the server",
+      "evidence_ids": [
+        "OBS1.dst_rst",
+        "SHAP3.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "High number of attempts to the same port",
+      "evidence_ids": [
+        "OBS1.same_port_share_60s",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed features are consistent with a TCP SYN flood attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'dos' is supported by features such as a high number of attempts in the last 60 seconds, a high number of attempts to the same port, and a high number of RST packets from the server. However, the high packet rate and the use of TCP (ip_proto=6) oppose the prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.dst_rst",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

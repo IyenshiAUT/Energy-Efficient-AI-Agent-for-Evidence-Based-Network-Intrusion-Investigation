@@ -1,0 +1,83 @@
+{
+  "case_id": "rec-8c695b",
+  "investigation_id": "inv-rec-8c695b-20261216T064853-d22b",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-8c695b is benign. All observed features are typical of benign traffic, and the intrusion detector strongly predicts 'benign' with a high score. The SHAP explanation supports this prediction, and no evidence of attack behavior was found.",
+  "key_findings": [
+    {
+      "finding": "All observed features are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation supports the 'benign' prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "No evidence of probe behavior was found.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has typical values for all features compared to benign traffic, with no significant anomalies. The destination port (3478) is within the 25th to 75th percentile of benign traffic, and the number of packets and bytes exchanged is consistent with normal behavior. The flow does not show signs of a denial-of-service (DoS), probe, or brute-force attack.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP4.ports_60s",
+      "SHAP4.refused_share_60s"
+    ],
+    "summary": "The SHAP explanation shows that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', and 'ports_60s' contributed positively to the prediction of 'benign'."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The flow does not show signs of a probe attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The low score for the 'probe' class indicates that the flow is not consistent with probe behavior."
+  ],
+  "limitations": [
+    "The intrusion detector may have weaknesses in certain scenarios, but the observed behavior is consistent with benign traffic."
+  ],
+  "recommended_response": "No action is required as the flow is benign and does not indicate any malicious activity. Continue monitoring for any unusual patterns in the network traffic.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

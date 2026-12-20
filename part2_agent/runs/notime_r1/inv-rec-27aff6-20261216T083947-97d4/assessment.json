@@ -1,0 +1,83 @@
+{
+  "case_id": "rec-27aff6",
+  "investigation_id": "inv-rec-27aff6-20261216T083947-97d4",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-27aff6 is classified as an attack of the probe class. The high packets per second (2000, OBS1.pkts_per_sec), the high destination port (30736, OBS1.dst_port), and the RST packet from the server (dst_rst = 1, OBS1.dst_rst) are consistent with probe behavior. The trained intrusion detector predicted the class as 'probe' with a high score (0.9097, DET2), and the SHAP explanation supports this prediction with features such as src_ip_bytes (SHAP3.src_ip_bytes), dst_bytes_per_pkt (SHAP3.dst_bytes_per_pkt), and pkts_per_sec (SHAP3.pkts_per_sec).",
+  "key_findings": [
+    {
+      "finding": "The packets per second is higher than 95% of benign flows (OBS1.pkts_per_sec).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port is higher than 95% of benign flows (OBS1.dst_port).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a high score (0.9097, DET2).",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation supports the prediction of 'probe' with features such as src_ip_bytes (SHAP3.src_ip_bytes), dst_bytes_per_pkt (SHAP3.dst_bytes_per_pkt), and pkts_per_sec (SHAP3.pkts_per_sec).",
+      "evidence_ids": [
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about probe class attacks indicates that probe attacks typically involve sending packets to determine if a port is open or closed (KB4.1).",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow uses TCP (OBS1.ip_proto), has a very short duration (OBS1.duration), and the server sent an RST packet (OBS1.dst_rst). The connection was refused (OBS1.refused), and the number of packets and bytes sent by both the client and server is low (OBS1.src_pkts, OBS1.dst_pkts, OBS1.src_ip_bytes, OBS1.dst_ip_bytes).",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.closed_normally",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port"
+    ],
+    "summary": "The SHAP explanation indicates that features such as src_ip_bytes, dst_bytes_per_pkt, closed_normally, and pkts_per_sec support the prediction of 'probe', while the dst_port opposes it."
+  },
+  "conflicting_evidence": [
+    "The number of packets and bytes sent by both the client and server is low (OBS1.src_pkts, OBS1.dst_pkts, OBS1.src_ip_bytes, OBS1.dst_ip_bytes), which is typical of benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The flow is consistent with probe behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign connection that was refused (OBS1.refused), but the high packets per second and high destination port are more consistent with probe behavior."
+  ],
+  "limitations": [
+    "The detector uses dst_port, which may not be reliable for this record as the destination port is very high (OBS1.dst_port)."
+  ],
+  "recommended_response": "Monitor the network for further probe activity and consider implementing additional defenses against port scanning and reconnaissance attacks, such as rate limiting and firewall rules to block suspicious traffic patterns.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

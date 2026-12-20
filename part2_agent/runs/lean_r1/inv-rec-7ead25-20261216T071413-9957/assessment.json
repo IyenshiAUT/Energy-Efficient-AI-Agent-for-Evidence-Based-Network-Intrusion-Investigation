@@ -1,0 +1,87 @@
+{
+  "case_id": "rec-7ead25",
+  "investigation_id": "inv-rec-7ead25-20261216T071413-9957",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-7ead25 was flagged for investigation, but after analyzing the observed features, the detector's prediction, and the SHAP contributions, it is determined to be benign. The traffic does not exhibit characteristics of a denial-of-service (DoS), probe, or brute-force attack.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow record are mostly typical of benign traffic, with a few notable exceptions.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The detector predicted the flow as 'benign' with a class score of 1.0, and the runner-up class was 'bruteforce' with a score of 0.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class highlights that features such as 'refused_share_60s', 'ports_60s', and 'dst_port' support the prediction, while 'attempts_60s' opposes it.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.attempts_60s",
+        "SHAP3.dst_port"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'bruteforce' class shows that the prediction is not supported by the observed features, as features like 'dst_port', 'closed_normally', and 'pkts_per_sec' oppose it.",
+      "evidence_ids": [
+        "SHAP5.dst_port",
+        "SHAP5.closed_normally",
+        "SHAP5.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that benign traffic can be identified by establishing a monitoring framework and setting a baseline of normal traffic.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a duration of 0 seconds, which is lower than 95% of benign flows. The server sent no packets or bytes, and the client sent only one packet with no payload. The destination port is 11336, which is higher than 95% of benign flows. The flow has a high number of attempts in the last 1 second, 10 seconds, and 60 seconds, which is higher than 95% of benign flows.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.dst_port",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class indicates that the prediction is supported by features such as 'refused_share_60s', 'ports_60s', and 'dst_port', while 'attempts_60s' opposes it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Benign traffic can be identified by establishing a monitoring framework and setting a baseline of normal traffic.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts in the last 1 second, 10 seconds, and 60 seconds could be due to a legitimate client retrying a connection, but the lack of payload and the absence of a response from the server suggest that this is not a typical legitimate connection."
+  ],
+  "limitations": [
+    "The detector may have limitations in distinguishing between benign and malicious traffic in certain scenarios, such as when the traffic is not typical of known attack patterns."
+  ],
+  "recommended_response": "No action is required as the traffic is determined to be benign. However, it is recommended to monitor the traffic closely and ensure that the monitoring framework is in place to detect any abnormal activity in the future.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

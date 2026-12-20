@@ -1,0 +1,84 @@
+{
+  "case_id": "rec-acf6b0",
+  "investigation_id": "inv-rec-acf6b0-20261216T065704-1fd5",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-acf6b0 is indicative of a DoS attack. The intrusion detector predicted 'dos' with a score of 1.0, and the SHAP explanation highlights features such as attempts_60s, ports_60s, and no_reply as strong contributors to this prediction. The observed traffic shows a high number of attempts to the same server within a short time frame, and the server did not respond to the client's packets, which is typical of a DoS attack.",
+  "key_findings": [
+    {
+      "finding": "The number of attempts to the same server in the last 60 seconds is significantly higher than the 95th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The server did not respond to the client's packets, which is typical of a DoS attack.",
+      "evidence_ids": [
+        "OBS1.no_reply"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation supports the prediction of 'dos', with features such as attempts_60s, ports_60s, and no_reply contributing positively to the score for the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.no_reply"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about TCP SYN flood attacks aligns with the observed behavior, where the attacker sends a flood of SYN packets to the victim, requesting connection setup but not completing the connection setup, leading to resource exhaustion on the victim's side.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high number of attempts to the same server within a short time frame, and the server did not respond to the client's packets.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.no_reply"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as attempts_60s, ports_60s, and no_reply, while pkts_per_sec opposes the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a TCP SYN flood attack, where the attacker sends a flood of SYN packets to the victim, requesting connection setup but not completing the connection setup, leading to resource exhaustion on the victim's side.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic spike, but the high number of attempts and lack of server response make this unlikely."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on the observed features, and while the SHAP explanation supports the prediction, it does not provide a definitive proof of the attack."
+  ],
+  "recommended_response": "The network flow record rec-acf6b0 is indicative of a DoS attack, and appropriate mitigation measures should be taken to prevent further attacks and protect the network resources from being exhausted. The traffic should be blocked, and the source IP address should be logged for further investigation and potential blacklisting if the attack persists.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

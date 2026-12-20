@@ -1,0 +1,88 @@
+{
+  "case_id": "rec-305c27",
+  "investigation_id": "inv-rec-305c27-20261216T083557-6beb",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-305c27 is determined to be benign based on the observed features, the intrusion detector's prediction, and the SHAP explanation of the prediction. The observed features align with typical benign traffic behavior, and the intrusion detector's prediction supports this conclusion.",
+  "key_findings": [
+    {
+      "finding": "The IP protocol number (ip_proto) is 1, which is ICMP, and this is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ]
+    },
+    {
+      "finding": "The duration of the flow is typical of benign traffic (between the 25th and 75th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The number of packets sent by both the client and the server (src_pkts and dst_pkts) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ]
+    },
+    {
+      "finding": "The number of bytes sent by both the client and the server (src_ip_bytes and dst_ip_bytes) is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port) is 0, which is low for benign traffic (between the 5th and 25th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a class score of 1.0, and the runner-up class was 'bruteforce' with a class score of 0.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features align with typical benign traffic behavior, as described in the Zeek documentation.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.src_byte_share",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.payload_share",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port"
+    ],
+    "summary": "The SHAP contributions indicate that features such as src_byte_share, dst_bytes_per_pkt, payload_share, and closed_normally support the prediction of 'benign.' The feature dst_port opposes the prediction of 'benign' due to its low value."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "Benign traffic typically involves normal establishment and termination of connections, as indicated by the Zeek conn_state SF.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The low value of the destination port (dst_port) could be due to the use of ICMP, which is a legitimate protocol for network diagnostics and does not necessarily indicate an attack."
+  ],
+  "limitations": [
+    "The intrusion detector uses dst_port as a feature, and in its training data, SYN and TCP-ACK floods target port 123 and brute force targets ports 21 and 22. If the prediction rests mainly on dst_port, check the behaviour features (accepted, refused, closed_normally, packets and bytes in each\u65b9\u5411, and,",
+    "A single flow has no context about other flows. A lone SYN without reply looks the same whether it belongs to a port scan or to a SYN flood; a long one-way UDP flow could be a flood or a scan."
+  ],
+  "recommended_response": "No action is required as the network flow record is determined to be benign based on the observed features, the intrusion detector's prediction, and the SHAP explanation of the prediction. The observed features align with typical benign traffic behavior, and the intrusion detector's prediction supports this conclusion. However, further investigation may be needed if similar flows are observed in a",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

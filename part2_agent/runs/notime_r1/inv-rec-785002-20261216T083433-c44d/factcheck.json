@@ -1,0 +1,90 @@
+{
+  "run_dir": "inv-rec-785002-20261216T083433-c44d",
+  "claims_checked": 6,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a high number of packets and bytes sent by both the client and the server, with a high packet rate (929.63 packets per second).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server sent a large number of RST packets (12606), which is above the 95th percentile for benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'dos' with a high score of 0.9991.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP analysis showed that features such as dst_rst, src_ip_bytes, closed_normally, and pkts_per_sec strongly support the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.dst_rst",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "High packet rates and RST packets are common in DoS attacks, such as TCP SYN floods and ACK floods.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP analysis showed that features such as dst_rst, src_ip_bytes, closed_normally, and pkts_per_sec strongly support the 'dos' class.",
+      "evidence_ids": [
+        "SHAP3.dst_rst",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

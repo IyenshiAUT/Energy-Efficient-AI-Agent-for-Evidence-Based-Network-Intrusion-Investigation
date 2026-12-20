@@ -1,4 +1,4 @@
-# Part 4: Evaluation
+# Evaluation: quality and energy (Version 1, CSV)
 
 The agent was tested on 37 held-out cases for decision quality, justification quality and energy use. Labels are read only by the scoring scripts, after the runs.
 
@@ -169,11 +169,3 @@ python part4_evaluation/measure_training.py
 ```
 
 Each label can be used once. Raw files: per-case energy, tokens, calls and memory in [results/energy/](results/energy/), per-case decisions in `results/<label>_cases.csv`, paired statistics in [results/comparison_paired.json](results/comparison_paired.json). Full traces stay in `part2_agent/runs/` (not in git).
-
-## Checklist
-- [x] At least 20 held-out cases covering every class, including difficult and misclassified ones
-- [x] Agent decision accuracy, macro F1, false-positive rate, abstention rate
-- [x] Tool-completion rate, evidence-resolution rate, unsupported-claim rate
-- [ ] Manual audits of representative cases (drafted; reviewer confirmation pending)
-- [x] Diagnostic experiment: a tool fails (reported separately)
-- [x] Efficiency comparison, baseline vs improved configuration: latency, tokens, tool calls, peak memory, energy

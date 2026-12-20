@@ -1,0 +1,36 @@
+{
+  "query": "closed_normally feature in intrusion detection",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "rfc4732#p055",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "2.9.  DoS Attacks on IDS Systems",
+      "bm25_score": 12.26,
+      "text": "2.9. DoS Attacks on IDS Systems Intrusion detection systems (IDSs) suffer from similar problems to firewalls. It may be possible for an attacker to cause the IDS to exhaust its available processing power, to run out of memory, or to instantiate state with pathological structure. Unlike a firewall, an IDS will normally fail open, which will not deny service to the systems protected by the IDS. However, it may mean that subsequent attacks that the IDS would have detected will be missed."
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "nmap-os#p005",
+      "source_title": "Nmap Reference Guide: OS Detection",
+      "publisher": "Nmap Project (G. Lyon)",
+      "url": "https://nmap.org/book/man-os-detection.html",
+      "section": "",
+      "bm25_score": 8.57,
+      "text": "OS detection is far more effective if at least one open and one closed TCP port are found. Set this option and Nmap will not even try OS detection against hosts that do not meet this criteria. This can save substantial time, particularly on -Pn scans against many hosts. It only matters when OS detection is requested with -O or -A . OS detection is far more effective if at least one open and one closed TCP port are found. Set this option and Nmap will not even try OS detection against hosts that do not meet this criteria. This can save substantial time, particularly on -Pn scans against many hosts. It only matters when OS detection is requested with -O or -A . --osscan-guess ; --fuzzy (Guess OS detection results)"
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "cisa-dos#p007",
+      "source_title": "Understanding Denial-of-Service Attacks",
+      "publisher": "CISA (US Cybersecurity and Infrastructure Security Agency)",
+      "url": "https://www.cisa.gov/news-events/news/understanding-denial-service-attacks",
+      "section": "",
+      "bm25_score": 7.79,
+      "text": "Symptoms of a DoS attack can resemble non-malicious availability issues, such as technical problems with a particular network or a system administrator performing maintenance. However, the following symptoms could indicate a DoS or DDoS attack: Unusually slow network performance (opening files or accessing websites), Unavailability of a particular website, or An inability to access any website. The best way to detect and identify a DoS attack would be via network traffic monitoring and analysis. Network traffic can be monitored via a firewall or intrusion detection system. An administrator may even set up rules that create an alert upon the detection of an anomalous traffic load and identify the source of the traffic or drops network packets that meet certain criteria. What do you do if you think you are experiencing an attack?."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "case_id": "rec-be74d2",
+  "investigation_id": "inv-rec-be74d2-20261216T064250-f375",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-be74d2 is classified as a DoS attack based on the observed features, the intrusion detector's prediction, and the SHAP explanation. The high packet rate, the refusal of the connection by the server, and the retrieved knowledge about TCP SYN flood attacks support this classification.",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high number of packets and bytes sent by both the client and the server, which is significantly higher than the 95th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The flow has a high packet rate (pkts_per_sec), which is also above the 95th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port (123) is low for benign traffic, and the server refused the connection (refused = 1), which is rare in benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "OBS1.refused"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'dos' with a high score of 0.9999, indicating a strong confidence in the prediction.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP values indicate that the high packet rate (pkts_per_sec), the fact that the connection was not closed normally (closed_normally = 0), and the number of different ports in the last 60 seconds (ports_60s = 2) are the main features supporting the 'dos' prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about TCP SYN flood attacks supports the prediction. These attacks involve sending a large number of SYN packets to overwhelm the server's resources, which is consistent with the observed high packet rate and the refusal of the connection by the server.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high number of packets and bytes sent by both the client and the server, a high packet rate, and the server refused the connection.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.ports_60s",
+      "SHAP3.src_pkts"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The high packet rate, the fact that the connection was not closed normally, and the number of different ports in the last 60 seconds are the main features supporting the 'dos' prediction. The IP protocol and the number of attempts in the last 60 seconds are features that oppose the 'dos' prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a TCP SYN flood attack, where the attacker sends a large number of SYN packets to overwhelm the server's resources.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a legitimate traffic spike, but the high packet rate and the refusal of the connection by the server make this unlikely."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on the observed features and may not account for all possible scenarios.",
+    "The retrieved knowledge about TCP SYN flood attacks is general and may not apply to this specific flow."
+  ],
+  "recommended_response": "The network flow record rec-be74d2 is classified as a DoS attack. It is recommended to investigate further and take appropriate measures to mitigate the attack, such as blocking the source IP address or implementing rate limiting on the server side.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

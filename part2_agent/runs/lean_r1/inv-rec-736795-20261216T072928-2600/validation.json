@@ -1,0 +1,32 @@
+{
+  "run_dir": "inv-rec-736795-20261216T072928-2600",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 6,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 15,
+  "unresolved_evidence_ids": [
+    "burst",
+    "closed_normally",
+    "dst_port",
+    "pkts_per_sec",
+    "ports_60s",
+    "src_pkts"
+  ],
+  "cited_passages": [
+    "nmap-scan#p023",
+    "nmap-scan#p027"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 0.6,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": false
+}

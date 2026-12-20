@@ -1,0 +1,80 @@
+{
+  "case_id": "rec-6d85cc",
+  "investigation_id": "inv-rec-6d85cc-20261216T065209-19f6",
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence": "high",
+  "summary": "The network flow record rec-6d85cc is classified as a DoS attack based on the intrusion detector's prediction and the observed features. The high number of attempts in the last 60 seconds, high packet rate, and high number of RST packets from the server are all consistent with a DoS attack.",
+  "key_findings": [
+    {
+      "finding": "High number of attempts in the last 60 seconds",
+      "evidence_ids": [
+        "OBS1.attempts_60s",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "High packet rate",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "High number of RST packets from the server",
+      "evidence_ids": [
+        "OBS1.dst_rst",
+        "SHAP3.dst_rst"
+      ]
+    },
+    {
+      "finding": "High number of attempts to the same port",
+      "evidence_ids": [
+        "OBS1.same_port_share_60s",
+        "SHAP3.ports_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features indicate a high number of attempts in the last 60 seconds, a high packet rate, and a high number of RST packets from the server. These are all consistent with a DoS attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.attempts_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.closed_normally",
+      "SHAP3.dst_rst"
+    ],
+    "opposing_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.ip_proto"
+    ],
+    "summary": "The model's prediction of 'dos' is supported by features such as a high number of attempts in the last 60 seconds, a high number of attempts to the same port, and a high number of RST packets from the server. However, the high packet rate and the use of TCP (ip_proto=6) oppose the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed features are consistent with a TCP SYN flood attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts and high packet rate could be due to a legitimate client sending a large number of requests, but this is unlikely given the high number of RST packets from the server and the high number of attempts in the last 60 seconds."
+  ],
+  "limitations": [
+    "The intrusion detector's prediction is based on a decision tree model, which may not capture all nuances of the traffic. However, the observed features are consistent with a DoS attack."
+  ],
+  "recommended_response": "The network flow record rec-6d85cc is classified as a DoS attack and should be blocked or mitigated to prevent further damage to the network and servers. Further investigation is recommended to determine the source of the attack and to implement appropriate countermeasures.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

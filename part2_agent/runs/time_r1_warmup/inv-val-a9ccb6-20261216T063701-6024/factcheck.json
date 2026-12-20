@@ -1,0 +1,97 @@
+{
+  "run_dir": "inv-val-a9ccb6-20261216T063701-6024",
+  "claims_checked": 7,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (21) is commonly targeted in brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The connection was closed normally, which is consistent with successful login attempts.",
+      "evidence_ids": [
+        "OBS1.closed_normally",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'bruteforce' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'closed_normally' had a significant contribution to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks often target common ports such as 21 (FTP) and 22 (SSH).",
+      "evidence_ids": [
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks may involve multiple login attempts, which could be reflected in the high number of packets and bytes sent by the client.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction of 'bruteforce' was supported by the feature 'closed_normally', which indicates that the connection was closed normally, and the destination port (21), which is commonly targeted in brute force attacks. The feature 'pkts_per_sec' also contributed to the prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

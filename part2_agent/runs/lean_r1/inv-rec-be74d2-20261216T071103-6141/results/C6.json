@@ -1,0 +1,36 @@
+{
+  "query": "Slow HTTP Slowloris keep connections open",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB6.1",
+      "passage_id": "owasp-bruteforce#p002",
+      "source_title": "OWASP: Brute Force Attack",
+      "publisher": "OWASP Foundation",
+      "url": "https://owasp.org/www-community/attacks/Brute_force_attack",
+      "section": "",
+      "bm25_score": 8.18,
+      "text": "Brute-force attacks are often used for attacking authentication and discovering hidden content/pages within a web application. These attacks are usually sent via GET and POST requests to the server. In regards to authentication, brute force attacks are often mounted when an account lockout policy is not in place. Example 1. A web application can be attacked via brute force by taking a word list of known pages, for instance from a popular content management system, and simply requesting each known page then analyzing the HTTP response code to determine if the page exists on the target server. DirBuster is a tool that does exactly this. Other tools for this type of attack are as follows: dirb WebRoot dirb is capable of: setting cookies adding any HTTP header using PROXY mutating objects which were found testing http(s) connections seeking catalogues or files using defined dictionaries and templates and much much more"
+    },
+    {
+      "evidence_id": "KB6.2",
+      "passage_id": "rfc4987#p022",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "3.3.  Reducing SYN-RECEIVED Timer",
+      "bm25_score": 7.22,
+      "text": "3.3. Reducing SYN-RECEIVED Timer Another quickly implementable defense is shortening the timeout period between receiving a SYN and reaping the created TCB for lack of progress. Decreasing the timer that limits the lifetime of TCBs in SYN-RECEIVED is also flawed. While a shorter timer will keep bogus connection attempts from persisting for as long in the backlog, and thus free up space for legitimate connections sooner, it can prevent some fraction of legitimate connections from becoming fully established. This tactic is also ineffective because it only requires the attacker to increase the barrage frequency by a linearly proportional amount. This timer reduction is sometimes implemented as a response to crossing some threshold in the backlog occupancy, or some rate of SYN reception."
+    },
+    {
+      "evidence_id": "KB6.3",
+      "passage_id": "rfc4987#p039",
+      "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (W. Eddy, 2007)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4987.txt",
+      "section": "4.  Analysis",
+      "bm25_score": 7.1,
+      "text": "In 1997, NetBSD incorporated a modified version of Borman's code. Two notable differences from the original code stem from the decision to use the cache by default (for all connections). This implied the need to perform retransmissions for SYN-ACKs, and to use larger structures to keep more complete data. The original structure was 32 bytes long for IPv4 connections and 56 bytes with IPv6 support, while the current FreeBSD structure is 196 bytes long. As previously cited, Lemon implemented the SYN cache and cookie techniques in FreeBSD 4.4 [Lem02]. Lemon notes that a SYN cache structure took up 160 bytes compared to 736 for the full TCB (now 196 bytes for the cache structure). We have examined the OpenBSD 3.6 code and determined that it includes a similar SYN cache."
+    }
+  ]
+}

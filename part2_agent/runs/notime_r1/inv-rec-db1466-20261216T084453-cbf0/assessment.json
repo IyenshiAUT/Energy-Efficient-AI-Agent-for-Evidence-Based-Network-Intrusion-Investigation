@@ -1,0 +1,88 @@
+{
+  "case_id": "rec-db1466",
+  "investigation_id": "inv-rec-db1466-20261216T084453-cbf0",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-db1466 is classified as a probe attack based on the high score from the detector, the observed behavior consistent with a port scan, and the retrieved knowledge about TCP SYN port scans.",
+  "key_findings": [
+    {
+      "finding": "The flow has a high packet rate (pkts_per_sec = 2000), which is HIGHER than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port = 28483) is HIGHER than 95% of benign flows, suggesting a non-standard port.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The server sent an RST packet (refused = 1), which is relatively rare in benign traffic (only 3.8% of benign flows have this value).",
+      "evidence_ids": [
+        "OBS1.refused"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a high score of 0.9097.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The feature 'pkts_per_sec' (value = 2000) supports the 'probe' class.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The feature 'src_ip_bytes' (value = 44) supports the 'probe' class.",
+      "evidence_ids": [
+        "SHAP3.src_ip_bytes"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a short duration (0.0 seconds), low src_ip_bytes and dst_ip_bytes, and a high packet rate. The server sent an RST packet, which is consistent with a port scan.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.closed_normally",
+      "SHAP3.pkts_per_sec"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_port"
+    ],
+    "summary": "The model's prediction of 'probe' is supported by features such as src_ip_bytes, dst_bytes_per_pkt, closed_normally, and pkts_per_sec, but opposed by the dst_port."
+  },
+  "conflicting_evidence": [
+    "The low values for src_ip_bytes and dst_ip_bytes, and the short duration are typical of benign traffic."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "The flow is consistent with a TCP SYN port scan, which often results in RST responses from closed ports.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be a benign connection with a short duration and low data transfer, but the high packet rate and non-standard port make this less likely."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a single flow and may not account for context from other flows.",
+    "The use of dst_port may be misleading if the port is not commonly targeted in the training data."
+  ],
+  "recommended_response": "Monitor the source IP and investigate further for signs of scanning activity. Consider blocking or limiting traffic from the source if it is determined to be malicious.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

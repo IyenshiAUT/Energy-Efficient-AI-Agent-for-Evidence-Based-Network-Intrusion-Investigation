@@ -1,0 +1,80 @@
+{
+  "case_id": "rec-1b10bc",
+  "investigation_id": "inv-rec-1b10bc-20261216T064706-6974",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-1b10bc was analyzed and found to be typical of benign traffic based on observed features, the intrusion detector's prediction, and supporting knowledge.",
+  "key_findings": [
+    {
+      "finding": "Observed features align with benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_bytes",
+        "OBS1.pkts_per_sec",
+        "OBS1.ports_60s"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted 'benign' with a high score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "SHAP contributions support the 'benign' prediction based on several features.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ]
+    },
+    {
+      "finding": "Retrieved knowledge supports the interpretation that the observed behavior is typical of benign traffic.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The observed features of the network flow record were typical of benign traffic, with no evidence of malicious activity.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.refused_share_60s",
+      "SHAP3.dst_port",
+      "SHAP3.ports_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.ports_60s"
+    ],
+    "summary": "The SHAP contributions indicate that features such as low packet rate, no refused connections, and typical destination port support the 'benign' prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is typical of benign traffic.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The 'probe' class was the runner-up with a very low score, but the observed features do not support this class."
+  ],
+  "limitations": [
+    "The intrusion detector may have weaknesses in certain scenarios, but the observed features align with benign traffic."
+  ],
+  "recommended_response": "No action is required as the network flow record is classified as benign with high confidence. Continue monitoring for any unusual activity that may indicate a potential threat in the future.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

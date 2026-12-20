@@ -1,0 +1,79 @@
+{
+  "case_id": "rec-305c27",
+  "investigation_id": "inv-rec-305c27-20261216T064943-3ce0",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-305c27 was analyzed and found to be consistent with benign traffic. The intrusion detector predicted 'benign' with a high confidence score, and the observed features align with typical benign behavior. No evidence of attack was found.",
+  "key_findings": [
+    {
+      "finding": "The observed features of the network flow are typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted 'benign' with a high confidence score.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP analysis showed that features such as 'pkts_per_sec', 'closed_normally', 'refused_share_60s', 'attempts_60s', and 'ports_60s' supported the 'benign' classification.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.refused_share_60s",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge supports the interpretation that the observed behavior is consistent with benign traffic.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The network flow record has a low IP protocol number (ICMP), which is unusual for benign traffic. However, other features such as duration, packet counts, and byte counts are within the typical range for benign traffic. The flow does not show signs of being a probe or brute force attack.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.refused_share_60s",
+      "SHAP3.attempts_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.ip_proto"
+    ],
+    "summary": "The SHAP analysis showed that features such as 'pkts_per_sec', 'closed_normally', 'refused_share_60s', and 'attempts_60s' supported the 'benign' classification."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with benign traffic.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The low IP protocol number (ICMP) could be a red herring, as it is not typically associated with malicious activity in this context."
+  ],
+  "limitations": [
+    "The intrusion detector may not be perfectly calibrated for all types of traffic, and the low IP protocol number (ICMP) could be a false positive."
+  ],
+  "recommended_response": "No action is required as the network flow record is consistent with benign traffic. Continue monitoring for any unusual activity and ensure that the intrusion detection system is regularly updated and calibrated for accuracy.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

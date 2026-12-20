@@ -1,0 +1,95 @@
+{
+  "case_id": "rec-785002",
+  "investigation_id": "inv-rec-785002-20261216T064747-0cac",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence": "medium",
+  "summary": "The network flow record rec-785002 exhibits characteristics that could be consistent with a denial-of-service (DoS) attack, such as a high packet rate, a large number of RST packets, and a long duration. However, the intrusion detector predicted the class as 'benign' with a higher score. The SHAP explanation indicates that the prediction for 'benign' is supported by features such as the packet rate and the closed_normally flag, while the prediction for 'dos' is supported by features such as the number of RST packets and the number of attempts in the last 60 seconds. Given the conflicting model",
+  "key_findings": [
+    {
+      "finding": "The flow has a high packet rate (pkts_per_sec = 929.63), which is high for benign traffic (between the 75th and 95th percentile).",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The number of RST packets sent by the server (dst_rst = 12606) is significantly higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The intrusion detector predicted the class as 'benign' with a score of 0.7925, and 'dos' as the runner-up class with a score of 0.2075.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'benign' class indicates that the packet rate (pkts_per_sec) and the closed_normally flag support the prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation for the 'dos' class indicates that the number of RST packets (dst_rst) and the number of attempts in the last 60 seconds (attempts_60s) support the prediction.",
+      "evidence_ids": [
+        "SHAP4.dst_rst",
+        "SHAP4.attempts_60s"
+      ]
+    },
+    {
+      "finding": "Information retrieved about TCP RST packets in denial-of-service attacks indicates that RST packets can be used to overwhelm a target system by exhausting its resources.",
+      "evidence_ids": [
+        "KB5.2"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a high packet rate, a large number of RST packets, and a long duration, which are consistent with a denial-of-service attack. However, the intrusion detector predicted the class as 'benign' with a higher score.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.pkts_per_sec",
+      "SHAP3.closed_normally",
+      "SHAP3.refused_share_60s",
+      "SHAP3.attempts_60s"
+    ],
+    "opposing_features": [
+      "SHAP3.dst_rst"
+    ],
+    "summary": "The SHAP explanation for the 'benign' class indicates that the packet rate (pkts_per_sec), the closed_normally flag, the refused_share_60s, and the number of attempts in the last 60 seconds (attempts_60s) support the prediction."
+  },
+  "conflicting_evidence": [
+    "The intrusion detector predicted the class as 'benign' with a higher score, while the SHAP explanation for the 'dos' class indicates that the number of RST packets (dst_rst) and the number of attempts in the last 60 seconds (attempts_60s) support the prediction."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "TCP RST packets can be used to overwhelm a target system by exhausting its resources.",
+      "evidence_ids": [
+        "KB5.2"
+      ]
+    },
+    {
+      "claim": "High packet rates can be used to saturate a target system's network resources.",
+      "evidence_ids": [
+        "KB6.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high packet rate and the large number of RST packets could be due to a legitimate client retrying a refused connection many times, which was sometimes predicted as a DoS attack."
+  ],
+  "limitations": [
+    "The intrusion detector uses the dst_port feature, which may not be reliable for this flow since the destination port (22) is low for benign traffic and commonly used for SSH."
+  ],
+  "recommended_response": "Further investigation is recommended to determine whether the flow is a denial-of-service attack or a legitimate client retrying a refused connection many times. This could involve analyzing the traffic in more detail, such as examining the packets and bytes in each direction, and checking for any signs of malicious activity.",
+  "human_review_recommended": true,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

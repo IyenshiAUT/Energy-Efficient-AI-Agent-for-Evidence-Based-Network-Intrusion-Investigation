@@ -1,0 +1,124 @@
+{
+  "run_dir": "inv-rec-3a571b-20261216T072152-be3e",
+  "claims_checked": 8,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.125,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 1,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The dst_port value was higher than 95% of benign flows, but this alone does not indicate an attack.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted 'benign' with a class score of 1.0, and the SHAP explanation showed that the decision was supported by multiple features, including closed_normally, pkts_per_sec, refused_share_60s, ports_60s, and attempts_60s.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.closed_normally",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP3.closed_normally opposes, claim says supports"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for 'benign' indicated that 67% of the support came from the dst_port feature, which is known to be a potential shortcut for the detector. However, other features were also consistent with benign traffic.",
+      "evidence_ids": [
+        "SHAP3.dst_port"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "67% is in the run's evidence but not in the cited items"
+        }
+      ],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The runner-up class 'bruteforce' was not supported by any features, and the SHAP explanation for 'bruteforce' showed that the feature values were not consistent with this class.",
+      "evidence_ids": [
+        "SHAP4.dst_port",
+        "SHAP4.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A high dst_port value in network flows can be benign or malicious, depending on the context.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A high pkts_per_sec value in network flows can be benign or malicious, depending on the context.",
+      "evidence_ids": [
+        "KB6.1",
+        "KB6.2",
+        "KB6.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "A high src_bytes_per_pkt value in network flows can be benign or malicious, depending on the context.",
+      "evidence_ids": [
+        "KB7.1",
+        "KB7.2",
+        "KB7.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for 'benign' showed that the decision was supported by multiple features, including dst_port, pkts_per_sec, refused_share_60s, ports_60s, and attempts_60s. However, the closed_normally feature opposed the decision.",
+      "evidence_ids": [
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

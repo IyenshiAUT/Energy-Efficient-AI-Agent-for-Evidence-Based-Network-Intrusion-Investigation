@@ -1,0 +1,101 @@
+{
+  "run_dir": "inv-rec-b36a3d-20261216T064340-6667",
+  "claims_checked": 7,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'dos' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation highlights that the feature 'attempts_60s' (value: 54191) and 'ports_60s' (value: 1) significantly support the prediction of a DoS attack.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The observed features from the inspect_traffic function show that the flow has a low number of packets and bytes, and the connection was accepted by the server, which is more typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.accepted"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The feature 'src_rst' is higher than 95% of benign flows, which might indicate an anomaly, but it is not sufficient to confirm a DoS attack on its own.",
+      "evidence_ids": [
+        "OBS1.src_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "Retrieved knowledge about TCP SYN flood attacks supports the mechanism of overwhelming a server with connection requests, but the observed behavior does not clearly align with this mechanism.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "TCP SYN flood attacks involve overwhelming a server with connection requests, leading to resource exhaustion.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The model's prediction is supported by features indicating a high number of attempts to the same server within the last 60 seconds and a low number of different ports targeted. However, the feature 'pkts_per_sec' opposes the prediction.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_1s",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

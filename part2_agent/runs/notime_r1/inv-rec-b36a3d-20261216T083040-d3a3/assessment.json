@@ -1,0 +1,86 @@
+{
+  "case_id": "rec-b36a3d",
+  "investigation_id": "inv-rec-b36a3d-20261216T083040-d3a3",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence": "medium",
+  "summary": "The network flow record rec-b36a3d was flagged as a 'probe' attack based on the trained intrusion detector's prediction and the observed traffic features. The traffic involved a short TCP connection with a SYN packet from the client and an RST response from the server, which is consistent with a port scan. The SHAP contributions supported the 'probe' class, and the retrieved knowledge about TCP SYN port scans aligns with the observed behavior.",
+  "key_findings": [
+    {
+      "finding": "The flow used TCP (ip_proto=6) and had a short duration (1.0051 seconds), which is typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The client sent a SYN packet (src_syn=1), and the server responded with an RST packet (dst_rst=0, src_rst=1), which is indicative of a port scan.",
+      "evidence_ids": [
+        "OBS1.src_syn",
+        "OBS1.src_rst",
+        "OBS1.dst_rst"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a high score of 0.9097.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP contributions for the 'probe' class indicated that features such as src_ip_bytes, dst_bytes_per_pkt, closed_normally, src_byte_share, dst_rst, and duration supported the prediction.",
+      "evidence_ids": [
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_bytes_per_pkt",
+        "SHAP3.closed_normally",
+        "SHAP3.src_byte_share"
+      ]
+    },
+    {
+      "finding": "The retrieved knowledge about TCP SYN port scans indicated that a closed port will respond with an RST packet, which aligns with the observed behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow involved a short TCP connection with a SYN packet from the client and an RST response from the server. The client sent a significant portion of the packets and bytes, and the src_rst value was higher than 95% of benign flows.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.closed_normally",
+      "SHAP3.src_byte_share"
+    ],
+    "opposing_features": [
+      "SHAP3.src_rst"
+    ],
+    "summary": "The SHAP contributions for the 'probe' class indicated that features such as src_ip_bytes, dst_bytes_per_pkt, closed_normally, and src_byte_share supported the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a TCP SYN port scan, where a closed port responds with an RST packet.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The flow could be part of a legitimate connection that was abruptly terminated, but the high src_rst value and the short duration make this less likely."
+  ],
+  "limitations": [
+    "The detector's prediction is based on a single flow and may not account for the broader context of other flows.",
+    "The observed behavior could be part of a legitimate connection if the server abruptly terminated the connection, but the high src_rst value and short duration make this less likely."
+  ],
+  "recommended_response": "Monitor the source IP address for further suspicious activity and consider implementing rate limiting or port scanning detection mechanisms to prevent potential reconnaissance attacks.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

@@ -1,0 +1,113 @@
+{
+  "run_dir": "inv-rec-be74d2-20261216T073602-cfeb",
+  "claims_checked": 8,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The client and server sent a very high number of packets and bytes, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts",
+        "OBS1.src_ip_bytes",
+        "OBS1.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The packet rate (pkts_per_sec) is HIGHER than 95% of benign flows (above the 95th percentile), indicating a high volume of traffic.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The server sent a high number of RST packets (dst_rst), which is HIGHER than 95% of benign flows (above the 95th percentile), indicating that the server is rejecting connections.",
+      "evidence_ids": [
+        "OBS1.dst_rst"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The share of refused connections in the last 60 seconds (refused_share_60s) is HIGHER than 95% of benign flows (above the 95th percentile), indicating that the server is rejecting a large number of connections.",
+      "evidence_ids": [
+        "OBS1.refused_share_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The detector predicted the class as 'dos' with a high score (0.9999), and the SHAP explanation indicates that features such as pkts_per_sec, closed_normally, ports_60s, and src_pkts strongly support the 'dos' class.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow's behavior aligns with known characteristics of DoS attacks, such as TCP SYN floods and UDP floods, which involve sending a high volume of traffic to overwhelm the target.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow's behavior is consistent with a DoS attack, such as a TCP SYN flood or UDP flood, which involves sending a high volume of traffic to overwhelm the target.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB5.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation indicates that features such as pkts_per_sec, closed_normally, ports_60s, and src_pkts strongly support the 'dos' class, while ip_proto and attempts_60s oppose it.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.closed_normally",
+        "SHAP3.ports_60s",
+        "SHAP3.src_pkts",
+        "SHAP3.ip_proto",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

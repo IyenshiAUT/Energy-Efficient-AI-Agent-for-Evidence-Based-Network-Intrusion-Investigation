@@ -1,0 +1,123 @@
+{
+  "run_dir": "inv-rec-bb328b-20261216T071329-60e2",
+  "claims_checked": 9,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The observed features of the network flow record are mostly typical of benign traffic.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.dst_bytes",
+        "OBS1.pkts_per_sec",
+        "OBS1.src_bytes_per_pkt"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the flow as 'benign' with a high confidence score of 0.9999.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'benign' class highlights that features such as 'pkts_per_sec', 'refused_share_60s', 'dst_port', 'ports_60s', 'attempts_60s', and 'closed_normally' supported the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation for the 'probe' class indicates that the prediction is not strongly supported by the observed features, and the feature contributions oppose the 'probe' class.",
+      "evidence_ids": [
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge about 'probe' class behavior does not directly support the interpretation of this flow as a scanning or reconnaissance attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge about 'benign' class behavior supports the interpretation of this flow as normal traffic.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The network flow record is not an attack.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The observed behavior aligns with normal traffic patterns.",
+      "evidence_ids": [
+        "KB6.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation for the 'benign' class indicates that the prediction is strongly supported by the observed features, while the 'probe' class is not strongly supported.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s",
+        "SHAP4.ports_60s",
+        "SHAP4.refused_share_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

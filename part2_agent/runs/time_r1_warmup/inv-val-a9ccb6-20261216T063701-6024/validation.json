@@ -1,0 +1,25 @@
+{
+  "run_dir": "inv-val-a9ccb6-20261216T063701-6024",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 4,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 14,
+  "unresolved_evidence_ids": [],
+  "cited_passages": [
+    "mitre-attack#p005",
+    "mitre-attack#p006"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 1.0,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": true
+}

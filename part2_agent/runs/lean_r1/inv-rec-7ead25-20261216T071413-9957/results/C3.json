@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-7ead25",
+  "target_class": "benign",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 1.0,
+      "sum_check": 1.0,
+      "other_features_total": -0.0373,
+      "dst_port_share_of_support": 0.087,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.refused_share_60s",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "feature": "refused_share_60s",
+      "value": 0.0002,
+      "contribution": 0.5499,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.ports_60s",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "feature": "ports_60s",
+      "value": 10229,
+      "contribution": 0.1351,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.attempts_60s",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "feature": "attempts_60s",
+      "value": 48587,
+      "contribution": -0.1229,
+      "direction": "opposes"
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "feature": "dst_port",
+      "value": 11336,
+      "contribution": 0.0854,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.0767,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.src_pkts",
+      "record_id": "rec-7ead25",
+      "target_class": "benign",
+      "feature": "src_pkts",
+      "value": 1,
+      "contribution": 0.0631,
+      "direction": "supports"
+    }
+  ]
+}

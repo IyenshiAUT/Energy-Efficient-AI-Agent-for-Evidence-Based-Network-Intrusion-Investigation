@@ -1,0 +1,94 @@
+{
+  "case_id": "rec-7ead25",
+  "investigation_id": "inv-rec-7ead25-20261216T080447-a8d4",
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "confidence": "high",
+  "summary": "The network flow record rec-7ead25 was flagged for investigation. The observed features indicate that the flow has a duration of 0 seconds, with the client sending 1 packet and the server sending 0 packets. The destination port is 11336, which is higher than 95% of benign flows. The flow has a high number of attempts (494 in the last second, 8717 in the last 10 seconds, and 48587 in the last 60 seconds). The trained intrusion detector predicted the class as 'benign' with a score of 1.0. The SHAP explanation indicates that the 'refused_share_60s' and 'ports_60s' features support the 'benign' 's",
+  "key_findings": [
+    {
+      "finding": "The flow has a duration of 0 seconds, which is LOWER than 95% of benign flows (below the 5th percentile).",
+      "evidence_ids": [
+        "OBS1.duration"
+      ]
+    },
+    {
+      "finding": "The destination port is 11336, which is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ]
+    },
+    {
+      "finding": "The number of attempts in the last 60 seconds is HIGHER than 95% of benign flows (above the 95th percentile).",
+      "evidence_ids": [
+        "OBS1.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'benign' with a score of 1.0.",
+      "evidence_ids": [
+        "DET2"
+      ]
+    },
+    {
+      "finding": "The SHAP explanation indicates that the 'refused_share_60s' and 'ports_60s' features support the 'benign' class, while 'attempts_60s' opposes it.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The 'no_reply' feature is set to 1, indicating that the server sent nothing back.",
+      "evidence_ids": [
+        "OBS1.no_reply"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a duration of 0 seconds, with the client sending 1 packet and the server sending 0 packets. The destination port is 11336, which is higher than 95% of benign flows. The flow has a high number of attempts (494 in the last second, 8717 in the last 10 seconds, and 48587 in the last 60 seconds). The 'no_reply' feature is set to 1, indicating that the server sent nothing back.",
+  "model_evidence": {
+    "explained_class": "benign",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.refused_share_60s",
+      "SHAP3.ports_60s",
+      "SHAP3.dst_port",
+      "SHAP3.closed_normally"
+    ],
+    "opposing_features": [
+      "SHAP3.attempts_60s"
+    ],
+    "summary": "The SHAP explanation indicates that the 'refused_share_60s' and 'ports_60s' features support the 'benign' class, while 'attempts_60s' opposes it."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The 'no_reply' feature indicates that the server sent nothing back.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    },
+    {
+      "claim": "The 'conn_state' SF indicates normal establishment and termination of the connection.",
+      "evidence_ids": [
+        "KB4.1"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts could be due to a legitimate UDP flood, which is a form of denial-of-service attack. However, the trained intrusion detector predicted the class as 'benign', and the SHAP explanation indicates that the 'refused_share_60s' and 'ports_60s' features support the 'benign' 's"
+  ],
+  "limitations": [
+    "The trained intrusion detector may not be able to distinguish between a legitimate UDP flood and a denial-of-service attack.",
+    "The SHAP explanation may not be able to fully capture the complexity of the network flow record."
+  ],
+  "recommended_response": "No action is required as the network flow record is classified as benign. However, further investigation may be needed to confirm this classification, especially given the high number of attempts and the high destination port value.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

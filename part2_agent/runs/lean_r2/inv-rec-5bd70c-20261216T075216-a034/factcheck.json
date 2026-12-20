@@ -1,0 +1,109 @@
+{
+  "run_dir": "inv-rec-5bd70c-20261216T075216-a034",
+  "claims_checked": 7,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1429,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 1,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (22) is commonly used for SSH and is a known target for brute force attacks.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow was closed normally, which is a feature that supports the prediction of 'bruteforce' according to the SHAP explanation.",
+      "evidence_ids": [
+        "OBS5.closed_normally",
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class 'bruteforce' with a score of 1.0, indicating a high confidence in this prediction.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP explanation showed that the feature 'closed_normally' and 'dst_port' contributed to the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Brute force attacks often target SSH on port 22.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow was closed normally, which is a feature that supports the prediction of 'bruteforce'.",
+      "evidence_ids": [
+        "SHAP3.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP explanation showed that the feature 'closed_normally' and 'dst_port' contributed to the prediction of 'bruteforce'. The feature 'ip_proto', 'src_ip_bytes', and 'dst_ip_bytes' were neutral or opposing to the prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP3.closed_normally supports, claim says opposes"
+        },
+        {
+          "rule": "shap_sign",
+          "detail": "SHAP3.dst_port supports, claim says opposes"
+        }
+      ],
+      "unsupported": true
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "run_dir": "inv-rec-cc4e38-20261216T080300-9573",
+  "claims_checked": 9,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow used TCP (ip_proto = 6), which is typical for SSH and FTP.",
+      "evidence_ids": [
+        "OBS1.ip_proto"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The duration of the flow was 26.085 seconds, which is higher than 75% of benign flows.",
+      "evidence_ids": [
+        "OBS1.duration"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of packets sent by the client (src_pkts = 31) and the server (dst_pkts = 35) were both higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.dst_pkts"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The number of bytes sent by the client (src_bytes = 1819) and the server (dst_bytes = 2298) were both higher than 75% of benign flows.",
+      "evidence_ids": [
+        "OBS1.src_bytes",
+        "OBS1.dst_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (dst_port = 22) is typical for SSH.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow was accepted by the server (accepted = 1), and it was closed normally (closed_normally = 1).",
+      "evidence_ids": [
+        "OBS1.accepted",
+        "OBS1.closed_normally"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "Bruteforce attacks often involve attempting to log in to remote machines using SSH or FTP with valid credentials.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The destination port 22 is commonly used for SSH, which aligns with the observed behavior.",
+      "evidence_ids": [
+        "KB4.1"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "22 is in the run's evidence but not in the cited items"
+        }
+      ],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The feature 'closed_normally' had the highest contribution (0.7006) to the prediction of 'bruteforce'. The destination port (dst_port = 22) also contributed positively (0.0307) to the prediction. Other features such as pkts_per_sec (2.5302) also contributed positively (0.0187) to the prediction.",
+      "evidence_ids": [
+        "SHAP3.closed_normally",
+        "SHAP3.dst_port",
+        "SHAP3.pkts_per_sec",
+        "SHAP3.ip_proto",
+        "SHAP3.src_ip_bytes",
+        "SHAP3.dst_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

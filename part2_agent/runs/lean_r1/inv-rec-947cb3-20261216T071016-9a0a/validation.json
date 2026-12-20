@@ -1,0 +1,32 @@
+{
+  "run_dir": "inv-rec-947cb3-20261216T071016-9a0a",
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "cached_tool_calls": [],
+  "result_file_problems": [],
+  "cited_evidence_ids": 14,
+  "unresolved_evidence_ids": [
+    "attempts_60s",
+    "closed_normally",
+    "pkts_per_sec",
+    "ports_60s",
+    "src_bytes_per_pkt"
+  ],
+  "cited_passages": [
+    "rfc4732#p013",
+    "rfc4987#p012",
+    "rfc4987#p041"
+  ],
+  "unresolved_passage_ids": [],
+  "evidence_resolution_rate": 0.6429,
+  "findings_without_evidence": 0,
+  "knowledge_cited": true,
+  "valid": false
+}

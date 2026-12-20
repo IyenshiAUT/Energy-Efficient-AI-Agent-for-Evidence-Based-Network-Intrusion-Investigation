@@ -1,0 +1,98 @@
+{
+  "run_dir": "inv-rec-08b367-20261216T082158-df22",
+  "claims_checked": 6,
+  "claims_unsupported": 1,
+  "auto_unsupported_claim_rate": 0.1667,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 1,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [
+    "SHAP3.closed_normally listed as opposing but supports",
+    "SHAP3.attempts_60s listed as opposing but supports"
+  ],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses UDP (ip_proto = 17), has a very short duration (0.0259 seconds), and has a high packet rate (77.2289 packets per second).",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.pkts_per_sec"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "comparison",
+          "detail": "OBS1.ip_proto is typical of benign traffic, claim calls it unusual/high/low"
+        }
+      ],
+      "unsupported": true
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicts the flow as 'benign' with a high confidence score (0.9999).",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP analysis shows that the high packet rate (pkts_per_sec) and the absence of refused connections (refused_share_60s) are the main features supporting the 'benign' prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge confirms that UDP flood attacks typically involve high volumes of traffic, often from botnets, but the observed flow does not exhibit the characteristics of a UDP flood.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "UDP flood attacks typically involve high volumes of traffic, often from botnets, and can be difficult to distinguish from legitimate traffic.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The SHAP analysis indicates that the high packet rate and the absence of refused connections are the main features supporting the 'benign' prediction.",
+      "evidence_ids": [
+        "SHAP3.pkts_per_sec",
+        "SHAP3.refused_share_60s",
+        "SHAP3.dst_port",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

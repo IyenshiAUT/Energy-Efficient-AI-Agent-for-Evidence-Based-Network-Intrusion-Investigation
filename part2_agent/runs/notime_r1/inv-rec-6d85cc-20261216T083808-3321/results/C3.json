@@ -1,0 +1,73 @@
+{
+  "record_id": "rec-6d85cc",
+  "target_class": "dos",
+  "evidence": [
+    {
+      "evidence_id": "SHAP3",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "method": "SHAP TreeExplainer (exact, tree_path_dependent)",
+      "output_scale": "probability of the target class",
+      "base_value": 0.25,
+      "target_score": 0.9991,
+      "sum_check": 0.9991,
+      "other_features_total": 0.0236,
+      "dst_port_share_of_support": 0.05,
+      "shortcut_warning": null
+    },
+    {
+      "evidence_id": "SHAP3.closed_normally",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "feature": "closed_normally",
+      "value": 0,
+      "contribution": 0.1883,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_rst",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "feature": "dst_rst",
+      "value": 2,
+      "contribution": 0.1848,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.src_ip_bytes",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "feature": "src_ip_bytes",
+      "value": 404,
+      "contribution": 0.165,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_bytes_per_pkt",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "feature": "dst_bytes_per_pkt",
+      "value": 51,
+      "contribution": 0.1157,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.dst_port",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "feature": "dst_port",
+      "value": 8080,
+      "contribution": 0.0376,
+      "direction": "supports"
+    },
+    {
+      "evidence_id": "SHAP3.accepted",
+      "record_id": "rec-6d85cc",
+      "target_class": "dos",
+      "feature": "accepted",
+      "value": 1,
+      "contribution": 0.0341,
+      "direction": "supports"
+    }
+  ]
+}

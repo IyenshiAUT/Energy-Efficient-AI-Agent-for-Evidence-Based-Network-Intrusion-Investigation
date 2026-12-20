@@ -1,0 +1,77 @@
+{
+  "case_id": "rec-8a415a",
+  "investigation_id": "inv-rec-8a415a-20261216T085027-41e3",
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "none",
+  "confidence": "low",
+  "summary": "The network flow record rec-8a415a was flagged as a potential 'dos' attack by the intrusion detector. However, the investigation was incomplete due to the failure of the explain_prediction tool, which prevented a detailed analysis of the features contributing to the prediction. While some observed features (e.g., high packet rate, high number of attempts) are consistent with a DoS attack, the lack of feature attribution and the inability to confirm or refute the prediction based on the model's reasoning limits the confidence in the decision.",
+  "key_findings": [
+    {
+      "finding": "The flow has a very high packet rate (2000 packets per second), which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "There were 109 attempts from the same client to the same server in the last 1 second, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.attempts_1s"
+      ]
+    },
+    {
+      "finding": "There were 176 attempts from the same client to the same server in the last 10 seconds, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.attempts_10s"
+      ]
+    },
+    {
+      "finding": "There were 1339 attempts from the same client to the same server in the last 60 seconds, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.attempts_60s"
+      ]
+    },
+    {
+      "finding": "The share of finished flows that the server refused in the last 60 seconds is 0.2695, which is higher than 95% of benign flows.",
+      "evidence_ids": [
+        "OBS6.refused_share_60s"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow has a very high packet rate, a large number of attempts from the same client to the same server in a short time frame, and a high share of refused flows. These features are consistent with a potential DoS attack.",
+  "model_evidence": {
+    "explained_class": "dos",
+    "output_scale": "leaf-node class fractions of the decision tree",
+    "supporting_features": [],
+    "opposing_features": [],
+    "summary": "The model predicted 'dos' with a high score of 0.9999, but the explain_prediction tool failed to provide feature attribution, making it impossible to determine which features supported or opposed the prediction."
+  },
+  "conflicting_evidence": [],
+  "security_interpretation": [
+    {
+      "claim": "The observed behavior is consistent with a TCP SYN flood attack, which is a type of DoS attack.",
+      "evidence_ids": [
+        "KB5.1",
+        "KB5.2",
+        "KB5.3"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The high number of attempts could also be due to a probe or scanning activity, but the high packet rate and the high share of refused flows are more indicative of a DoS attack."
+  ],
+  "limitations": [
+    "The explain_prediction tool failed to provide feature attribution, which is essential for understanding the model's reasoning and verifying the prediction.",
+    "The investigation is incomplete due to the failure of the explain_prediction tool, which prevents a definitive decision."
+  ],
+  "recommended_response": "Further investigation is required to confirm or refute the 'dos' prediction. This includes retrieving feature attribution from the model and analyzing the behavior in more detail to determine whether it is a legitimate attack or a false positive.",
+  "human_review_recommended": true,
+  "investigation_status": "incomplete",
+  "missing_required_tools": [
+    "explain_prediction"
+  ],
+  "stop_reason": "agent_finished_incomplete",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-time-v2"
+}

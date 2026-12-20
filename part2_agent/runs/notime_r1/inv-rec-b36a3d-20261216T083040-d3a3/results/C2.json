@@ -1,0 +1,19 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "DET2",
+      "record_id": "rec-b36a3d",
+      "model_id": "dt-packets-notime_tree-v2",
+      "algorithm": "DecisionTreeClassifier",
+      "predicted_class": "probe",
+      "class_scores": {
+        "benign": 0.0417,
+        "bruteforce": 0.0,
+        "dos": 0.0486,
+        "probe": 0.9097
+      },
+      "runner_up_class": "dos",
+      "note": "class scores are leaf-node class fractions of the decision tree, not calibrated probabilities"
+    }
+  ]
+}

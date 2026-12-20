@@ -1,11 +1,11 @@
-# Part 1: Intrusion Detection Model
+# Intrusion detector (Version 1, CSV)
 
 Train a lightweight detector that classifies network flows as benign or one of three attacks. The agent calls it through the *run intrusion detector* tool.
 
-| Notebook | Purpose | Status |
-|---|---|---|
-| [01_data_preparation.ipynb](01_data_preparation.ipynb) | Class selection, data quality, duplicates, label cleaning (background flows), EDA, sub-types, sessions, feature engineering, grouped split | Done |
-| [02_detector_training.ipynb](02_detector_training.ipynb) | Encoding, one grouped-CV search across models and class weights, test evaluation, comparison with v1, SHAP check, benign reference | Done |
+| Notebook | Purpose |
+|---|---|
+| [01_data_preparation.ipynb](01_data_preparation.ipynb) | Class selection, data quality, duplicates, label cleaning (background flows), EDA, sub-types, sessions, feature engineering, grouped split |
+| [02_detector_training.ipynb](02_detector_training.ipynb) | Encoding, one grouped-CV search across models and class weights, test evaluation, comparison with v1, SHAP check, benign reference |
 
 **Data:** reads `data/raw/Network_Dataset.csv` and writes `data/processed/cleaned_dataset.csv` and `features.json`. See [data/README.md](../data/README.md).
 
@@ -40,18 +40,6 @@ Decision Tree (scikit-learn; depth 8, at least 5 flows per leaf, balanced class 
 Per-class F1 (v2): benign 0.980, dos 0.997, probe 0.986, bruteforce 0.954 (FTP only, see Key findings). False-negative rate (attacks let through as benign): 0.29%.
 
 **Held-out records for the agent (`data/processed/agent/`):** `records.csv` (neutral record IDs and features) and `predictions.csv` (predicted class and four class scores), with no label columns and shuffled rows. `labels.csv` holds the true classes for the Part 4 evaluation only. The v1 files are kept in `results/v1_uncleaned/`. The two test sets differ, because v1 still contained background flows labelled as attacks.
-
-#### Requirements from the brief
-- [x] Record the dataset version, files used and any sampling
-- [x] Benign traffic plus at least three attack classes (dos, probe, bruteforce)
-- [x] Analyse the class distribution and the available features
-- [x] Handle missing values (`-` kept as a category)
-- [x] Encode categorical features (training-split codes) and handle class imbalance (balanced weights tuned as an option; they did not improve macro F1)
-- [x] Fit preprocessing and the benign reference statistics on the training split only (per CV fold during selection)
-- [x] Split so that duplicate, session and temporal leakage is limited (de-duplication + session-grouped split; no timestamps, so temporal leakage is noted as a limitation)
-- [x] One lightweight model (Decision Tree, selected against Random Forest and Histogram Gradient Boosting)
-- [x] Report accuracy, precision, recall, macro F1, per-class F1, false-positive rate and a confusion matrix
-- [x] Retain predictions and class scores for the agent tools, without labels
 
 #### Key findings
 - **Label cleaning matters most.** 15–64% of each attack class was background traffic (DNS, TLS, unrecognised) that never touched the attack target 192.168.0.10, but was labelled by capture. Removing it (notebook 01, Section 6.5) is the main reason macro F1 rose from 0.64 to 0.98. IP addresses are used only for this label correction, never as features.

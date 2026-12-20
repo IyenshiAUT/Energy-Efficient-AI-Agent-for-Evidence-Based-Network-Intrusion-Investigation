@@ -1,0 +1,92 @@
+{
+  "run_dir": "inv-rec-6b91c6-20261216T075949-6d42",
+  "claims_checked": 6,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 0,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 0,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very short duration (0.0402 seconds), a high number of packets per second (174.3072), and a high number of attempts in the last 1 second (109) and 60 seconds (972).",
+      "evidence_ids": [
+        "OBS1.duration",
+        "OBS1.pkts_per_sec",
+        "OBS1.attempts_1s",
+        "OBS1.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The intrusion detector predicted the class as 'dos' with a score of 1.0, indicating a high confidence in this prediction.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP values indicate that the features 'attempts_60s' and 'ports_60s' have the highest contributions to the prediction of 'dos'.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The retrieved knowledge about DoS attacks, specifically TCP SYN flood attacks, supports the prediction. These attacks involve sending a large number of SYN packets to the target, which can overwhelm the system and prevent it from handling legitimate connection requests.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "security_interpretation",
+      "claim": "The flow is indicative of a DoS attack, specifically a TCP SYN flood attack.",
+      "evidence_ids": [
+        "KB4.1",
+        "KB4.2",
+        "KB4.3"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The features 'attempts_60s', 'ports_60s', 'closed_normally', and 'attempts_1s' supported the prediction of 'dos', while 'pkts_per_sec' opposed it.",
+      "evidence_ids": [
+        "SHAP3.attempts_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.closed_normally",
+        "SHAP3.attempts_1s",
+        "SHAP3.pkts_per_sec"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "record_id": "rec-42f51c",
+  "reference_source": "benign flows of the training split (31838 flows)",
+  "evidence": [
+    {
+      "evidence_id": "OBS6.dst_port",
+      "record_id": "rec-42f51c",
+      "feature": "dst_port",
+      "description": "destination port (0 for ICMP)",
+      "value": 19405,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 443,
+        "50%": 443,
+        "75%": 3478,
+        "95%": 8241
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.attempts_1s",
+      "record_id": "rec-42f51c",
+      "feature": "attempts_1s",
+      "description": "flows from the same client to the same server in the 1 s before this flow",
+      "value": 301,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0,
+        "95%": 11
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.ports_1s",
+      "record_id": "rec-42f51c",
+      "feature": "ports_1s",
+      "description": "different destination ports among those flows (1 s)",
+      "value": 301,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 0,
+        "95%": 1
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.attempts_10s",
+      "record_id": "rec-42f51c",
+      "feature": "attempts_10s",
+      "description": "flows from the same client to the same server in the 10 s before this flow",
+      "value": 8905,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 2,
+        "95%": 28
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.ports_10s",
+      "record_id": "rec-42f51c",
+      "feature": "ports_10s",
+      "description": "different destination ports among those flows (10 s)",
+      "value": 6841,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 0,
+        "50%": 0,
+        "75%": 1,
+        "95%": 2
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.attempts_60s",
+      "record_id": "rec-42f51c",
+      "feature": "attempts_60s",
+      "description": "flows from the same client to the same server in the 60 s before this flow",
+      "value": 36137,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 2,
+        "50%": 6,
+        "75%": 9,
+        "95%": 102
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    },
+    {
+      "evidence_id": "OBS6.ports_60s",
+      "record_id": "rec-42f51c",
+      "feature": "ports_60s",
+      "description": "different destination ports among those flows (60 s)",
+      "value": 17405,
+      "benign_reference": {
+        "5%": 0,
+        "25%": 1,
+        "50%": 2,
+        "75%": 2,
+        "95%": 3
+      },
+      "comparison": "HIGHER than 95% of benign flows (above the 95th percentile)"
+    }
+  ]
+}

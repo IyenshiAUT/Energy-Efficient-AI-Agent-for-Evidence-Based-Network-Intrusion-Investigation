@@ -1,0 +1,36 @@
+{
+  "query": "Zeek conn_state SF normal establishment and termination and no_reply feature meaning",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB4.1",
+      "passage_id": "zeek-conn#p004",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: conn_state",
+      "bm25_score": 35.15,
+      "text": "Field conn_state. Possible *conn_state* values: * S0: Connection attempt seen, no reply. * S1: Connection established, not terminated. * SF: Normal establishment and termination. Note that this is the same symbol as for state S1. You can tell the two apart because for S1 there will not be any byte counts in the summary, while for SF there will be. * REJ: Connection attempt rejected. * S2: Connection established and close attempt by originator seen (but no reply from responder). * S3: Connection established and close attempt by responder seen (but no reply from originator). * RSTO: Connection established, originator aborted (sent a RST). * RSTR: Responder sent a RST. * RSTOS0: Originator sent a SYN followed by a RST, we never saw a SYN-ACK from the responder. * RSTRH: Responder sent a SYN ACK followed by a RST, we never saw a SYN from the (purported) originator."
+    },
+    {
+      "evidence_id": "KB4.2",
+      "passage_id": "zeek-conn#p008",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: history",
+      "bm25_score": 14.12,
+      "text": "Field history. Records the state history of connections as a string of letters. The meaning of those letters is: ====== ==================================================== Letter Meaning ====== ==================================================== s a SYN w/o the ACK bit set h a SYN+ACK (\"handshake\") a a pure ACK d packet with payload (\"data\") f packet with FIN bit set r packet with RST bit set c packet with a bad checksum (applies to UDP too) g a content gap t packet with retransmitted payload w packet with a zero window advertisement i inconsistent packet (e.g. FIN+RST bits set) q multi-flag packet (SYN+FIN or SYN+RST bits set) ^ connection direction was flipped by Zeek's heuristic x connection analysis partial (e.g. limits exceeded) ====== ==================================================== If the event comes from the originator, the letter is in upper-case; if it comes from the responder, it's in lower-case. The 'a', 'd', 'i' and 'q' flags are"
+    },
+    {
+      "evidence_id": "KB4.3",
+      "passage_id": "zeek-conn#p012",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: resp_pkts",
+      "bm25_score": 12.08,
+      "text": "Field resp_pkts. Number of packets that the responder sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    }
+  ]
+}

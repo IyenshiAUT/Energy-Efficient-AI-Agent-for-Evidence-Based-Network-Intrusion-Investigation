@@ -1,0 +1,88 @@
+{
+  "case_id": "rec-7ead25",
+  "investigation_id": "inv-rec-7ead25-20261216T083306-edf7",
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "confidence": "high",
+  "summary": "The network flow record rec-7ead25 exhibits characteristics that align with a probe attack, including a high packet rate, UDP protocol usage, and a destination port that is higher than 95% of benign flows. The trained intrusion detector predicted the class as 'probe' with a high score, and the SHAP analysis confirmed that features such as pkts_per_sec, ip_proto, and src_byte_share supported this prediction. However, the low duration opposed the prediction, and further investigation may be needed to confirm the classification.",
+  "key_findings": [
+    {
+      "finding": "The flow uses UDP (ip_proto = 17), which is typical of probe or reconnaissance activities.",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "KB4.2"
+      ]
+    },
+    {
+      "finding": "The flow has a very high packet rate (pkts_per_sec = 1000), which is between the 75th and 95th percentile of benign flows and supports the 'probe' class prediction.",
+      "evidence_ids": [
+        "OBS1.pkts_per_sec",
+        "SHAP3.pkts_per_sec"
+      ]
+    },
+    {
+      "finding": "The destination port (dst_port = 11336) is higher than 95% of benign flows, which is a feature that supports the 'probe' class prediction.",
+      "evidence_ids": [
+        "OBS1.dst_port",
+        "SHAP3.dst_bytes_per_pkt"
+      ]
+    },
+    {
+      "finding": "The trained intrusion detector predicted the class as 'probe' with a high score of 0.8987, and the SHAP analysis confirmed that features such as ip_proto, src_byte_share, and pkts_per_sec supported this prediction.",
+      "evidence_ids": [
+        "DET2",
+        "SHAP3",
+        "SHAP3.ip_proto",
+        "SHAP3.src_byte_share"
+      ]
+    },
+    {
+      "finding": "The flow has a very short duration (0 seconds), which is lower than 95% of benign flows and opposes the 'probe' class prediction.",
+      "evidence_ids": [
+        "OBS1.duration",
+        "SHAP3.duration"
+      ]
+    }
+  ],
+  "observed_behaviour": "The flow uses UDP, has a very high packet rate, and a very short duration. The destination port is higher than 95% of benign flows, and the server sent no packets or bytes.",
+  "model_evidence": {
+    "explained_class": "probe",
+    "output_scale": "probability of the target class",
+    "supporting_features": [
+      "SHAP3.ip_proto",
+      "SHAP3.src_ip_bytes",
+      "SHAP3.dst_bytes_per_pkt",
+      "SHAP3.src_byte_share"
+    ],
+    "opposing_features": [
+      "SHAP3.duration"
+    ],
+    "summary": "The SHAP analysis showed that the high packet rate (pkts_per_sec), the use of UDP (ip_proto), and the high src_byte_share (1) supported the 'probe' class prediction. However, the low duration (0 seconds) opposed the prediction."
+  },
+  "conflicting_evidence": [
+    "The low duration (0 seconds) is lower than 95% of benign flows and opposes the 'probe' class prediction."
+  ],
+  "security_interpretation": [
+    {
+      "claim": "Probe class traffic is often associated with scanning or reconnaissance activities, such as using Probe Request/Response mechanisms in wireless networks.",
+      "evidence_ids": [
+        "KB4.2"
+      ]
+    }
+  ],
+  "alternative_explanations": [
+    "The low duration could be indicative of a benign flow, but the high packet rate and UDP usage support the 'probe' class prediction."
+  ],
+  "limitations": [
+    "The detector uses dst_port, and in its training data, SYN and TCP-ACK floods target port 123 and brute force targets ports 21 and 22. If the prediction rests mainly on dst_port, check the behaviour features (accepted, refused, closed_normally, packets and bytes in each direction, duration) before a "
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity and consider implementing additional security measures to detect and mitigate potential probe attacks. Further investigation may be needed to confirm the classification and ensure that the network is protected from potential threats.",
+  "human_review_recommended": false,
+  "investigation_status": "complete",
+  "missing_required_tools": [],
+  "stop_reason": "agent_finished",
+  "harness_overrides": [],
+  "model": "qwen3:14b",
+  "detector_model_id": "dt-packets-notime_tree-v2"
+}

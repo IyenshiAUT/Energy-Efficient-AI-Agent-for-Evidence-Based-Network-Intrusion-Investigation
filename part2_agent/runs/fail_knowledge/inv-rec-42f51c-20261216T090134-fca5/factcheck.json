@@ -1,0 +1,112 @@
+{
+  "run_dir": "inv-rec-42f51c-20261216T090134-fca5",
+  "claims_checked": 7,
+  "claims_unsupported": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims_with_citation_mismatch": 1,
+  "flags_by_rule": {
+    "number": 0,
+    "citation": 1,
+    "percentile": 0,
+    "shap_sign": 0,
+    "prediction": 0,
+    "comparison": 0,
+    "uncited": 0
+  },
+  "free_text_numbers_not_in_evidence": [],
+  "model_evidence_problems": [],
+  "claims": [
+    {
+      "kind": "key_finding",
+      "claim": "The flow uses UDP (ip_proto = 17), has a duration of 0 seconds, and no packets or bytes were sent by the server (dst_pkts = 0, dst_bytes = 0).",
+      "evidence_ids": [
+        "OBS1.ip_proto",
+        "OBS1.duration",
+        "OBS1.dst_pkts",
+        "OBS1.dst_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The client sent one packet (src_pkts = 1) with 28 bytes (src_ip_bytes = 28).",
+      "evidence_ids": [
+        "OBS1.src_pkts",
+        "OBS1.src_ip_bytes"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The flow has a very high number of attempts (attempts_1s = 301, attempts_10s = 8905, attempts_60s = 36137) and a high number of different ports (ports_1s = 301, ports_10s = 6841, ports_60s = 17405).",
+      "evidence_ids": [
+        "OBS1.attempts_1s",
+        "OBS1.attempts_10s",
+        "OBS1.attempts_60s",
+        "OBS1.ports_1s"
+      ],
+      "flagged": true,
+      "problems": [
+        {
+          "rule": "citation",
+          "detail": "6841, is in the run's evidence but not in the cited items"
+        },
+        {
+          "rule": "citation",
+          "detail": "17405 is in the run's evidence but not in the cited items"
+        }
+      ],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The destination port (dst_port = 19405) is much higher than the 95th percentile of benign traffic.",
+      "evidence_ids": [
+        "OBS1.dst_port"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The trained intrusion detector predicted the class as 'benign' with a score of 1.0, and the runner-up class was 'bruteforce' with a score of 0.0.",
+      "evidence_ids": [
+        "DET2"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "key_finding",
+      "claim": "The SHAP values indicate that the prediction of 'benign' is supported by features such as refused_share_60s, ports_60s, and dst_port. However, the feature attempts_60s opposes the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    },
+    {
+      "kind": "model_evidence",
+      "claim": "The prediction of 'benign' is supported by features such as refused_share_60s, ports_60s, and dst_port. However, the feature attempts_60s opposes the prediction of 'benign'.",
+      "evidence_ids": [
+        "SHAP3.refused_share_60s",
+        "SHAP3.ports_60s",
+        "SHAP3.dst_port",
+        "SHAP3.attempts_60s"
+      ],
+      "flagged": false,
+      "problems": [],
+      "unsupported": false
+    }
+  ]
+}

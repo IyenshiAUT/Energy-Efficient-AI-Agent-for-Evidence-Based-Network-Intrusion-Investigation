@@ -1,0 +1,36 @@
+{
+  "query": "high pkts_per_sec in intrusion detection",
+  "retrieval": "BM25 (rank_bm25 Okapi) over the local corpus",
+  "evidence": [
+    {
+      "evidence_id": "KB7.1",
+      "passage_id": "zeek-conn#p012",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: resp_pkts",
+      "bm25_score": 9.54,
+      "text": "Field resp_pkts. Number of packets that the responder sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    },
+    {
+      "evidence_id": "KB7.2",
+      "passage_id": "zeek-conn#p010",
+      "source_title": "Zeek connection log (conn.log): conn_state and history definitions",
+      "publisher": "The Zeek Project",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "section": "conn.log field: orig_pkts",
+      "bm25_score": 9.54,
+      "text": "Field orig_pkts. Number of packets that the originator sent. Only set if :zeek:id:`use_conn_size_analyzer` = T."
+    },
+    {
+      "evidence_id": "KB7.3",
+      "passage_id": "rfc4732#p055",
+      "source_title": "RFC 4732: Internet Denial-of-Service Considerations (M. Handley, E. Rescorla, 2006)",
+      "publisher": "IETF/IAB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4732.txt",
+      "section": "2.9.  DoS Attacks on IDS Systems",
+      "bm25_score": 8.08,
+      "text": "2.9. DoS Attacks on IDS Systems Intrusion detection systems (IDSs) suffer from similar problems to firewalls. It may be possible for an attacker to cause the IDS to exhaust its available processing power, to run out of memory, or to instantiate state with pathological structure. Unlike a firewall, an IDS will normally fail open, which will not deny service to the systems protected by the IDS. However, it may mean that subsequent attacks that the IDS would have detected will be missed."
+    }
+  ]
+}
